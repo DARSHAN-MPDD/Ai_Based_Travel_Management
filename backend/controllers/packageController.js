@@ -1,5 +1,7 @@
+
 const { pool } = require('../config/database');
 
+// GET all packages
 const getPackages = async (req, res) => {
   try {
     const {
@@ -13,8 +15,9 @@ const getPackages = async (req, res) => {
       sort = 'price_asc'
     } = req.query;
 
-    const pageNum = Math.max(1, parseInt(page));
-    const limitNum = Math.min(50, Math.max(1, parseInt(limit)));
+    // Safe pagination values
+    const pageNum = Math.max(1, parseInt(page, 10) || 1);
+    const limitNum = Math.min(50, Math.max(1, parseInt(limit, 10) || 12));
     const offset = (pageNum - 1) * limitNum;
 
     let whereClause = 'WHERE tp.is_active = TRUE AND d.is_active = TRUE';
@@ -28,7 +31,7 @@ const getPackages = async (req, res) => {
 
     if (destinationId) {
       whereClause += ' AND tp.destination_id = ?';
-      params.push(parseInt(destinationId));
+      params.push(parseInt(destinationId, 10));
     }
 
     if (minPrice !== undefined) {
@@ -43,10 +46,12 @@ const getPackages = async (req, res) => {
 
     if (duration !== undefined) {
       whereClause += ' AND tp.duration_days = ?';
-      params.push(parseInt(duration));
+      params.push(parseInt(duration, 10));
     }
 
+    // Sorting
     let orderClause = 'ORDER BY tp.price_per_person ASC';
+
     switch (sort) {
       case 'price_desc':
         orderClause = 'ORDER BY tp.price_per_person DESC';
@@ -64,30 +69,34 @@ const getPackages = async (req, res) => {
         orderClause = 'ORDER BY tp.price_per_person ASC';
     }
 
+    // Count total packages
     const countQuery = `
-      SELECT COUNT(*) as total
+      SELECT COUNT(*) AS total
       FROM travel_packages tp
       JOIN destinations d ON tp.destination_id = d.id
       ${whereClause}
     `;
+
     const [countResult] = await pool.execute(countQuery, params);
-    const total = countResult[0].total;
+    const total = Number(countResult[0].total);
     const totalPages = Math.ceil(total / limitNum);
 
+    // TiDB compatibility:
+    // LIMIT and OFFSET use validated numeric values instead of placeholders.
     const selectQuery = `
       SELECT tp.id, tp.destination_id, tp.name, tp.description, tp.duration_days,
              tp.price_per_person, tp.inclusions, tp.exclusions, tp.image_url,
              tp.max_travelers, tp.is_active, tp.created_at, tp.updated_at,
-             d.name as destination_name, d.location as destination_location,
-             d.category as destination_category, d.image_url as destination_image
+             d.name AS destination_name, d.location AS destination_location,
+             d.category AS destination_category, d.image_url AS destination_image
       FROM travel_packages tp
       JOIN destinations d ON tp.destination_id = d.id
       ${whereClause}
       ${orderClause}
-      LIMIT ? OFFSET ?
+      LIMIT ${limitNum} OFFSET ${offset}
     `;
-    const selectParams = [...params, limitNum, offset];
-    const [packages] = await pool.execute(selectQuery, selectParams);
+
+    const [packages] = await pool.execute(selectQuery, params);
 
     return res.json({
       success: true,
@@ -100,8 +109,10 @@ const getPackages = async (req, res) => {
         totalPages
       }
     });
+
   } catch (error) {
     console.error('Get packages error:', error);
+
     return res.status(500).json({
       success: false,
       message: 'Failed to retrieve packages'
@@ -109,9 +120,11 @@ const getPackages = async (req, res) => {
   }
 };
 
+// GET package by ID
 const getPackageById = async (req, res) => {
   try {
-    const id = parseInt(req.params.id);
+    const id = parseInt(req.params.id, 10);
+
     if (isNaN(id) || id <= 0) {
       return res.status(400).json({
         success: false,
@@ -123,9 +136,9 @@ const getPackageById = async (req, res) => {
       `SELECT tp.id, tp.destination_id, tp.name, tp.description, tp.duration_days,
               tp.price_per_person, tp.inclusions, tp.exclusions, tp.image_url,
               tp.max_travelers, tp.is_active, tp.created_at, tp.updated_at,
-              d.name as destination_name, d.location as destination_location,
-              d.category as destination_category, d.description as destination_description,
-              d.image_url as destination_image
+              d.name AS destination_name, d.location AS destination_location,
+              d.category AS destination_category, d.description AS destination_description,
+              d.image_url AS destination_image
        FROM travel_packages tp
        JOIN destinations d ON tp.destination_id = d.id
        WHERE tp.id = ?`,
@@ -144,8 +157,10 @@ const getPackageById = async (req, res) => {
       message: 'Package retrieved successfully',
       data: packages[0]
     });
+
   } catch (error) {
     console.error('Get package by ID error:', error);
+
     return res.status(500).json({
       success: false,
       message: 'Failed to retrieve package'
@@ -153,11 +168,19 @@ const getPackageById = async (req, res) => {
   }
 };
 
+// CREATE package
 const createPackage = async (req, res) => {
   try {
     const {
-      destination_id, name, description, duration_days,
-      price_per_person, inclusions, exclusions, image_url, max_travelers
+      destination_id,
+      name,
+      description,
+      duration_days,
+      price_per_person,
+      inclusions,
+      exclusions,
+      image_url,
+      max_travelers
     } = req.body;
 
     if (!destination_id || !name || !duration_days || !price_per_person) {
@@ -213,20 +236,20 @@ const createPackage = async (req, res) => {
         price_per_person, inclusions, exclusions, image_url, max_travelers
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
-        parseInt(destination_id),
+        parseInt(destination_id, 10),
         name.trim(),
         description?.trim() || null,
-        parseInt(duration_days),
+        parseInt(duration_days, 10),
         parseFloat(price_per_person),
         inclusions ? JSON.stringify(inclusions) : null,
         exclusions ? JSON.stringify(exclusions) : null,
         image_url?.trim() || null,
-        max_travelers ? parseInt(max_travelers) : 10
+        max_travelers ? parseInt(max_travelers, 10) : 10
       ]
     );
 
     const [newPackage] = await pool.execute(
-      `SELECT tp.*, d.name as destination_name
+      `SELECT tp.*, d.name AS destination_name
        FROM travel_packages tp
        JOIN destinations d ON tp.destination_id = d.id
        WHERE tp.id = ?`,
@@ -238,8 +261,10 @@ const createPackage = async (req, res) => {
       message: 'Package created successfully',
       data: newPackage[0]
     });
+
   } catch (error) {
     console.error('Create package error:', error);
+
     return res.status(500).json({
       success: false,
       message: 'Failed to create package'
@@ -247,9 +272,11 @@ const createPackage = async (req, res) => {
   }
 };
 
+// UPDATE package
 const updatePackage = async (req, res) => {
   try {
-    const id = parseInt(req.params.id);
+    const id = parseInt(req.params.id, 10);
+
     if (isNaN(id) || id <= 0) {
       return res.status(400).json({
         success: false,
@@ -257,7 +284,11 @@ const updatePackage = async (req, res) => {
       });
     }
 
-    const [existing] = await pool.execute('SELECT id FROM travel_packages WHERE id = ?', [id]);
+    const [existing] = await pool.execute(
+      'SELECT id FROM travel_packages WHERE id = ?',
+      [id]
+    );
+
     if (existing.length === 0) {
       return res.status(404).json({
         success: false,
@@ -266,8 +297,16 @@ const updatePackage = async (req, res) => {
     }
 
     const allowedFields = [
-      'destination_id', 'name', 'description', 'duration_days',
-      'price_per_person', 'inclusions', 'exclusions', 'image_url', 'max_travelers', 'is_active'
+      'destination_id',
+      'name',
+      'description',
+      'duration_days',
+      'price_per_person',
+      'inclusions',
+      'exclusions',
+      'image_url',
+      'max_travelers',
+      'is_active'
     ];
 
     const updates = [];
@@ -275,12 +314,14 @@ const updatePackage = async (req, res) => {
 
     for (const field of allowedFields) {
       if (req.body[field] !== undefined) {
+
         if (field === 'destination_id') {
           if (req.body[field] !== null) {
             const [dest] = await pool.execute(
               'SELECT id FROM destinations WHERE id = ? AND is_active = TRUE',
               [req.body[field]]
             );
+
             if (dest.length === 0) {
               return res.status(400).json({
                 success: false,
@@ -288,8 +329,10 @@ const updatePackage = async (req, res) => {
               });
             }
           }
+
           updates.push(`${field} = ?`);
-          params.push(req.body[field] ? parseInt(req.body[field]) : null);
+          params.push(req.body[field] ? parseInt(req.body[field], 10) : null);
+
         } else if (field === 'duration_days') {
           if (req.body[field] !== null && (isNaN(req.body[field]) || req.body[field] <= 0)) {
             return res.status(400).json({
@@ -297,8 +340,10 @@ const updatePackage = async (req, res) => {
               message: 'Duration must be a positive integer'
             });
           }
+
           updates.push(`${field} = ?`);
-          params.push(req.body[field] ? parseInt(req.body[field]) : null);
+          params.push(req.body[field] ? parseInt(req.body[field], 10) : null);
+
         } else if (field === 'price_per_person') {
           if (req.body[field] !== null && (isNaN(req.body[field]) || req.body[field] <= 0)) {
             return res.status(400).json({
@@ -306,8 +351,10 @@ const updatePackage = async (req, res) => {
               message: 'Price must be a positive number'
             });
           }
+
           updates.push(`${field} = ?`);
           params.push(req.body[field] ? parseFloat(req.body[field]) : null);
+
         } else if (field === 'max_travelers') {
           if (req.body[field] !== null && (isNaN(req.body[field]) || req.body[field] <= 0)) {
             return res.status(400).json({
@@ -315,14 +362,18 @@ const updatePackage = async (req, res) => {
               message: 'Max travelers must be a positive integer'
             });
           }
+
           updates.push(`${field} = ?`);
-          params.push(req.body[field] ? parseInt(req.body[field]) : null);
+          params.push(req.body[field] ? parseInt(req.body[field], 10) : null);
+
         } else if (field === 'inclusions' || field === 'exclusions') {
           updates.push(`${field} = ?`);
           params.push(req.body[field] ? JSON.stringify(req.body[field]) : null);
+
         } else if (field === 'is_active') {
           updates.push(`${field} = ?`);
           params.push(Boolean(req.body[field]));
+
         } else {
           updates.push(`${field} = ?`);
           params.push(req.body[field]?.trim() || null);
@@ -338,13 +389,16 @@ const updatePackage = async (req, res) => {
     }
 
     params.push(id);
+
     await pool.execute(
-      `UPDATE travel_packages SET ${updates.join(', ')} WHERE id = ?`,
+      `UPDATE travel_packages
+       SET ${updates.join(', ')}
+       WHERE id = ?`,
       params
     );
 
     const [updated] = await pool.execute(
-      `SELECT tp.*, d.name as destination_name
+      `SELECT tp.*, d.name AS destination_name
        FROM travel_packages tp
        JOIN destinations d ON tp.destination_id = d.id
        WHERE tp.id = ?`,
@@ -356,8 +410,10 @@ const updatePackage = async (req, res) => {
       message: 'Package updated successfully',
       data: updated[0]
     });
+
   } catch (error) {
     console.error('Update package error:', error);
+
     return res.status(500).json({
       success: false,
       message: 'Failed to update package'
@@ -365,9 +421,11 @@ const updatePackage = async (req, res) => {
   }
 };
 
+// DELETE package
 const deletePackage = async (req, res) => {
   try {
-    const id = parseInt(req.params.id);
+    const id = parseInt(req.params.id, 10);
+
     if (isNaN(id) || id <= 0) {
       return res.status(400).json({
         success: false,
@@ -375,7 +433,11 @@ const deletePackage = async (req, res) => {
       });
     }
 
-    const [existing] = await pool.execute('SELECT id FROM travel_packages WHERE id = ?', [id]);
+    const [existing] = await pool.execute(
+      'SELECT id FROM travel_packages WHERE id = ?',
+      [id]
+    );
+
     if (existing.length === 0) {
       return res.status(404).json({
         success: false,
@@ -384,7 +446,7 @@ const deletePackage = async (req, res) => {
     }
 
     const [bookings] = await pool.execute(
-      'SELECT COUNT(*) as count FROM bookings WHERE package_id = ?',
+      'SELECT COUNT(*) AS count FROM bookings WHERE package_id = ?',
       [id]
     );
 
@@ -395,20 +457,26 @@ const deletePackage = async (req, res) => {
       });
     }
 
-    await pool.execute('DELETE FROM travel_packages WHERE id = ?', [id]);
+    await pool.execute(
+      'DELETE FROM travel_packages WHERE id = ?',
+      [id]
+    );
 
     return res.json({
       success: true,
       message: 'Package deleted successfully'
     });
+
   } catch (error) {
     console.error('Delete package error:', error);
+
     if (error.code === 'ER_ROW_IS_REFERENCED_2') {
       return res.status(409).json({
         success: false,
         message: 'Cannot delete package due to foreign key constraints'
       });
     }
+
     return res.status(500).json({
       success: false,
       message: 'Failed to delete package'
