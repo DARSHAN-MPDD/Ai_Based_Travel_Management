@@ -22,6 +22,8 @@ npm-debug.log*
 
 # Database
 *.sql
+!database/schema.sql
+!database/seed.sql
 *.sqlite
 
 # AI/ML
