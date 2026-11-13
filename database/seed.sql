@@ -55,3 +55,12 @@ INSERT INTO travel_packages (destination_id, name, description, duration_days, p
 (11, 'Manali Adventure Mania', 'Adventure packed trip in the Himalayas', 4, 20000, '["3 nights hotel", "All meals", "Rohtang Pass", "Solang Valley", "River rafting", "Paragliding", "Guide", "Local transport"]', '["Flights", "Personal expenses", "Travel insurance", "Shopping", "Additional adventures"]', 'https://images.unsplash.com/photo-1602216056095-41a272a6f299', 8),
 
 (12, 'Alleppey Backwater Bliss', 'Peaceful houseboat experience in Kerala backwaters', 3, 13000, '["1 night houseboat", "1 night resort", "All meals", "Backwater cruise", "Village tour", "Ayurvedic massage"]', '["Flights/Trains", "Personal expenses", "Shopping", "Additional spa", "Travel insurance"]', 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2', 8);
+-- Insert payment methods
+INSERT INTO payment_methods (name, description, logo_url, is_active) VALUES
+('Credit / Debit Card', 'Pay securely using Visa, Mastercard, RuPay, and American Express credit or debit cards.', 'https://img.icons8.com/color/48/visa.png', TRUE),
+('UPI', 'Instant bank-to-bank transfers using UPI apps such as Google Pay, PhonePe, and Paytm.', 'https://img.icons8.com/color/48/google-pay.png', TRUE),
+('Net Banking', 'Transfer funds directly from your bank account through secure net banking.', 'https://img.icons8.com/color/48/bank-building.png', TRUE),
+('Mobile Wallets', 'Pay using mobile wallets like Paytm, PhonePe, Amazon Pay, and Mobikwik.', 'https://img.icons8.com/color/48/paytm.png', TRUE),
+('Cash on Delivery', 'Book now and pay in cash when you check in at the destination.', 'https://img.icons8.com/color/48/cash.png', TRUE),
+('EMI / No Cost EMI', 'Convert your booking amount into easy monthly instalments on select cards.', 'https://img.icons8.com/color/48/installment-plan.png', FALSE),
+('PayPal', 'International payments through PayPal for bookings made outside India.', 'https://img.icons8.com/color/48/paypal.png', FALSE);

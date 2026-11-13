@@ -135,6 +135,18 @@ CREATE TABLE itinerary_days (
     INDEX idx_itinerary (itinerary_id)
 );
 
+-- Payment Methods table
+CREATE TABLE payment_methods (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL UNIQUE,
+    description TEXT,
+    logo_url VARCHAR(500),
+    is_active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_active (is_active)
+);
+
 -- Bookings table
 CREATE TABLE bookings (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -156,6 +168,24 @@ CREATE TABLE bookings (
     INDEX idx_user (user_id),
     INDEX idx_status (status),
     INDEX idx_travel_date (travel_date)
+);
+
+-- Payments table
+CREATE TABLE payments (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    booking_id INT NOT NULL,
+    payment_method VARCHAR(50) NOT NULL,
+    payer_name VARCHAR(100) NOT NULL,
+    payer_phone VARCHAR(20) NOT NULL,
+    payer_email VARCHAR(150),
+    address TEXT,
+    amount DECIMAL(10,2) NOT NULL,
+    status ENUM('pending', 'paid', 'failed', 'refunded') DEFAULT 'paid',
+    transaction_id VARCHAR(100),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (booking_id) REFERENCES bookings(id) ON DELETE CASCADE,
+    INDEX idx_booking (booking_id)
 );
 
 -- Reviews table

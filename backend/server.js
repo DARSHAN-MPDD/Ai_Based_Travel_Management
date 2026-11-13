@@ -10,6 +10,8 @@ const preferenceRoutes = require('./routes/preferenceRoutes');
 const recommendationRoutes = require('./routes/recommendationRoutes');
 const itineraryRoutes = require('./routes/itineraryRoutes');
 const bookingRoutes = require('./routes/bookingRoutes');
+const paymentRoutes = require('./routes/paymentRoutes');
+const paymentControllerRoutes = require('./routes/paymentControllerRoutes');
 const reviewRoutes = require('./routes/reviewRoutes');
 const chatbotRoutes = require('./routes/chatbotRoutes');
 const adminRoutes = require('./routes/adminRoutes');
@@ -107,6 +109,16 @@ app.get('/api', (req, res) => {
         detail: 'GET /api/bookings/:id',
         cancel: 'PUT /api/bookings/:id/cancel'
       },
+      paymentMethods: {
+        list: 'GET /api/payment-methods',
+        detail: 'GET /api/payment-methods/:id',
+        create: 'POST /api/payment-methods (admin)',
+        update: 'PUT /api/payment-methods/:id (admin)',
+        delete: 'DELETE /api/payment-methods/:id (admin)'
+      },
+      payments: {
+        create: 'POST /api/payments'
+      },
       admin: {
         bookingsList: 'GET /api/admin/bookings',
         bookingStatus: 'PUT /api/admin/bookings/:id/status',
@@ -136,6 +148,8 @@ app.use('/api/preferences', preferenceRoutes);
 app.use('/api/recommendations', recommendationRoutes);
 app.use('/api/itinerary', itineraryRoutes);
 app.use('/api/bookings', bookingRoutes);
+app.use('/api/payment-methods', paymentRoutes);
+app.use('/api/payments', paymentControllerRoutes);
 app.use('/api/reviews', reviewRoutes);
 app.use('/api/chatbot', chatbotRoutes);
 app.use('/api/admin', adminRoutes);
@@ -153,6 +167,10 @@ app.get('/packages', (req, res) => {
 
 app.get('/destinations', (req, res) => {
   res.sendFile(path.join(__dirname, '../frontend/destinations.html'));
+});
+
+app.get('/payment', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/payments.html'));
 });
 
 app.use((req, res, next) => {

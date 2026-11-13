@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Profile - TravelMind AI</title>
+  <title>My Profile - TravelMind AI</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
+  <link href="css/profile.css" rel="stylesheet">
+  <link href="css/page-effects.css" rel="stylesheet">
 </head>
 <body>
   <header class="tm-header">
@@ -44,212 +46,118 @@
     </nav>
   </header>
 
-  <main class="pt-5" style="padding-top: 80px;">
-    <div class="container py-4">
-      <div class="row mb-4">
-        <div class="col">
-          <nav aria-label="breadcrumb">
-            <ol class="breadcrumb">
-              <li class="breadcrumb-item"><a href="dashboard.html">Dashboard</a></li>
-              <li class="breadcrumb-item active">Profile</li>
-            </ol>
-          </nav>
-          <h1 class="fw-bold">My Profile</h1>
+  <main class="profile-page" style="padding-top: 80px;">
+    <section class="profile-hero">
+      <div class="profile-hero-overlay"></div>
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb profile-breadcrumb">
+            <li class="breadcrumb-item"><a href="dashboard.html">Dashboard</a></li>
+            <li class="breadcrumb-item active">Profile</li>
+          </ol>
+        </nav>
+        <div class="profile-hero-text">
+          <h2>Your Journey, Your Story</h2>
+          <p>Manage your traveler identity and keep your details up to date for smarter trip planning.</p>
         </div>
       </div>
+    </section>
 
-      <div id="profileLoading" class="text-center py-5">
+    <div class="container">
+      <div class="profile-header-card">
+        <div class="profile-avatar-wrap">
+          <img id="profileAvatar" class="profile-avatar" src="/images/default-avatar.jpg" alt="Profile photo">
+          <span class="profile-avatar-status"><i class="fas fa-check"></i></span>
+        </div>
+        <div class="profile-header-info">
+          <p class="profile-eyebrow">Traveler Profile</p>
+          <h1 id="profileHeroName">Traveler</h1>
+          <p class="profile-tagline">Every great journey begins with a single step.</p>
+          <div class="profile-badges">
+            <span class="profile-badge profile-badge-role"><i class="fas fa-shield-alt"></i><span id="profileRole">USER</span></span>
+            <span class="profile-badge profile-badge-since"><i class="fas fa-calendar-plus"></i><span id="profileMemberSince">-</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container profile-body">
+      <div id="profileLoading" class="profile-loading-card text-center py-5">
         <div class="spinner-border text-primary" role="status"></div>
-        <p class="text-muted mt-2">Loading profile...</p>
+        <p class="text-muted mt-3 mb-0">Loading your profile...</p>
       </div>
 
       <div id="profileError" class="alert alert-danger d-none" role="alert"></div>
 
       <div class="row g-4" id="profileContent" style="display:none;">
         <div class="col-lg-4">
-          <div class="card border-0 shadow-sm">
-              <div class="card-body text-center p-4">
-                <img id="profileAvatar" src="" alt="Profile" class="rounded-circle mb-3" style="width: 96px; height: 96px; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1535713875002-d1d0cf377f4d?w=200&q=80'">
-                <h4 id="profileName" class="mb-1"></h4>
-              <span class="badge bg-primary" id="profileRole"></span>
-              <p class="text-muted small mt-2 mb-0"><i class="fas fa-envelope me-1"></i><span id="profileEmail"></span></p>
+          <div class="profile-card">
+            <div class="profile-card-header">
+              <i class="fas fa-address-book"></i>
+              <h5>Contact Information</h5>
             </div>
-          </div>
-        </div>
-        <div class="col-lg-8">
-          <div class="card border-0 shadow-sm">
-            <div class="card-body p-4">
-              <h5 class="card-title mb-4"><i class="fas fa-id-card me-2"></i>Account Details</h5>
-              <table class="table table-borderless">
-                <tbody>
-                  <tr>
-                    <td class="text-muted" style="width: 180px;"><i class="fas fa-hashtag me-2"></i>User ID</td>
-                    <td id="profileId"></td>
-                  </tr>
-                  <tr>
-                    <td class="text-muted"><i class="fas fa-user me-2"></i>Full Name</td>
-                    <td id="profileNameRow"></td>
-                  </tr>
-                  <tr>
-                    <td class="text-muted"><i class="fas fa-envelope me-2"></i>Email</td>
-                    <td id="profileEmailRow"></td>
-                  </tr>
-                  <tr>
-                    <td class="text-muted"><i class="fas fa-phone me-2"></i>Phone</td>
-                    <td id="profilePhone"></td>
-                  </tr>
-                  <tr>
-                    <td class="text-muted"><i class="fas fa-shield-alt me-2"></i>Role</td>
-                    <td id="profileRoleRow"></td>
-                  </tr>
-                  <tr>
-                    <td class="text-muted"><i class="fas fa-calendar-plus me-2"></i>Member Since</td>
-                    <td id="profileJoined"></td>
-                  </tr>
-                </tbody>
-              </table>
-              <div class="d-flex gap-2 mt-4">
-                <a href="dashboard.html" class="btn btn-outline-primary"><i class="fas fa-arrow-left me-1"></i>Back to Dashboard</a>
-                <a href="my-bookings.html" class="btn btn-primary"><i class="fas fa-suitcase me-1"></i>My Bookings</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="row g-4 mt-1" id="travelPreferencesSection">
-        <div class="col-12">
-          <div class="card border-0 shadow-sm" id="travel-preferences">
-            <div class="card-body p-4">
-              <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+            <div class="contact-list">
+              <div class="contact-item">
+                <span class="contact-icon"><i class="fas fa-envelope"></i></span>
                 <div>
-                  <h5 class="card-title mb-1"><i class="fas fa-sliders-h me-2 text-primary"></i>Travel Preferences</h5>
-                  <p class="text-muted small mb-0">Save your preferences to get personalized AI recommendations.</p>
+                  <span class="contact-label">Email Address</span>
+                  <span class="contact-value" id="profileEmail">-</span>
                 </div>
-                <span class="badge bg-secondary" id="prefStatusBadge">Not saved</span>
               </div>
-
-              <div id="prefLoading" class="text-center py-3 d-none" aria-live="polite">
-                <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
-                <span class="ms-2 text-muted small">Loading preferences...</span>
-              </div>
-              <div id="prefSuccess" class="alert alert-success d-none" role="alert"></div>
-              <div id="prefError" class="alert alert-danger d-none" role="alert"></div>
-
-              <form id="preferencesForm" novalidate>
-                <div class="row g-4">
-                  <div class="col-md-6">
-                    <label class="form-label fw-semibold">A. Preferred Travel Types <span class="text-muted fw-normal">(multiple)</span></label>
-                    <div class="row g-1" id="prefTravelTypes">
-                      <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="preferred_travel_types" value="Adventure" id="ptt1"><label class="form-check-label" for="ptt1">Adventure</label></div></div>
-                      <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="preferred_travel_types" value="Nature" id="ptt2"><label class="form-check-label" for="ptt2">Nature</label></div></div>
-                      <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="preferred_travel_types" value="Beach" id="ptt3"><label class="form-check-label" for="ptt3">Beach</label></div></div>
-                      <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="preferred_travel_types" value="Historical Places" id="ptt4"><label class="form-check-label" for="ptt4">Historical Places</label></div></div>
-                      <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="preferred_travel_types" value="Cultural Tourism" id="ptt5"><label class="form-check-label" for="ptt5">Cultural Tourism</label></div></div>
-                      <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="preferred_travel_types" value="Religious Tourism" id="ptt6"><label class="form-check-label" for="ptt6">Religious Tourism</label></div></div>
-                      <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="preferred_travel_types" value="Wildlife" id="ptt7"><label class="form-check-label" for="ptt7">Wildlife</label></div></div>
-                      <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="preferred_travel_types" value="Hill Stations" id="ptt8"><label class="form-check-label" for="ptt8">Hill Stations</label></div></div>
-                    </div>
-                  </div>
-
-                  <div class="col-md-6">
-                    <label class="form-label fw-semibold">B. Preferred Destinations <span class="text-muted fw-normal">(multiple)</span></label>
-                    <div class="row g-1" id="prefDestinations">
-                      <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="preferred_destinations" value="Kerala" id="pd1"><label class="form-check-label" for="pd1">Kerala</label></div></div>
-                      <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="preferred_destinations" value="Karnataka" id="pd2"><label class="form-check-label" for="pd2">Karnataka</label></div></div>
-                      <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="preferred_destinations" value="Tamil Nadu" id="pd3"><label class="form-check-label" for="pd3">Tamil Nadu</label></div></div>
-                      <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="preferred_destinations" value="Goa" id="pd4"><label class="form-check-label" for="pd4">Goa</label></div></div>
-                      <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="preferred_destinations" value="Rajasthan" id="pd5"><label class="form-check-label" for="pd5">Rajasthan</label></div></div>
-                      <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="preferred_destinations" value="Himachal Pradesh" id="pd6"><label class="form-check-label" for="pd6">Himachal Pradesh</label></div></div>
-                      <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="preferred_destinations" value="Other" id="pd7"><label class="form-check-label" for="pd7">Other</label></div></div>
-                    </div>
-                  </div>
-
-                  <div class="col-md-6">
-                    <label class="form-label fw-semibold" for="budget_preference">C. Budget Preference</label>
-                    <select class="form-select" id="budget_preference" name="budget_preference">
-                      <option value="">Select budget range</option>
-                      <option value="Budget (Below ₹5,000)">Budget (Below ₹5,000)</option>
-                      <option value="Moderate (₹5,000–₹15,000)">Moderate (₹5,000–₹15,000)</option>
-                      <option value="Premium (₹15,000–₹30,000)">Premium (₹15,000–₹30,000)</option>
-                      <option value="Luxury (Above ₹30,000)">Luxury (Above ₹30,000)</option>
-                    </select>
-                  </div>
-
-                  <div class="col-md-6">
-                    <label class="form-label fw-semibold" for="accommodation_preference">D. Accommodation Preference</label>
-                    <select class="form-select" id="accommodation_preference" name="accommodation_preference">
-                      <option value="">Select accommodation</option>
-                      <option value="Budget Hotels">Budget Hotels</option>
-                      <option value="Standard Hotels">Standard Hotels</option>
-                      <option value="Luxury Hotels">Luxury Hotels</option>
-                      <option value="Resorts">Resorts</option>
-                      <option value="Homestays">Homestays</option>
-                    </select>
-                  </div>
-
-                  <div class="col-md-6">
-                    <label class="form-label fw-semibold" for="travel_style">E. Travel Style</label>
-                    <select class="form-select" id="travel_style" name="travel_style">
-                      <option value="">Select travel style</option>
-                      <option value="Solo">Solo</option>
-                      <option value="Family">Family</option>
-                      <option value="Friends">Friends</option>
-                      <option value="Couple">Couple</option>
-                      <option value="Group">Group</option>
-                    </select>
-                  </div>
-
-                  <div class="col-md-6">
-                    <label class="form-label fw-semibold">F. Preferred Activities <span class="text-muted fw-normal">(multiple)</span></label>
-                    <div class="row g-1" id="prefActivities">
-                      <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="preferred_activities" value="Trekking" id="pa1"><label class="form-check-label" for="pa1">Trekking</label></div></div>
-                      <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="preferred_activities" value="Photography" id="pa2"><label class="form-check-label" for="pa2">Photography</label></div></div>
-                      <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="preferred_activities" value="Sightseeing" id="pa3"><label class="form-check-label" for="pa3">Sightseeing</label></div></div>
-                      <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="preferred_activities" value="Shopping" id="pa4"><label class="form-check-label" for="pa4">Shopping</label></div></div>
-                      <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="preferred_activities" value="Food Exploration" id="pa5"><label class="form-check-label" for="pa5">Food Exploration</label></div></div>
-                      <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="preferred_activities" value="Camping" id="pa6"><label class="form-check-label" for="pa6">Camping</label></div></div>
-                      <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="preferred_activities" value="Boating" id="pa7"><label class="form-check-label" for="pa7">Boating</label></div></div>
-                      <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="preferred_activities" value="Wildlife Safari" id="pa8"><label class="form-check-label" for="pa8">Wildlife Safari</label></div></div>
-                    </div>
-                  </div>
-
-                  <div class="col-12"><hr class="my-1"><div class="fw-semibold mb-1">G. Additional Preferences</div></div>
-
-                  <div class="col-md-4">
-                    <label class="form-label" for="preferred_trip_duration">Preferred trip duration</label>
-                    <input type="text" class="form-control" id="preferred_trip_duration" name="preferred_trip_duration" placeholder="e.g., 3-5 days">
-                  </div>
-                  <div class="col-md-4">
-                    <label class="form-label" for="preferred_travel_pace">Preferred travel pace</label>
-                    <select class="form-select" id="preferred_travel_pace" name="preferred_travel_pace">
-                      <option value="">Select pace</option>
-                      <option value="Relaxed">Relaxed</option>
-                      <option value="Balanced">Balanced</option>
-                      <option value="Fast-paced">Fast-paced</option>
-                    </select>
-                  </div>
-                  <div class="col-md-4">
-                    <label class="form-label" for="dietary_preference">Dietary preference</label>
-                    <select class="form-select" id="dietary_preference" name="dietary_preference">
-                      <option value="">Select dietary preference</option>
-                      <option value="Vegetarian">Vegetarian</option>
-                      <option value="Non-Vegetarian">Non-Vegetarian</option>
-                      <option value="No Preference">No Preference</option>
-                    </select>
-                  </div>
-                  <div class="col-12">
-                    <label class="form-label" for="additional_requirements">Additional travel requirements <span class="text-muted">(optional)</span></label>
-                    <textarea class="form-control" id="additional_requirements" name="additional_requirements" rows="3" maxlength="2000" placeholder="Any special requirements, accessibility needs, etc."></textarea>
-                  </div>
-
-                  <div class="col-12 d-flex flex-wrap gap-2 align-items-center">
-                    <button type="submit" class="btn btn-primary" id="prefSaveBtn"><i class="fas fa-save me-1"></i><span id="prefSaveBtnText">Save Preferences</span></button>
-                    <button type="button" class="btn btn-outline-secondary d-none" id="prefUpdateBtn"><i class="fas fa-sync-alt me-1"></i>Update Preferences</button>
-                    <a href="dashboard.html" class="btn btn-link ms-auto">Back to Dashboard</a>
-                  </div>
+              <div class="contact-item">
+                <span class="contact-icon"><i class="fas fa-phone"></i></span>
+                <div>
+                  <span class="contact-label">Phone Number</span>
+                  <span class="contact-value" id="profilePhone">-</span>
                 </div>
-              </form>
+              </div>
+              <div class="contact-item">
+                <span class="contact-icon"><i class="fas fa-user-shield"></i></span>
+                <div>
+                  <span class="contact-label">Account Role</span>
+                  <span class="contact-value" id="profileRoleRow">-</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="profile-card">
+            <div class="profile-card-header">
+              <i class="fas fa-id-card"></i>
+              <h5>Account Details</h5>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-item">
+                <div class="detail-label"><i class="fas fa-hashtag"></i>User ID</div>
+                <div class="detail-value" id="profileId">-</div>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label"><i class="fas fa-user"></i>Full Name</div>
+                <div class="detail-value" id="profileNameRow">-</div>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label"><i class="fas fa-envelope"></i>Email</div>
+                <div class="detail-value" id="profileEmailRow">-</div>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label"><i class="fas fa-phone"></i>Phone</div>
+                <div class="detail-value" id="profilePhoneRow">-</div>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label"><i class="fas fa-shield-alt"></i>Role</div>
+                <div class="detail-value" id="profileRoleBadge">-</div>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label"><i class="fas fa-calendar-plus"></i>Member Since</div>
+                <div class="detail-value" id="profileJoined">-</div>
+              </div>
+            </div>
+            <div class="profile-actions">
+              <a href="dashboard.html" class="btn btn-outline-primary"><i class="fas fa-arrow-left me-1"></i>Back to Dashboard</a>
+              <a href="my-bookings.html" class="btn btn-primary"><i class="fas fa-suitcase me-1"></i>My Bookings</a>
+              <a href="packages.html" class="btn btn-outline-secondary"><i class="fas fa-compass me-1"></i>Explore Packages</a>
             </div>
           </div>
         </div>
@@ -257,31 +165,31 @@
     </div>
   </main>
 
-  <footer class="bg-dark text-white py-4 mt-5">
+  <footer class="tm-footer mt-5">
     <div class="container">
       <div class="row">
-        <div class="col-md-4">
-          <h5><i class="fas fa-compass me-2"></i>TravelMind AI</h5>
-          <p class="text-muted">Plan Smarter. Travel Better.</p>
+        <div class="col-md-4 mb-4 mb-md-0">
+          <h5 class="tm-footer-title"><i class="fas fa-compass me-2"></i>TravelMind AI</h5>
+          <p class="tm-footer-text">Plan Smarter. Travel Better.</p>
         </div>
-        <div class="col-md-4">
-          <h5>Quick Links</h5>
-          <ul class="list-unstyled">
-            <li><a href="destinations.html" class="text-muted text-decoration-none">Destinations</a></li>
-            <li><a href="packages.html" class="text-muted text-decoration-none">Packages</a></li>
-            <li><a href="ai-planner.html" class="text-muted text-decoration-none">AI Planner</a></li>
+        <div class="col-md-4 mb-4 mb-md-0">
+          <h5 class="tm-footer-title">Quick Links</h5>
+          <ul class="tm-footer-links">
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="packages.html">Packages</a></li>
+            <li><a href="ai-planner.html">AI Planner</a></li>
           </ul>
         </div>
         <div class="col-md-4">
-          <h5>Connect</h5>
-          <div class="social-links">
-            <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
-            <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
-            <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+          <h5 class="tm-footer-title">Connect</h5>
+          <div class="tm-social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
           </div>
         </div>
       </div>
-      <hr class="my-4">
+      <hr class="tm-footer-divider">
       <p class="tm-footer-copy">&copy; 2026 TravelMind AI</p>
     </div>
   </footer>
@@ -292,6 +200,13 @@
     function escapeHtml(str) {
       if (!str) return '';
       return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+    }
+
+    function formatMemberSince(value) {
+      if (!value) return '-';
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return '-';
+      return date.toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' });
     }
 
     async function loadProfile() {
@@ -308,20 +223,28 @@
         }
 
         const name = user.name || 'Traveler';
-        document.getElementById('profileName').textContent = name;
-        document.getElementById('profileNameRow').textContent = name;
-        document.getElementById('profileEmail').textContent = user.email || '';
-        document.getElementById('profileEmailRow').textContent = user.email || '';
-        document.getElementById('profilePhone').textContent = user.phone || 'Not provided';
-        document.getElementById('profileRole').textContent = (user.role || 'user').toUpperCase();
-        document.getElementById('profileRoleRow').textContent = (user.role || 'user').toUpperCase();
-        document.getElementById('profileId').textContent = user.id || '-';
-        document.getElementById('profileJoined').textContent = user.created_at
-          ? new Date(user.created_at).toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })
-          : '-';
-        document.getElementById('profileAvatar').src = `https://images.unsplash.com/photo-1535713875002-d1d0cf377f4d?w=200&q=80`;
+        const email = user.email || 'Not provided';
+        const phone = user.phone || 'Not provided';
+        const role = (user.role || 'user').toUpperCase();
+        const joined = formatMemberSince(user.created_at);
 
-        content.style.display = 'block';
+        document.getElementById('profileHeroName').textContent = name;
+        document.getElementById('profileRole').textContent = role;
+        document.getElementById('profileMemberSince').textContent = user.created_at ? `Joined ${joined}` : 'New traveler';
+
+        document.getElementById('profileNameRow').textContent = name;
+        document.getElementById('profileEmail').textContent = email;
+        document.getElementById('profilePhone').textContent = phone;
+        document.getElementById('profileEmailRow').textContent = email;
+        document.getElementById('profilePhoneRow').textContent = phone;
+        document.getElementById('profileRoleRow').textContent = role;
+        document.getElementById('profileRoleBadge').textContent = role;
+        document.getElementById('profileId').textContent = user.id || '-';
+        document.getElementById('profileJoined').textContent = joined;
+
+        document.getElementById('profileAvatar').src = '/images/default-avatar.jpg';
+
+        content.style.display = 'flex';
       } catch (error) {
         console.error('Failed to load profile:', error);
         errorDiv.textContent = error.message || 'Failed to load profile';
@@ -376,13 +299,6 @@
         });
       }
 
-      const prefForm = document.getElementById('preferencesForm');
-      const prefUpdateBtn = document.getElementById('prefUpdateBtn');
-      if (prefForm) prefForm.addEventListener('submit', (e) => { e.preventDefault(); savePreferences('save'); });
-      if (prefUpdateBtn) prefUpdateBtn.addEventListener('click', () => savePreferences('update'));
-
-      window.addEventListener('hashchange', focusPreferencesSection);
-
       const navToggle = document.getElementById('tmNavToggle');
       const navLinks = document.getElementById('tmNavLinks');
       if (navToggle && navLinks) {
@@ -398,9 +314,8 @@
 
       if (!Auth.requireAuth()) return;
       loadProfile();
-      loadPreferences();
-      focusPreferencesSection();
     });
   </script>
+  <script src="js/page-effects.js"></script>
 </body>
 </html>

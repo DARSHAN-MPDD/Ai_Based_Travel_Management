@@ -7,6 +7,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
+  <link href="css/page-effects.css" rel="stylesheet">
 </head>
 <body>
   <header class="tm-header">
@@ -24,6 +25,7 @@
           <li class="tm-nav-item"><a class="tm-nav-link" href="index.html">Home</a></li>
           <li class="tm-nav-item"><a class="tm-nav-link" href="destinations.html">Destinations</a></li>
           <li class="tm-nav-item"><a class="tm-nav-link active" href="packages.html">Packages</a></li>
+
           <li class="tm-nav-item"><a class="tm-nav-link" href="ai-planner.html">AI Planner</a></li>
           <li class="tm-nav-item" id="tmNavLoginItem"><a class="tm-nav-link" href="login.html" id="navLogin">Login</a></li>
           <li class="tm-nav-item" id="tmNavRegisterItem"><a class="tm-nav-link" href="register.html" id="navRegister">Register</a></li>
@@ -191,7 +193,7 @@
                 ${inclusionBadges ? `<div class="mb-2">${inclusionBadges}</div>` : ''}
                 <div class="d-flex justify-content-between align-items-center mt-3">
                   <span class="h5 mb-0 text-primary">${formatInr(pkg.price_per_person)}<small class="text-muted fs-6">/person</small></span>
-                  <a href="booking.html" class="btn btn-primary btn-sm"><i class="fas fa-calendar-check me-1"></i>Book Now</a>
+                  <a href="payments.html?package_id=${pkg.id}" class="btn btn-primary btn-sm"><i class="fas fa-calendar-check me-1"></i>Book Now</a>
                 </div>
                 <p class="text-muted small mt-2 mb-0"><i class="fas fa-users me-1"></i>Max ${pkg.max_travelers || '-'} travelers</p>
               </div>
@@ -266,6 +268,7 @@
       loadPackages();
     });
   </script>
+  <script src="js/page-effects.js"></script>
 </body>
 </html>
 
