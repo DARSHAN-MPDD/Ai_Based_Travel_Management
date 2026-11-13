@@ -8,8 +8,39 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
   <link href="css/page-effects.css" rel="stylesheet">
+  <link href="css/intro.css" rel="stylesheet">
+  <script>
+    try {
+      if (sessionStorage.getItem('tmIntroSeen') === '1') {
+        document.documentElement.classList.add('tm-intro-done');
+      }
+    } catch (e) {}
+  </script>
+  <noscript><style>#tmIntro{display:none!important}</style></noscript>
 </head>
 <body>
+  <div id="tmIntro" class="tm-intro" role="dialog" aria-label="Welcome to TravelMind AI">
+    <div class="tm-intro__media" aria-hidden="true">
+      <div class="tm-intro__scene" style="background-image:url('assets/images/intro-valley.jpg')"></div>
+    </div>
+    <div class="tm-intro__tint" aria-hidden="true"></div>
+    <div class="tm-intro__grade" aria-hidden="true"></div>
+    <div class="tm-intro__grain" aria-hidden="true"></div>
+    <div class="tm-intro__brand" id="tmIntroBrand">
+      <div class="tm-intro__brand-mark" aria-hidden="true">
+        <svg class="tm-intro__compass" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="2.5" opacity="0.9"></circle>
+          <path d="M24 9 L28.5 24 L24 39 L19.5 24 Z" fill="currentColor"></path>
+          <path d="M9 24 L24 19.5 L39 24 L24 28.5 Z" fill="currentColor" opacity="0.55"></path>
+          <circle cx="24" cy="24" r="2.4" fill="#05070d"></circle>
+        </svg>
+      </div>
+      <div class="tm-intro__title">TravelMind <span>AI</span></div>
+      <p class="tm-intro__tagline">Plan smarter. Travel better.</p>
+      <span class="tm-intro__rule" aria-hidden="true"></span>
+    </div>
+    <div class="tm-intro__progress" aria-hidden="true"><span id="tmIntroProgress"></span></div>
+  </div>
   <!-- Centered, rounded, transparent navigation bar -->
   <header class="tm-header">
     <nav class="tm-nav">
@@ -39,7 +70,7 @@
   <main>
     <!-- Full-width hero section with background image and overlay -->
     <section class="hero-landing">
-      <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1920&q=80');"></div>
+      <div class="hero-bg" style="background-image: url('assets/images/intro-valley.jpg');"></div>
       <div class="hero-overlay"></div>
       <div class="hero-content">
         <div class="hero-center">
@@ -322,6 +353,7 @@
       applyLocalDestImages();
     });
   </script>
+  <script src="js/intro.js"></script>
   <script src="js/page-effects.js"></script>
 </body>
 </html>
