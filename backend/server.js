@@ -173,6 +173,10 @@ app.get('/payment', (req, res) => {
   res.sendFile(path.join(__dirname, '../frontend/payments.html'));
 });
 
+app.get('/preferences', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/preferences.html'));
+});
+
 app.use((req, res, next) => {
   res.status(404).json({
     success: false,

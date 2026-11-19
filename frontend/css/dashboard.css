@@ -82,6 +82,7 @@
 .action-icon-packages { background: var(--secondary-soft); color: var(--secondary-dark); }
 .action-icon-bookings { background: var(--primary-soft); color: var(--primary); }
 .action-icon-chatbot { background: var(--accent-soft); color: var(--accent-dark); }
+.action-icon-preferences { background: var(--primary-soft); color: var(--primary-dark); }
 .action-icon-profile { background: var(--secondary-soft); color: var(--secondary-dark); }
 
 .action-card h6 {
