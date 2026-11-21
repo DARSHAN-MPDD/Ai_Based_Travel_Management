@@ -3,11 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Travel Packages - TravelMind AI</title>
+<title>Travel Packages - TravelMind AI</title>
+  <link rel="icon" href="data:,">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
   <link href="css/page-effects.css" rel="stylesheet">
+  <style>
+    .package-carousel { background: #1e3a5f; }
+    .package-carousel .carousel-item,
+    .package-slide-img { height: 200px; }
+    .package-slide-img { width: 100%; object-fit: cover; display: block; }
+    .package-carousel .carousel-indicators {
+      margin: 0 auto 10px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(20, 43, 74, 0.45);
+      width: fit-content;
+      left: 50%;
+      right: auto;
+      bottom: 10px;
+      transform: translateX(-50%);
+      z-index: 3;
+    }
+    .package-carousel .carousel-indicators [data-bs-target] {
+      width: 8px; height: 8px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.7);
+      background-color: rgba(255,255,255,0.55);
+      margin: 0 2px;
+    }
+    .package-carousel .carousel-indicators .active {
+      background-color: #FF9F43;
+      border-color: #FF9F43;
+    }
+    .package-carousel .carousel-control-prev,
+    .package-carousel .carousel-control-next { width: 12%; opacity: 0.9; }
+    .package-carousel .carousel-control-prev-icon,
+    .package-carousel .carousel-control-next-icon {
+      background-color: rgba(20, 43, 74, 0.55);
+      border-radius: 50%;
+      width: 36px; height: 36px;
+      background-size: 55% 55%;
+      padding: 9px;
+    }
+    .package-carousel .carousel-control-prev:hover,
+    .package-carousel .carousel-control-next:hover { opacity: 1; }
+  </style>
 </head>
 <body>
   <header class="tm-header">
@@ -26,7 +67,8 @@
           <li class="tm-nav-item"><a class="tm-nav-link" href="destinations.html">Destinations</a></li>
           <li class="tm-nav-item"><a class="tm-nav-link active" href="packages.html">Packages</a></li>
 
-          <li class="tm-nav-item"><a class="tm-nav-link" href="ai-planner.html">AI Planner</a></li>
+<li class="tm-nav-item"><a class="tm-nav-link" href="ai-planner.html">AI Planner</a></li>
+          <li class="tm-nav-item"><a class="tm-nav-link" href="budget-calculator.html">Budget Calculator</a></li>
           <li class="tm-nav-item" id="tmNavLoginItem"><a class="tm-nav-link" href="login.html" id="navLogin">Login</a></li>
           <li class="tm-nav-item" id="tmNavRegisterItem"><a class="tm-nav-link" href="register.html" id="navRegister">Register</a></li>
           <li class="tm-nav-item" id="tmNavDashboardItem" style="display:none;"><a class="tm-nav-link tm-nav-cta" href="dashboard.html" id="navDashboard">Dashboard</a></li>
@@ -134,18 +176,36 @@
 
     function renderPackageImage(pkg) {
       const destName = pkg.destination_name || 'destination';
-      const chain = getImageChain(destName);
-      const primary = pkg.image_url || chain[0];
-      const fallbacks = chain.filter(url => url !== primary).slice(0, 2);
+      const chain = getImageChain(destName).filter(Boolean);
+      if (!chain.length) chain.push(pkg.image_url);
+      const cid = 'pkgCarousel' + pkg.id;
 
-      let imgHtml = `<img src="${primary}" class="card-img-top" alt="${escapeHtml(pkg.name)}" style="height: 180px; object-fit: cover;" onerror="this.onerror=null;this.src='${fallbacks[0] || chain[0]}';this.onerror=function(){this.src='${fallbacks[1] || chain[0]}';}">`;
+      const slides = chain.map((url, i) =>
+        `<div class="carousel-item${i === 0 ? ' active' : ''}">` +
+          `<img src="${url}" class="d-block w-100 package-slide-img" alt="${escapeHtml(pkg.name)} — photo ${i + 1}" loading="lazy" onerror="this.onerror=null;this.src='${chain[0]}';">` +
+        `</div>`
+      ).join('');
 
-      const related = getRelatedImages(destName);
-      if (related.length > 0) {
-        imgHtml += `<div class="related-images mt-2">${related.map((url, i) => `<img src="${url}" class="related-img" alt="Related ${i + 1}" onerror="this.style.display='none'" style="width:48px;height:48px;object-fit:cover;border-radius:4px;margin-right:4px;border:2px solid #ddd;">`).join('')}</div>`;
-      }
+      const dots = chain.map((_, i) =>
+        `<button type="button" data-bs-target="#${cid}" data-bs-slide-to="${i}" class="${i === 0 ? 'active' : ''}" aria-label="Go to photo ${i + 1}"></button>`
+      ).join('');
 
-      return imgHtml;
+      const controls = chain.length > 1 ? `
+        <button class="carousel-control-prev" type="button" data-bs-target="#${cid}" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#${cid}" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>` : '';
+
+      return `
+        <div id="${cid}" class="carousel slide package-carousel">
+          ${chain.length > 1 ? `<div class="carousel-indicators">${dots}</div>` : ''}
+          <div class="carousel-inner">${slides}</div>
+          ${controls}
+        </div>`;
     }
 
     async function loadPackages() {
@@ -200,6 +260,13 @@
             </div>
           </div>`;
         }).join('');
+
+        // Initialize Bootstrap carousels for dynamically rendered package images.
+        document.querySelectorAll('.package-carousel').forEach(function (el) {
+          if (window.bootstrap && bootstrap.Carousel) {
+            bootstrap.Carousel.getOrCreateInstance(el, { interval: false, ride: false, touch: true, pause: 'hover' });
+          }
+        });
       } catch (error) {
         console.error('Failed to load packages:', error);
         errorDiv.textContent = error.message || 'Failed to load packages';

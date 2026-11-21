@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Group Trips - TravelMind AI</title>
+  <link rel="icon" href="data:,">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link href="css/page-effects.css" rel="stylesheet">
+</head>
+<body>
+  <header class="tm-header">
+    <nav class="tm-nav">
+      <div class="tm-nav-container">
+        <a class="tm-logo" href="index.html"><i class="fas fa-compass me-2"></i>TravelMind AI</a>
+        <button class="tm-nav-toggle" type="button" aria-label="Toggle navigation" id="tmNavToggle">
+          <span class="tm-nav-toggle-bar"></span>
+          <span class="tm-nav-toggle-bar"></span>
+          <span class="tm-nav-toggle-bar"></span>
+        </button>
+        <ul class="tm-nav-links" id="tmNavLinks">
+          <li class="tm-nav-item"><a class="tm-nav-link" href="dashboard.html">Dashboard</a></li>
+          <li class="tm-nav-item"><a class="tm-nav-link" href="destinations.html">Destinations</a></li>
+          <li class="tm-nav-item"><a class="tm-nav-link" href="packages.html">Packages</a></li>
+          <li class="tm-nav-item"><a class="tm-nav-link" href="budget-calculator.html">Budget Calculator</a></li>
+          <li class="tm-nav-item"><a class="tm-nav-link active" href="group-trips.html">Group Trips</a></li>
+          <li class="tm-nav-item"><a class="tm-nav-link" href="profile.html">Profile</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+  <main style="padding-top: 80px;">
+    <div class="container py-4">
+      <div class="row mb-4">
+        <div class="col"><h1 class="fw-bold">Group Trips</h1><p class="text-muted">Plan together and split costs</p></div>
+        <div class="col-auto"><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createModal"><i class="fas fa-plus me-1"></i>New Group Trip</button></div>
+      </div>
+      <div id="list"></div>
+    </div>
+  </main>
+  <div class="modal fade" id="createModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title">Create Group Trip</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <input id="gname" class="form-control mb-2" placeholder="Trip name">
+          <input id="gtravelers" type="number" class="form-control mb-2" placeholder="Travelers" value="2">
+          <input id="gdate" type="date" class="form-control mb-2">
+          <input id="gtotal" type="number" class="form-control mb-2" placeholder="Total amount">
+        </div>
+        <div class="modal-footer"><button class="btn btn-primary" id="createBtn">Create</button></div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/page-effects.js"></script>
+  <script>
+    (function () {
+      var navToggle = document.getElementById('tmNavToggle');
+      var navLinks = document.getElementById('tmNavLinks');
+      if (navToggle && navLinks) {
+        navToggle.addEventListener('click', function () {
+          navLinks.classList.toggle('tm-nav-links-open');
+        });
+        navLinks.querySelectorAll('.tm-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            navLinks.classList.remove('tm-nav-links-open');
+          });
+        });
+      }
+    })();
+
+    async function load() {
+      const el = document.getElementById('list');
+      try {
+        const r = await apiRequest('/group-trips');
+        if (!r.success || !r.data.length) { el.innerHTML = '<p class="text-muted">No group trips yet.</p>'; return; }
+        el.innerHTML = r.data.map(t => `<div class="card mb-3"><div class="card-body"><h5>${t.name}</h5><p class="mb-1">Travelers: ${t.travelers} | Total: ${t.total_amount} | Status: ${t.status}</p><button class="btn btn-sm btn-outline-danger" onclick="del(${t.id})">Delete</button></div></div>`).join('');
+      } catch (err) {
+        el.innerHTML = '<div class="alert alert-danger">Could not load group trips. Please try again later.</div>';
+      }
+    }
+    document.getElementById('createBtn').addEventListener('click', async () => {
+      const body = { name: document.getElementById('gname').value, travelers: +document.getElementById('gtravelers').value, travel_date: document.getElementById('gdate').value, total_amount: +document.getElementById('gtotal').value };
+      try {
+        await apiRequest('/group-trips', { method: 'POST', body: JSON.stringify(body) });
+        bootstrap.Modal.getInstance(document.getElementById('createModal')).hide();
+        load();
+      } catch (err) {
+        alert((err && err.message) || 'Could not create the group trip.');
+      }
+    });
+    async function del(id){ try { await apiRequest('/group-trips/'+id, { method: 'DELETE' }); load(); } catch (err) { alert((err && err.message) || 'Could not delete the group trip.'); } }
+    load();
+  </script>
+</body>
+</html>

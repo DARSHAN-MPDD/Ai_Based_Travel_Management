@@ -15,6 +15,8 @@ const paymentControllerRoutes = require('./routes/paymentControllerRoutes');
 const reviewRoutes = require('./routes/reviewRoutes');
 const chatbotRoutes = require('./routes/chatbotRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const wishlistRoutes = require('./routes/wishlistRoutes');
+const groupTripRoutes = require('./routes/groupTripRoutes');
 
 const app = express();
 
@@ -153,6 +155,8 @@ app.use('/api/payments', paymentControllerRoutes);
 app.use('/api/reviews', reviewRoutes);
 app.use('/api/chatbot', chatbotRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/wishlist', wishlistRoutes);
+app.use('/api/group-trips', groupTripRoutes);
 
 app.use(express.static(path.join(__dirname, '../frontend')));
 app.use('/images', express.static(path.join(__dirname, '../images')));
@@ -177,13 +181,20 @@ app.get('/preferences', (req, res) => {
   res.sendFile(path.join(__dirname, '../frontend/preferences.html'));
 });
 
+app.get('/group-trips', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/group-trips.html'));
+});
+
+app.get('/budget-calculator', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/budget-calculator.html'));
+});
+
 app.use((req, res, next) => {
   res.status(404).json({
     success: false,
     message: 'Route not found'
   });
 });
-
 app.use((err, req, res, next) => {
   console.error('Server error:', err);
   res.status(500).json({

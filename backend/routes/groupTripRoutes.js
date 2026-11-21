@@ -1,0 +1,11 @@
+const express = require('express');
+const router = express.Router();
+const { authenticateToken } = require('../middleware/authMiddleware');
+const c = require('../controllers/groupTripController');
+router.get('/', authenticateToken, c.getGroupTrips);
+router.post('/', authenticateToken, c.createGroupTrip);
+router.get('/:id', authenticateToken, c.getGroupTripById);
+router.post('/:id/members', authenticateToken, c.addMember);
+router.put('/:id/split', authenticateToken, c.updateSplit);
+router.delete('/:id', authenticateToken, c.deleteGroupTrip);
+module.exports = router;

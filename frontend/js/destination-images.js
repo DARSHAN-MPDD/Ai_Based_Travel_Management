@@ -35,8 +35,7 @@
   };
 
   // Stable fallback images used when a destination has no local mapping.
-  const FALLBACK_PRIMARY =
-    'https://images.unsplash.com/photo-1526525108745-5f7e7a9c1f7e?w=800&q=80';
+  const FALLBACK_PRIMARY = '/images/1.1.jpg';
   const FALLBACK_GALLERY = [
     'https://images.pexels.com/photos/3267664/pexels-photo-3267664.jpeg?w=800',
     'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80'

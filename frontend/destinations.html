@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Destinations - TravelMind AI</title>
+<title>Destinations - TravelMind AI</title>
+  <link rel="icon" href="data:,">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
@@ -26,7 +27,8 @@
           <li class="tm-nav-item"><a class="tm-nav-link active" href="destinations.html">Destinations</a></li>
           <li class="tm-nav-item"><a class="tm-nav-link" href="packages.html">Packages</a></li>
 
-          <li class="tm-nav-item"><a class="tm-nav-link" href="ai-planner.html">AI Planner</a></li>
+<li class="tm-nav-item"><a class="tm-nav-link" href="ai-planner.html">AI Planner</a></li>
+          <li class="tm-nav-item"><a class="tm-nav-link" href="budget-calculator.html">Budget Calculator</a></li>
           <li class="tm-nav-item" id="tmNavLoginItem"><a class="tm-nav-link" href="login.html" id="navLogin">Login</a></li>
           <li class="tm-nav-item" id="tmNavRegisterItem"><a class="tm-nav-link" href="register.html" id="navRegister">Register</a></li>
           <li class="tm-nav-item" id="tmNavDashboardItem" style="display:none;"><a class="tm-nav-link tm-nav-cta" href="dashboard.html" id="navDashboard">Dashboard</a></li>
@@ -155,7 +157,18 @@
 
         const destinations = result.data || [];
 
-        if (destinations.length === 0) {
+        // Optional search filter (?search=) so the homepage search box works.
+        const searchQuery = new URLSearchParams(window.location.search).get('search');
+        const filtered = searchQuery
+          ? destinations.filter(function (d) {
+              const q = searchQuery.toLowerCase();
+              return (d.name || '').toLowerCase().includes(q) ||
+                     (d.location || '').toLowerCase().includes(q) ||
+                     (d.category || '').toLowerCase().includes(q);
+            })
+          : destinations;
+
+        if (filtered.length === 0) {
           list.innerHTML = `
             <div class="col-12 text-center py-5">
               <i class="fas fa-map fa-3x text-muted mb-3"></i>
@@ -164,7 +177,7 @@
           return;
         }
 
-        list.innerHTML = destinations.map(dest => `
+        list.innerHTML = filtered.map(dest => `
           <div class="col-md-6 col-lg-4">
             <a href="destination.html?id=${dest.id}" class="text-decoration-none">
               <div class="card destination-card h-100">

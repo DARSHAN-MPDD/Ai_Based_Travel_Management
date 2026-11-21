@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TravelMind AI - Plan Smarter. Travel Better.</title>
+  <title>TravelMind AI - Explore the World with AI Travel Planning</title>
+  <link rel="icon" href="data:,">
+  <meta name="description" content="Discover amazing destinations, plan smarter journeys and manage your travel budget with AI-powered travel planning.">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
+  <link href="css/home.css" rel="stylesheet">
   <link href="css/page-effects.css" rel="stylesheet">
   <link href="css/intro.css" rel="stylesheet">
   <script>
@@ -19,6 +22,7 @@
   <noscript><style>#tmIntro{display:none!important}</style></noscript>
 </head>
 <body>
+  <!-- Cinematic intro overlay (dismissed automatically or with Escape) -->
   <div id="tmIntro" class="tm-intro" role="dialog" aria-label="Welcome to TravelMind AI">
     <div class="tm-intro__media" aria-hidden="true">
       <div class="tm-intro__scene" style="background-image:url('assets/images/intro-valley.jpg')"></div>
@@ -41,7 +45,8 @@
     </div>
     <div class="tm-intro__progress" aria-hidden="true"><span id="tmIntroProgress"></span></div>
   </div>
-  <!-- Centered, rounded, transparent navigation bar -->
+
+  <!-- Responsive navigation -->
   <header class="tm-header">
     <nav class="tm-nav">
       <div class="tm-nav-container">
@@ -56,301 +61,512 @@
         <ul class="tm-nav-links" id="tmNavLinks">
           <li class="tm-nav-item"><a class="tm-nav-link active" href="index.html">Home</a></li>
           <li class="tm-nav-item"><a class="tm-nav-link" href="destinations.html">Destinations</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="ai-planner.html">AI Planner</a></li>
           <li class="tm-nav-item"><a class="tm-nav-link" href="packages.html">Packages</a></li>
-
+<li class="tm-nav-item"><a class="tm-nav-link" href="ai-planner.html">AI Planner</a></li>
+          <li class="tm-nav-item"><a class="tm-nav-link" href="budget-calculator.html">Budget Calculator</a></li>
           <li class="tm-nav-item" id="tmNavLoginItem"><a class="tm-nav-link" href="login.html" id="navLogin">Login</a></li>
           <li class="tm-nav-item" id="tmNavRegisterItem"><a class="tm-nav-link" href="register.html" id="navRegister">Register</a></li>
           <li class="tm-nav-item" id="tmNavDashboardItem" style="display:none;"><a class="tm-nav-link tm-nav-cta" href="dashboard.html" id="navDashboard">Dashboard</a></li>
         </ul>
+        <div class="tm-user-menu" id="tmUserMenu" style="display:none;">
+          <button class="tm-user-btn" type="button" id="tmUserBtn" aria-expanded="false" aria-label="User menu">
+            <span id="tmUserName">User</span>
+            <i class="fas fa-chevron-down ms-1"></i>
+          </button>
+          <ul class="tm-user-dropdown" id="tmUserDropdown">
+            <li><a class="tm-user-dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
+            <li><a class="tm-user-dropdown-item" href="my-bookings.html"><i class="fas fa-ticket-alt me-2"></i>My Bookings</a></li>
+            <li><hr class="tm-user-divider"></li>
+            <li><a class="tm-user-dropdown-item text-danger" href="#" id="tmLogoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+          </ul>
+        </div>
       </div>
     </nav>
   </header>
 
   <main>
-    <!-- Full-width hero section with background image and overlay -->
+    <!-- Hero -->
     <section class="hero-landing">
       <div class="hero-bg" style="background-image: url('assets/images/intro-valley.jpg');"></div>
       <div class="hero-overlay"></div>
       <div class="hero-content">
         <div class="hero-center">
-          <h1 class="hero-title">Plan Smarter. Travel Better.</h1>
-          <p class="hero-subtitle">Personalized travel planning powered by AI — tailored itineraries, smart budgets, and handpicked destinations.</p>
+          <span class="hero-eyebrow"><i class="fas fa-robot"></i> AI-Powered Travel Planning</span>
+          <h1 class="hero-title">Explore the World with <span>TravelMind-AI</span></h1>
+          <p class="hero-subtitle">Discover amazing destinations, plan smarter journeys and manage your travel budget with AI.</p>
           <div class="hero-actions">
-            <a href="ai-planner.html" class="btn-hero-primary">Plan My Trip</a>
-            <a href="destinations.html" class="btn-hero-ghost">Explore Destinations</a>
+            <a href="destinations.html" class="btn-hero-primary"><i class="fas fa-map-marked-alt me-1"></i> Explore Destinations</a>
+            <a href="ai-planner.html" class="btn-hero-ghost"><i class="fas fa-magic me-1"></i> Plan My Trip</a>
           </div>
-        </div>
-        <div class="hero-cards-container">
-          <div class="hero-cards">
-            <a href="destinations.html" class="hero-dest-card">
-              <div class="hero-dest-img" style="background-image: url('/images/1.1.jpg');"></div>
-              <div class="hero-dest-info">
-                <div class="hero-dest-name">Coorg</div>
-                <div class="hero-dest-loc">Karnataka</div>
-              </div>
-            </a>
-            <a href="destinations.html" class="hero-dest-card">
-              <div class="hero-dest-img" style="background-image: url('/images/8.1.jpg');"></div>
-              <div class="hero-dest-info">
-                <div class="hero-dest-name">Alleppey</div>
-                <div class="hero-dest-loc">Kerala</div>
-              </div>
-            </a>
-            <a href="destinations.html" class="hero-dest-card">
-              <div class="hero-dest-img" style="background-image: url('/images/9.1.jpg');"></div>
-              <div class="hero-dest-info">
-                <div class="hero-dest-name">Goa</div>
-                <div class="hero-dest-loc">India</div>
-              </div>
-            </a>
-            <a href="destinations.html" class="hero-dest-card">
-              <div class="hero-dest-img" style="background-image: url('/images/12.1.jpg');"></div>
-              <div class="hero-dest-info">
-                <div class="hero-dest-name">Manali</div>
-                <div class="hero-dest-loc">Himachal Pradesh</div>
-              </div>
-            </a>
-            <a href="destinations.html" class="hero-dest-card">
-              <div class="hero-dest-img" style="background-image: url('/images/10.1.jpg');"></div>
-              <div class="hero-dest-info">
-                <div class="hero-dest-name">Jaipur</div>
-                <div class="hero-dest-loc">Rajasthan</div>
-              </div>
-            </a>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <span class="hero-stat-value">12+</span>
+              <span class="hero-stat-label">Curated Destinations</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-value">AI</span>
+              <span class="hero-stat-label">Smart Itineraries</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-value">24/7</span>
+              <span class="hero-stat-label">Travel Assistant</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Destination search -->
+    <section class="home-search" aria-label="Search destinations">
+      <div class="container">
+        <div class="home-search-card">
+          <form class="home-search-form" id="destinationSearchForm" role="search">
+            <div class="home-search-input-group">
+              <i class="fas fa-search"></i>
+              <input type="text" class="home-search-input" id="destinationSearchInput"
+                     placeholder="Search destinations, cities or regions..."
+                     aria-label="Search destinations" autocomplete="off">
+            </div>
+            <button type="submit" class="home-search-btn"><i class="fas fa-search me-1"></i> Search</button>
+          </form>
+          <div class="home-search-quick">
+            <span>Popular:</span>
+            <a href="destinations.html?search=Goa" class="home-search-chip">Goa</a>
+            <a href="destinations.html?search=Manali" class="home-search-chip">Manali</a>
+            <a href="destinations.html?search=Jaipur" class="home-search-chip">Jaipur</a>
+            <a href="destinations.html?search=Kerala" class="home-search-chip">Kerala</a>
+            <a href="destinations.html?search=Coorg" class="home-search-chip">Coorg</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured destinations -->
     <section class="tm-section">
       <div class="container">
-        <div class="row text-center mb-5">
-          <div class="col-12">
-            <h2 class="tm-section-title">How It Works</h2>
-            <p class="tm-section-subtitle">Three simple steps to your perfect trip</p>
-          </div>
+        <div class="tm-section-head">
+          <span class="tm-section-eyebrow">Handpicked for you</span>
+          <h2 class="tm-section-title">Featured Destinations</h2>
+          <p class="tm-section-subtitle">Explore our most-loved destinations across India, from serene backwaters to Himalayan peaks.</p>
         </div>
-        <div class="row g-4">
-          <div class="col-md-4">
-            <div class="tm-card">
-              <div class="tm-card-body text-center">
-                <div class="tm-feature-icon mb-3"><i class="fas fa-user-check fa-3x"></i></div>
-                <h4 class="tm-card-title">Set Preferences</h4>
-                <p class="tm-card-text">Tell us your budget, interests, travel style, and dates</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="tm-card">
-              <div class="tm-card-body text-center">
-                <div class="tm-feature-icon mb-3"><i class="fas fa-brain fa-3x"></i></div>
-                <h4 class="tm-card-title">AI Recommends</h4>
-                <p class="tm-card-text">Our algorithm matches you with perfect destinations</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="tm-card">
-              <div class="tm-card-body text-center">
-                <div class="tm-feature-icon mb-3"><i class="fas fa-map-marked-alt fa-3x"></i></div>
-                <h4 class="tm-card-title">Get Itinerary</h4>
-                <p class="tm-card-text">Receive day-by-day plans with budget breakdown</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="tm-section tm-section-alt">
-      <div class="container">
-        <div class="row text-center mb-5">
-          <div class="col-12">
-            <h2 class="tm-section-title">Popular Destinations</h2>
-            <p class="tm-section-subtitle">Explore handpicked destinations across India</p>
-          </div>
-        </div>
-        <div class="row g-4" id="popularDestinations">
-          <div class="col-md-3 col-sm-6">
-            <a href="destinations.html" class="tm-dest-card-link">
-              <div class="tm-dest-card">
-                <img src="/images/1.1.jpg" class="tm-dest-card-img" alt="Coorg" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg, #2d6a4f, #40916c)';">
-                <div class="tm-dest-card-overlay"></div>
-                <div class="tm-dest-card-content">
-                  <div class="tm-dest-card-name">Coorg</div>
-                  <div class="tm-dest-card-loc">Karnataka</div>
-                </div>
-              </div>
-            </a>
-          </div>
-          <div class="col-md-3 col-sm-6">
-            <a href="destinations.html" class="tm-dest-card-link">
-              <div class="tm-dest-card">
-                <img src="/images/8.1.jpg" class="tm-dest-card-img" alt="Alleppey" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg, #1d3557, #457b9d)';">
-                <div class="tm-dest-card-overlay"></div>
-                <div class="tm-dest-card-content">
-                  <div class="tm-dest-card-name">Alleppey</div>
-                  <div class="tm-dest-card-loc">Kerala</div>
-                </div>
-              </div>
-            </a>
-          </div>
-          <div class="col-md-3 col-sm-6">
-            <a href="destinations.html" class="tm-dest-card-link">
-              <div class="tm-dest-card">
-                <img src="/images/9.1.jpg" class="tm-dest-card-img" alt="Goa" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg, #e63946, #f4a261)';">
-                <div class="tm-dest-card-overlay"></div>
-                <div class="tm-dest-card-content">
-                  <div class="tm-dest-card-name">Goa</div>
-                  <div class="tm-dest-card-loc">Beaches</div>
-                </div>
-              </div>
-            </a>
-          </div>
-          <div class="col-md-3 col-sm-6">
-            <a href="destinations.html" class="tm-dest-card-link">
-              <div class="tm-dest-card">
-                <img src="/images/12.1.jpg" class="tm-dest-card-img" alt="Manali" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg, #8d99ae, #2b2d42)';">
-                <div class="tm-dest-card-overlay"></div>
-                <div class="tm-dest-card-content">
-                  <div class="tm-dest-card-name">Manali</div>
-                  <div class="tm-dest-card-loc">Himachal Pradesh</div>
-                </div>
-              </div>
-            </a>
-          </div>
+        <div class="row g-4" id="featuredDestinations">
+          <div class="home-state"><div class="spinner-border text-primary" role="status"></div><p class="mt-2 mb-0">Loading destinations...</p></div>
         </div>
         <div class="text-center mt-4">
-          <a href="destinations.html" class="btn-hero-ghost btn-hero-ghost-dark">View All Destinations</a>
+          <a href="destinations.html" class="btn-hero-ghost btn-hero-ghost-dark"><i class="fas fa-arrow-right me-1"></i> View All Destinations</a>
         </div>
       </div>
     </section>
 
+    <!-- Popular packages -->
+    <section class="tm-section tm-section-alt">
+      <div class="container">
+        <div class="tm-section-head">
+          <span class="tm-section-eyebrow">Ready to book</span>
+          <h2 class="tm-section-title">Popular Travel Packages</h2>
+          <p class="tm-section-subtitle">Thoughtfully curated packages with stays, meals and experiences — book in a few clicks.</p>
+        </div>
+        <div class="row g-4" id="popularPackages">
+          <div class="home-state"><div class="spinner-border text-primary" role="status"></div><p class="mt-2 mb-0">Loading packages...</p></div>
+        </div>
+        <div class="text-center mt-4">
+          <a href="packages.html" class="btn-hero-ghost btn-hero-ghost-dark"><i class="fas fa-box me-1"></i> Browse All Packages</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
     <section class="tm-section">
       <div class="container">
-        <div class="row text-center mb-5">
-          <div class="col-12">
-            <h2 class="tm-section-title">Why TravelMind AI?</h2>
-          </div>
+        <div class="tm-section-head">
+          <span class="tm-section-eyebrow">Simple steps</span>
+          <h2 class="tm-section-title">How TravelMind-AI Works</h2>
+          <p class="tm-section-subtitle">Three simple steps to your perfect trip.</p>
         </div>
         <div class="row g-4">
           <div class="col-md-4">
-            <div class="tm-feature-block text-center">
-              <i class="fas fa-robot fa-3x tm-feature-icon-lg mb-3"></i>
-              <h5 class="tm-feature-title">AI-Powered</h5>
-              <p class="tm-feature-text">Smart recommendations using intelligent matching</p>
+            <div class="tm-card">
+              <div class="tm-card-body">
+                <span class="tm-step-number">1</span>
+                <div class="tm-feature-icon"><i class="fas fa-sliders-h fa-2x"></i></div>
+                <h4 class="tm-card-title">Set Preferences</h4>
+                <p class="tm-card-text">Tell us your budget, interests, travel style and dates so the AI can tailor everything to you.</p>
+              </div>
             </div>
           </div>
           <div class="col-md-4">
-            <div class="tm-feature-block text-center">
+            <div class="tm-card">
+              <div class="tm-card-body">
+                <span class="tm-step-number">2</span>
+                <div class="tm-feature-icon"><i class="fas fa-brain fa-2x"></i></div>
+                <h4 class="tm-card-title">AI Recommends</h4>
+                <p class="tm-card-text">Our algorithm matches you with the perfect destinations, stays and experiences.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="tm-card">
+              <div class="tm-card-body">
+                <span class="tm-step-number">3</span>
+                <div class="tm-feature-icon"><i class="fas fa-map-marked-alt fa-2x"></i></div>
+                <h4 class="tm-card-title">Get Itinerary</h4>
+                <p class="tm-card-text">Receive a day-by-day plan with a transparent budget breakdown and smart saving tips.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why choose us -->
+    <section class="tm-section tm-section-alt">
+      <div class="container">
+        <div class="tm-section-head">
+          <span class="tm-section-eyebrow">Why TravelMind-AI</span>
+          <h2 class="tm-section-title">Why Choose TravelMind-AI?</h2>
+          <p class="tm-section-subtitle">Everything you need to plan, book and enjoy a smarter journey.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="tm-feature-block text-center h-100">
+              <i class="fas fa-robot fa-3x tm-feature-icon-lg mb-3"></i>
+              <h5 class="tm-feature-title">AI-Powered Planning</h5>
+              <p class="tm-feature-text">Smart recommendations that match your interests, pace and budget.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="tm-feature-block text-center h-100">
               <i class="fas fa-calendar-alt fa-3x tm-feature-icon-lg mb-3"></i>
               <h5 class="tm-feature-title">Custom Itineraries</h5>
-              <p class="tm-feature-text">Day-by-day plans tailored to your preferences</p>
+              <p class="tm-feature-text">Day-by-day plans tailored to your preferences, not generic templates.</p>
             </div>
           </div>
           <div class="col-md-4">
-            <div class="tm-feature-block text-center">
+            <div class="tm-feature-block text-center h-100">
               <i class="fas fa-calculator fa-3x tm-feature-icon-lg mb-3"></i>
               <h5 class="tm-feature-title">Smart Budgeting</h5>
-              <p class="tm-feature-text">Transparent cost breakdown with savings tips</p>
+              <p class="tm-feature-text">Transparent cost breakdowns with practical savings tips.</p>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Travel Planner promotion -->
+    <section class="tm-section">
+      <div class="container">
+        <div class="home-promo home-promo--ai">
+          <div class="home-promo-media" style="background-image: url('/images/6.1.jpg');" role="img" aria-label="Munnar tea gardens"></div>
+          <div class="home-promo-content">
+            <span class="tm-section-eyebrow" style="color: var(--color-orange);">AI Travel Planner</span>
+            <h2 class="home-promo-title">Your Personal AI Trip Designer</h2>
+            <p class="home-promo-text">Turn a few preferences into a complete, personalized travel plan. Our AI builds a day-by-day itinerary, suggests stays and experiences, and keeps everything on budget.</p>
+            <ul class="home-promo-list">
+              <li><i class="fas fa-check-circle"></i> Personalized day-by-day itineraries</li>
+              <li><i class="fas fa-check-circle"></i> Smart budget planning with live estimates</li>
+              <li><i class="fas fa-check-circle"></i> Save, review and book your plan instantly</li>
+            </ul>
+            <div class="home-promo-actions">
+              <a href="ai-planner.html" class="btn-hero-primary"><i class="fas fa-magic me-1"></i> Create My Itinerary</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Smart Trip Budget Calculator promotion -->
+    <section class="tm-section tm-section-alt">
+      <div class="container">
+        <div class="home-promo home-promo--budget">
+          <div class="home-promo-media" style="background-image: url('/images/11.1.jpg');" role="img" aria-label="Udaipur city of lakes"></div>
+          <div class="home-promo-content">
+            <span class="tm-section-eyebrow" style="color: #fff;">Smart Trip Budget Calculator</span>
+            <h2 class="home-promo-title">Know Your Trip Cost Before You Go</h2>
+            <p class="home-promo-text">Plan a trip that fits your pocket. Estimate stays, food, travel and activities in seconds, and see where you can save the most.</p>
+            <ul class="home-promo-list">
+              <li><i class="fas fa-check-circle"></i> Instant cost estimates for any destination</li>
+              <li><i class="fas fa-check-circle"></i> Breakdown across stays, food and activities</li>
+              <li><i class="fas fa-check-circle"></i> Practical tips to stay within budget</li>
+            </ul>
+            <div class="home-promo-actions">
+              <a href="budget-calculator.html" class="btn-hero-primary"><i class="fas fa-wallet me-1"></i> Open Budget Calculator</a>
+            </div>
+            <p class="home-promo-note"><i class="fas fa-info-circle me-1"></i>Get a transparent, itemized estimate for stays, food, transport and activities in seconds.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final call to action -->
+    <section class="home-cta">
+      <div class="container">
+        <h2 class="home-cta-title">Ready to Plan Your Next Adventure?</h2>
+        <p class="home-cta-text">Join TravelMind-AI and let smart planning handle the details — so you can focus on the journey.</p>
+        <div class="home-cta-actions">
+          <a href="ai-planner.html" class="btn-hero-primary"><i class="fas fa-magic me-1"></i> Plan My Trip</a>
+          <a href="destinations.html" class="btn-hero-ghost"><i class="fas fa-map-marked-alt me-1"></i> Explore Destinations</a>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Footer (also enhanced automatically by page-effects.js) -->
   <footer class="tm-footer">
     <div class="container">
-      <div class="row">
-        <div class="col-md-4 mb-4 mb-md-0">
-          <h5 class="tm-footer-title"><i class="fas fa-compass me-2"></i>TravelMind AI</h5>
-          <p class="tm-footer-text">Plan Smarter. Travel Better.</p>
+      <div class="tm-footer-main">
+        <a class="tm-footer-brand" href="index.html"><i class="fas fa-compass"></i> TravelMind AI</a>
+        <p class="tm-footer-text">Plan smarter. Travel better. AI-powered itineraries, smart budgets and handpicked destinations for every kind of traveler.</p>
+        <ul class="tm-footer-links">
+          <li><a href="destinations.html">Destinations</a></li>
+          <li><a href="packages.html">Packages</a></li>
+          <li><a href="ai-planner.html">AI Planner</a></li>
+          <li><a href="budget-calculator.html">Budget Calculator</a></li>
+        </ul>
+        <div class="tm-social-links tm-footer-social">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
         </div>
-        <div class="col-md-4 mb-4 mb-md-0">
-          <h5 class="tm-footer-title">Quick Links</h5>
-          <ul class="tm-footer-links">
-            <li><a href="destinations.html">Destinations</a></li>
-            <li><a href="packages.html">Packages</a></li>
-            <li><a href="ai-planner.html">AI Planner</a></li>
-          </ul>
-        </div>
-        <div class="col-md-4">
-          <h5 class="tm-footer-title">Connect</h5>
-          <div class="tm-social-links">
-            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          </div>
+        <div class="tm-footer-contact-row">
+          <span><i class="fas fa-envelope"></i> support@travelmind.ai</span>
+          <span><i class="fas fa-map-marker-alt"></i> Bengaluru, India</span>
         </div>
       </div>
       <hr class="tm-footer-divider">
-      <p class="tm-footer-copy">&copy; 2026 TravelMind AI</p>
+      <div class="tm-footer-bottom">
+        <p class="tm-footer-copy">&copy; 2026 TravelMind AI. All rights reserved.</p>
+        <p class="tm-footer-copy">Plan Smarter. Travel Better.</p>
+      </div>
     </div>
   </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/destination-images.js"></script>
   <script>
-    // Resolve the destination cards on this landing page to the local photos.
-    // Each card is annotated with its destination name so the shared mapping
-    // (frontend/js/destination-images.js) can pick the correct image set.
-    function applyLocalDestImages() {
-      const heroCards = document.querySelectorAll('.hero-dest-card');
-      heroCards.forEach(card => {
-        const name = card.querySelector('.hero-dest-name');
-        if (!name || !DestinationImages) return;
-        const bg = card.querySelector('.hero-dest-img');
-        if (bg) {
-          bg.style.backgroundImage = 'url(\'' + DestinationImages.getPrimaryImage(name.textContent) + '\')';
-        }
-      });
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
 
-      const popularCards = document.querySelectorAll('.tm-dest-card');
-      popularCards.forEach(card => {
-        const name = card.querySelector('.tm-dest-card-name');
-        if (!name || !DestinationImages) return;
-        const img = card.querySelector('.tm-dest-card-img');
-        if (img) {
-          img.src = DestinationImages.getPrimaryImage(name.textContent);
+    function formatInr(amount) {
+      return '\u20B9' + Number(amount || 0).toLocaleString('en-IN');
+    }
+
+    function categoryIcon(category) {
+      const c = (category || '').toLowerCase();
+      if (c.includes('beach')) return 'fa-umbrella-beach';
+      if (c.includes('hill') || c.includes('mountain')) return 'fa-mountain';
+      if (c.includes('heritage') || c.includes('historical')) return 'fa-landmark';
+      if (c.includes('adventure')) return 'fa-person-hiking';
+      if (c.includes('backwater')) return 'fa-water';
+      return 'fa-map-marked-alt';
+    }
+
+    // Featured destinations to display on the homepage, in this order.
+    var FEATURED_DESTINATIONS = [
+      'Alleppey', 'Chikmagalur', 'Coorg', 'Gokarna', 'Jaipur', 'Manali',
+      'Munnar', 'Mysuru', 'Ooty', 'Udaipur', 'Wayanad', 'Goa'
+    ];
+
+    function renderDestState(container, message, icon) {
+      container.innerHTML =
+        '<div class="home-state"><i class="fas ' + (icon || 'fa-map-marked-alt') + '"></i><p class="mb-2">' +
+        escapeHtml(message) + '</p>' +
+        '<a href="destinations.html" class="btn-hero-ghost btn-hero-ghost-dark">Browse all destinations</a></div>';
+    }
+
+    async function loadFeaturedDestinations() {
+      const container = document.getElementById('featuredDestinations');
+      if (!container) return;
+      try {
+        const response = await fetch(API_BASE + '/destinations?limit=50');
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message || 'Failed to load destinations');
+
+        const all = result.data || [];
+        const byName = {};
+        all.forEach(function (d) {
+          byName[DestinationImages.normalize(d.name)] = d;
+        });
+
+        const cards = [];
+        FEATURED_DESTINATIONS.forEach(function (name) {
+          const dest = byName[DestinationImages.normalize(name)];
+          if (!dest) return;
+          const img = DestinationImages.getPrimaryImage(dest.name);
+          cards.push(
+            '<div class="col-sm-6 col-lg-3">' +
+              '<a href="destination.html?id=' + encodeURIComponent(dest.id) + '" class="tm-dest-card-link">' +
+                '<div class="tm-dest-card">' +
+                  '<img src="' + img + '" class="tm-dest-card-img" alt="' + escapeHtml(dest.name) + '" ' +
+                    'loading="lazy" ' +
+                    'onerror="this.onerror=null;this.src=\'' + DestinationImages.FALLBACK_PRIMARY + '\';">' +
+                  '<div class="tm-dest-card-overlay"></div>' +
+                  '<div class="tm-dest-card-content">' +
+                    '<span class="tm-dest-card-badge"><i class="fas ' + categoryIcon(dest.category) + '"></i> ' + escapeHtml(dest.category || 'Destination') + '</span>' +
+                    '<div class="tm-dest-card-name">' + escapeHtml(dest.name) + '</div>' +
+                    '<div class="tm-dest-card-loc">' + escapeHtml(dest.location || '') + '</div>' +
+                  '</div>' +
+                '</div>' +
+              '</a>' +
+            '</div>'
+          );
+        });
+
+        if (cards.length === 0) {
+          renderDestState(container, 'No destinations available yet.', 'fa-map');
+          return;
         }
+        container.innerHTML = cards.join('');
+      } catch (error) {
+        console.error('Failed to load featured destinations:', error);
+        renderDestState(container, 'Destinations could not be loaded right now.', 'fa-triangle-exclamation');
+      }
+    }
+
+    function parseInclusions(inclusions) {
+      if (!inclusions) return [];
+      if (Array.isArray(inclusions)) return inclusions;
+      try {
+        const parsed = JSON.parse(inclusions);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    async function loadPopularPackages() {
+      const container = document.getElementById('popularPackages');
+      if (!container) return;
+      try {
+        const response = await fetch(API_BASE + '/packages?limit=3');
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message || 'Failed to load packages');
+
+        const packages = result.data || [];
+        if (packages.length === 0) {
+          container.innerHTML =
+            '<div class="home-state"><i class="fas fa-box"></i><p class="mb-2">No packages available yet.</p>' +
+            '<a href="packages.html" class="btn-hero-ghost btn-hero-ghost-dark">Browse packages</a></div>';
+          return;
+        }
+
+        container.innerHTML = packages.map(function (pkg) {
+          const inclusions = parseInclusions(pkg.inclusions);
+          const badges = inclusions.slice(0, 3).map(function (i) {
+            return '<span class="badge bg-primary-soft text-primary me-1 mb-1">' + escapeHtml(i) + '</span>';
+          }).join('');
+          const primary = DestinationImages.getPrimaryImage(pkg.destination_name || '') || pkg.image_url || DestinationImages.FALLBACK_PRIMARY;
+          return (
+            '<div class="col-md-6 col-lg-4">' +
+              '<div class="home-package-card">' +
+                '<img src="' + primary + '" class="home-package-img" alt="' + escapeHtml(pkg.name) + '" loading="lazy" ' +
+                  'onerror="this.onerror=null;this.src=\'' + DestinationImages.FALLBACK_PRIMARY + '\';">' +
+                '<div class="home-package-body">' +
+                  '<h3 class="home-package-title">' + escapeHtml(pkg.name) + '</h3>' +
+                  '<div class="home-package-meta">' +
+                    '<span><i class="fas fa-map-marker-alt"></i>' + escapeHtml(pkg.destination_name || 'Anywhere') + '</span>' +
+                    '<span><i class="fas fa-clock"></i>' + (pkg.duration_days || '-') + ' days</span>' +
+                    '<span><i class="fas fa-users"></i>Up to ' + (pkg.max_travelers || '-') + '</span>' +
+                  '</div>' +
+                  (badges ? '<div>' + badges + '</div>' : '') +
+                  '<p class="home-package-desc">' + escapeHtml((pkg.description || '').substring(0, 110)) + ((pkg.description || '').length > 110 ? '...' : '') + '</p>' +
+                  '<div class="home-package-footer">' +
+                    '<span class="home-package-price">' + formatInr(pkg.price_per_person) + ' <small>/person</small></span>' +
+                    '<a href="payments.html?package_id=' + encodeURIComponent(pkg.id) + '" class="btn btn-primary btn-sm"><i class="fas fa-calendar-check me-1"></i>Book Now</a>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      } catch (error) {
+        console.error('Failed to load popular packages:', error);
+        container.innerHTML =
+          '<div class="home-state"><i class="fas fa-triangle-exclamation"></i><p class="mb-2">Packages could not be loaded right now.</p>' +
+          '<a href="packages.html" class="btn-hero-ghost btn-hero-ghost-dark">Browse all packages</a></div>';
+      }
+    }
+
+    // Destination search -> destinations page with a search query.
+    function setupDestinationSearch() {
+      const form = document.getElementById('destinationSearchForm');
+      const input = document.getElementById('destinationSearchInput');
+      if (!form || !input) return;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const q = input.value.trim();
+        const target = q ? 'destinations.html?search=' + encodeURIComponent(q) : 'destinations.html';
+        window.location.href = target;
       });
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', function () {
+      // --- Auth-aware navigation ---
       const token = localStorage.getItem('token');
       const navLogin = document.getElementById('navLogin');
       const navRegister = document.getElementById('navRegister');
       const navDashboard = document.getElementById('navDashboard');
-      const tmNavDashboardItem = document.getElementById('tmNavDashboardItem');
       const tmNavLoginItem = document.getElementById('tmNavLoginItem');
       const tmNavRegisterItem = document.getElementById('tmNavRegisterItem');
+      const tmNavDashboardItem = document.getElementById('tmNavDashboardItem');
+      const tmUserMenu = document.getElementById('tmUserMenu');
+      const tmUserBtn = document.getElementById('tmUserBtn');
+      const tmUserName = document.getElementById('tmUserName');
+      const tmUserDropdown = document.getElementById('tmUserDropdown');
+      const tmLogoutBtn = document.getElementById('tmLogoutBtn');
 
       if (token) {
         if (navLogin) navLogin.style.display = 'none';
         if (navRegister) navRegister.style.display = 'none';
-        if (navDashboard) { navDashboard.style.display = 'inline-block'; }
-        if (tmNavDashboardItem) tmNavDashboardItem.style.display = 'flex';
+        if (navDashboard) navDashboard.style.display = 'inline-flex';
         if (tmNavLoginItem) tmNavLoginItem.style.display = 'none';
         if (tmNavRegisterItem) tmNavRegisterItem.style.display = 'none';
+        if (tmNavDashboardItem) tmNavDashboardItem.style.display = 'flex';
+        if (tmUserMenu) tmUserMenu.style.display = 'block';
+        const user = Auth.getCurrentUser();
+        if (user && tmUserName) tmUserName.textContent = (user.name || 'User').split(' ')[0];
+      } else {
+        if (tmUserMenu) tmUserMenu.style.display = 'none';
       }
 
+      if (tmLogoutBtn) {
+        tmLogoutBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          Auth.logout();
+        });
+      }
+
+      if (tmUserBtn && tmUserDropdown) {
+        tmUserBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const open = tmUserDropdown.classList.toggle('show');
+          tmUserBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('click', function () {
+          tmUserDropdown.classList.remove('show');
+          tmUserBtn.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      // --- Mobile navigation ---
       const navToggle = document.getElementById('tmNavToggle');
       const navLinks = document.getElementById('tmNavLinks');
       if (navToggle && navLinks) {
-        navToggle.addEventListener('click', () => {
+        navToggle.addEventListener('click', function () {
           navLinks.classList.toggle('tm-nav-links-open');
         });
-        navLinks.querySelectorAll('.tm-nav-link').forEach(link => {
-          link.addEventListener('click', () => {
+        navLinks.querySelectorAll('.tm-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
             navLinks.classList.remove('tm-nav-links-open');
           });
         });
       }
 
-      applyLocalDestImages();
+      setupDestinationSearch();
+      loadFeaturedDestinations();
+      loadPopularPackages();
     });
   </script>
   <script src="js/intro.js"></script>
