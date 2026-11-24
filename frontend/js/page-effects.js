@@ -3,65 +3,65 @@
 
   const PAGE_EFFECTS = {
     'destinations.html': {
-      image: '/images/2.1.jpg',
+      image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1600&q=80',
       title: 'Find Your Next Escape',
       subtitle: 'Explore handpicked destinations across India and beyond.'
     },
     'packages.html': {
-      image: '/images/8.1.jpg',
+      image: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1600&q=80',
       title: 'Curated Journeys',
       subtitle: 'Thoughtfully designed travel packages for every kind of traveler.'
     },
     'ai-planner.html': {
-      image: '/images/11.1.jpg',
+      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1600&q=80',
       title: 'Plan Smarter with AI',
       subtitle: 'Personalized itineraries tailored to your interests, pace and budget.'
     },
     'itinerary.html': {
-      image: '/images/3.1.jpg',
+      image: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1600&q=80',
       title: 'Your Travel Plans',
       subtitle: 'All your saved itineraries and day-by-day plans in one place.'
     },
     'booking.html': {
-      image: '/images/9.1.jpg',
+      image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1600&q=80',
       title: 'Book Your Trip',
       subtitle: 'Reserve your package and get ready for an unforgettable journey.'
     },
     'my-bookings.html': {
-      image: '/images/5.1.jpg',
+      image: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1600&q=80',
       title: 'Your Adventures',
       subtitle: 'Manage, review and track all of your travel bookings.'
     },
     'dashboard.html': {
-      image: '/images/10.1.jpg',
+      image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1600&q=80',
       title: 'Your Travel HQ',
       subtitle: 'Welcome back — plan, book and explore with AI-powered recommendations.'
     },
     'chatbot.html': {
-      image: '/images/12.1.jpg',
+      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1600&q=80',
       title: 'Travel, Simplified',
       subtitle: 'Chat with our AI assistant about destinations, budgets and itineraries.'
     },
     'destination.html': {
-      image: '/images/1.1.jpg',
+      image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1600&q=80',
       title: 'Destination Details',
       subtitle: 'Discover what makes this place special and plan your visit.'
     },
     'payments.html': {
-      image: '/images/8.1.jpg',
+      image: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1600&q=80',
       title: 'Secure Checkout',
       subtitle: 'Choose a payment method and complete your booking in seconds.'
     },
     'profile.html': {
-      image: '/images/11.1.jpg',
+      image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1600&q=80',
       banner: false
     },
     'login.html': {
-      image: '/images/8.1.jpg',
+      image: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1600&q=80',
       auth: true
     },
     'register.html': {
-      image: '/images/8.1.jpg',
+      image: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1600&q=80',
       auth: true
     }
   };
