@@ -4,41 +4,44 @@
 }
 
 .review-card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
 }
 
 .review-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
 }
 
 .review-stars {
-  color: var(--accent);
-  font-size: 1.1rem;
+  color: var(--color-orange);
+  font-size: var(--font-size-lg);
 }
 
 .rating-input .stars i {
-  font-size: 1.4rem;
+  font-size: var(--font-size-xl);
   cursor: pointer;
-  color: var(--border);
-  transition: color 0.2s ease;
+  color: var(--color-border);
+  transition: color var(--transition-fast);
 }
 
 .rating-input .stars i.fas {
-  color: var(--accent);
+  color: var(--color-orange);
 }
 
 .rating-input .stars i:hover,
 .rating-input .stars i:hover ~ i {
-  color: var(--accent);
+  color: var(--color-orange);
 }
 
 .rating-input .stars i.far {
-  color: #dee2e6;
+  color: var(--color-text-muted);
 }
 
 .rating-input .stars i.far:hover {
-  color: var(--accent);
+  color: var(--color-orange);
 }
 
 .destination-detail-image {
@@ -48,28 +51,34 @@
 }
 
 .package-card {
-  transition: transform 0.2s ease;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
 }
 
 .package-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
 }
 
 .review-summary-card {
-  background: var(--surface-soft);
+  background: var(--color-surface-hover);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
 }
 
 @media (max-width: 768px) {
   .review-card .card-body {
-    padding: 1rem 0.75rem;
+    padding: var(--spacing-md) var(--spacing-sm);
   }
 
   .rating-input .stars i {
-    font-size: 1.2rem;
+    font-size: var(--font-size-lg);
   }
 
   .review-actions {
     flex-direction: column;
-    gap: 0.5rem;
+    gap: var(--spacing-sm);
   }
 }

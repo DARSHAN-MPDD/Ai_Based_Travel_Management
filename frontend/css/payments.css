@@ -1,45 +1,47 @@
 .payment-toolbar {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
 }
 
 .payment-toolbar .card-body {
-  padding: 1.25rem 1.5rem;
+  padding: var(--spacing-lg) var(--spacing-xl);
 }
 
 .payment-method-card {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
   box-shadow: var(--shadow-sm);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
   height: 100%;
   overflow: hidden;
 }
 
 .payment-method-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
 }
 
 .payment-method-card .card-body {
-  padding: 1.5rem;
+  padding: var(--spacing-lg);
 }
 
 .payment-method-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1rem;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
 }
 
 .payment-method-logo {
   width: 64px;
   height: 64px;
-  border-radius: 14px;
-  background: var(--surface-soft);
-  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-hover);
+  border: 1px solid var(--color-border);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -54,20 +56,20 @@
 }
 
 .payment-method-logo i {
-  font-size: 1.6rem;
-  color: var(--text-muted);
+  font-size: var(--font-size-2xl);
+  color: var(--color-text-muted);
 }
 
 .payment-method-name {
-  font-size: 1.1rem;
+  font-size: var(--font-size-lg);
   font-weight: 700;
-  color: var(--text);
-  margin-bottom: 0.25rem;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-xs);
 }
 
 .payment-method-description {
-  color: var(--text-muted);
-  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-base);
   margin-bottom: 0;
   min-height: 2.6rem;
 }
@@ -75,10 +77,10 @@
 .payment-status-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.35rem 0.75rem;
-  border-radius: 30px;
-  font-size: 0.75rem;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.4px;
@@ -86,13 +88,13 @@
 }
 
 .payment-status-badge.active {
-  background: var(--success-soft);
-  color: var(--success);
+  background: var(--color-success-bg);
+  color: var(--color-success);
 }
 
 .payment-status-badge.inactive {
-  background: var(--danger-soft);
-  color: var(--danger);
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
 }
 
 .payment-method-card.is-inactive {
@@ -101,13 +103,13 @@
 
 .payment-empty {
   text-align: center;
-  padding: 3rem 1rem;
+  padding: var(--spacing-2xl) var(--spacing-md);
 }
 
 .payment-empty i {
-  font-size: 2.5rem;
-  color: var(--text-muted);
-  margin-bottom: 1rem;
+  font-size: var(--font-size-4xl);
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-md);
 }
 
 @media (max-width: 768px) {

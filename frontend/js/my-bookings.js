@@ -135,6 +135,9 @@ async function loadBookings(page = 1) {
                   ${canCancel ? `<button class="btn btn-sm btn-outline-danger cancel-booking-btn" data-id="${booking.id}" data-ref="${booking.booking_id}">
                     <i class="fas fa-times me-1"></i>Cancel
                   </button>` : ''}
+                  ${booking.status === 'CANCELLED' || booking.status === 'COMPLETED' ? `<button class="btn btn-sm btn-outline-secondary delete-booking-btn" data-id="${booking.id}" data-ref="${booking.booking_id}" title="Remove from history">
+                    <i class="fas fa-trash-alt me-1"></i>Delete
+                  </button>` : ''}
                 </div>
               </div>
             </div>
@@ -154,6 +157,10 @@ async function loadBookings(page = 1) {
 
     document.querySelectorAll('.cancel-booking-btn').forEach(btn => {
       btn.addEventListener('click', () => confirmCancel(btn.dataset.id, btn.dataset.ref));
+    });
+
+    document.querySelectorAll('.delete-booking-btn').forEach(btn => {
+      btn.addEventListener('click', () => confirmDelete(btn.dataset.id, btn.dataset.ref));
     });
   } catch (error) {
     console.error('Failed to load bookings:', error);
@@ -348,6 +355,32 @@ async function cancelBooking(bookingId) {
   } catch (error) {
     console.error('Cancel booking error:', error);
     alert(error.message || 'Failed to cancel booking. Please try again.');
+  }
+}
+
+function confirmDelete(bookingId, bookingRef) {
+  if (confirm(`Are you sure you want to remove booking ${bookingRef} from your history?\n\nThis action cannot be undone.`)) {
+    deleteBooking(bookingId);
+  }
+}
+
+async function deleteBooking(bookingId) {
+  const modal = bootstrap.Modal.getInstance(document.getElementById('bookingDetailModal'));
+  if (modal) modal.hide();
+
+  try {
+    const response = await Auth.apiRequest(`/bookings/${bookingId}`, {
+      method: 'DELETE'
+    });
+
+    if (response.success) {
+      loadBookings(1);
+    } else {
+      alert(response.message || 'Failed to delete booking');
+    }
+  } catch (error) {
+    console.error('Delete booking error:', error);
+    alert(error.message || 'Failed to delete booking. Please try again.');
   }
 }
 

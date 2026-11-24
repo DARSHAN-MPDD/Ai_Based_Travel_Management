@@ -1,25 +1,26 @@
 .interest-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 1rem;
+  gap: var(--spacing-md);
 }
 
 .interest-item {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--spacing-xs);
 }
 
 .interest-item .form-label {
-  font-size: 0.9rem;
+  font-size: var(--font-size-base);
   font-weight: 600;
   margin-bottom: 0;
+  color: var(--color-text-primary);
 }
 
 .interest-value {
-  font-size: 0.85rem;
+  font-size: var(--font-size-sm);
   font-weight: 700;
-  color: var(--primary);
+  color: var(--color-teal);
 }
 
 select[multiple] {
@@ -27,35 +28,35 @@ select[multiple] {
 }
 
 .form-select:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-soft);
+  border-color: var(--color-teal);
+  box-shadow: 0 0 0 3px rgba(22, 166, 161, 0.15);
 }
 
 .form-control:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-soft);
+  border-color: var(--color-teal);
+  box-shadow: 0 0 0 3px rgba(22, 166, 161, 0.15);
 }
 
 .form-range::-webkit-slider-thumb {
-  background: var(--primary);
-  border: var(--primary);
+  background: var(--color-teal);
+  border: var(--color-teal);
 }
 
 .form-range::-moz-range-thumb {
-  background: var(--primary);
-  border: var(--primary);
+  background: var(--color-teal);
+  border: var(--color-teal);
 }
 
 .text-warning {
-  color: var(--warning) !important;
+  color: var(--color-warning) !important;
 }
 
 .text-info {
-  color: var(--secondary) !important;
+  color: var(--color-info) !important;
 }
 
 .text-success {
-  color: var(--success) !important;
+  color: var(--color-success) !important;
 }
 
 @media (max-width: 768px) {

@@ -415,10 +415,114 @@ const cancelBooking = async (req, res) => {
   }
 };
 
+const clearAllBookings = async (req, res) => {
+  let connection;
+  try {
+    const userId = req.user.id;
+
+    connection = await pool.getConnection();
+    await connection.beginTransaction();
+
+    await connection.execute(
+      'DELETE FROM bookings WHERE user_id = ?',
+      [userId]
+    );
+
+    await connection.commit();
+
+    return res.json({
+      success: true,
+      message: 'All booking history cleared successfully'
+    });
+  } catch (error) {
+    if (connection) {
+      await connection.rollback();
+    }
+    console.error('Clear all bookings error:', error);
+    return res.status(500).json({
+      success: false,
+      message: 'Failed to clear booking history'
+    });
+  } finally {
+    if (connection) {
+      connection.release();
+    }
+  }
+};
+
+const deleteBooking = async (req, res) => {
+  let connection;
+  try {
+    const userId = req.user.id;
+    const role = req.user.role;
+    const bookingId = parseInt(req.params.id);
+
+    if (isNaN(bookingId) || bookingId <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid booking ID'
+      });
+    }
+
+    connection = await pool.getConnection();
+    await connection.beginTransaction();
+
+    let bookings;
+    if (role === 'admin') {
+      [bookings] = await connection.execute(
+        'SELECT * FROM bookings WHERE id = ? FOR UPDATE',
+        [bookingId]
+      );
+    } else {
+      [bookings] = await connection.execute(
+        'SELECT * FROM bookings WHERE id = ? AND user_id = ? FOR UPDATE',
+        [bookingId, userId]
+      );
+    }
+
+    if (bookings.length === 0) {
+      await connection.rollback();
+      return res.status(404).json({
+        success: false,
+        message: 'Booking not found'
+      });
+    }
+
+    const booking = bookings[0];
+
+    await connection.execute(
+      'DELETE FROM bookings WHERE id = ?',
+      [booking.id]
+    );
+
+    await connection.commit();
+
+    return res.json({
+      success: true,
+      message: 'Booking removed from history successfully'
+    });
+  } catch (error) {
+    if (connection) {
+      await connection.rollback();
+    }
+    console.error('Delete booking error:', error);
+    return res.status(500).json({
+      success: false,
+      message: 'Failed to delete booking'
+    });
+  } finally {
+    if (connection) {
+      connection.release();
+    }
+  }
+};
+
 module.exports = {
   createBooking,
   getBookings,
   getBookingById,
   cancelBooking,
+  deleteBooking,
+  clearAllBookings,
   BOOKING_STATUSES
 };

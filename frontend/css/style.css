@@ -117,6 +117,23 @@ button {
 input, select, textarea {
   font-family: inherit;
   font-size: inherit;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+input:hover:not(:disabled):not(:focus),
+select:hover:not(:disabled):not(:focus),
+textarea:hover:not(:disabled):not(:focus) {
+  border-color: var(--color-teal);
+  background-color: var(--color-surface);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--color-teal);
+  box-shadow: 0 0 0 3px rgba(22, 166, 161, 0.15);
+  background-color: var(--color-surface);
 }
 
 ul, ol {
@@ -333,13 +350,19 @@ ul, ol {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+.form-control:hover:not(:disabled):not(:focus) {
+  border-color: var(--color-teal);
+  background-color: var(--color-surface);
 }
 
 .form-control:focus {
   outline: none;
   border-color: var(--color-teal);
   box-shadow: 0 0 0 3px rgba(22, 166, 161, 0.15);
+  background-color: var(--color-surface);
 }
 
 .form-control::placeholder {
@@ -376,6 +399,19 @@ ul, ol {
   background-repeat: no-repeat;
   background-size: 16px;
   padding-right: var(--spacing-xl);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+.form-select:hover:not(:disabled):not(:focus) {
+  border-color: var(--color-teal);
+  background-color: var(--color-surface);
+}
+
+.form-select:focus {
+  outline: none;
+  border-color: var(--color-teal);
+  box-shadow: 0 0 0 3px rgba(22, 166, 161, 0.15);
+  background-color: var(--color-surface);
 }
 
 .form-check {

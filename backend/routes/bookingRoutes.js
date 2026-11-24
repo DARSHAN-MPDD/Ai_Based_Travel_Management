@@ -63,5 +63,7 @@ router.post('/', authenticateToken, createBookingValidation, validate, bookingCo
 router.get('/', authenticateToken, paginationValidation, validate, bookingController.getBookings);
 router.get('/:id', authenticateToken, idValidation, validate, bookingController.getBookingById);
 router.put('/:id/cancel', authenticateToken, idValidation, validate, bookingController.cancelBooking);
+router.delete('/clear-all', authenticateToken, bookingController.clearAllBookings);
+router.delete('/:id', authenticateToken, idValidation, validate, bookingController.deleteBooking);
 
 module.exports = router;

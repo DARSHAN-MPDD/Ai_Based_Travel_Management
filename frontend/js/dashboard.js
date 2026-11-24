@@ -12,6 +12,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     e.preventDefault();
     Auth.logout();
   });
+
+  document.getElementById('clearActivityBtn')?.addEventListener('click', clearRecentActivity);
   
   loadDashboardStats();
   loadRecentActivity();
@@ -61,5 +63,34 @@ async function loadRecentActivity() {
     `).join('');
   } catch (error) {
     console.error('Failed to load activity:', error);
+  }
+}
+
+async function clearRecentActivity() {
+  const btn = document.getElementById('clearActivityBtn');
+  if (!btn) return;
+  
+  if (!confirm('Are you sure you want to clear all recent activity? This will permanently delete all your booking history.')) {
+    return;
+  }
+  
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Clearing...';
+  
+  try {
+    const data = await Auth.apiRequest('/bookings/clear-all', { method: 'DELETE' });
+    
+    if (data.success) {
+      loadRecentActivity();
+      loadDashboardStats();
+    } else {
+      alert(data.message || 'Failed to clear activity');
+    }
+  } catch (error) {
+    console.error('Failed to clear activity:', error);
+    alert(error.message || 'Failed to clear activity');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-trash-alt me-1"></i> Clear';
   }
 }

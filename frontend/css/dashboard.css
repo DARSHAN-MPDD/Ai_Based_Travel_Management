@@ -1,102 +1,110 @@
 .stat-card {
-  border-radius: 16px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  transition: transform 0.2s, box-shadow 0.2s;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
   box-shadow: var(--shadow-sm);
+  height: 100%;
 }
 
 .stat-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow);
-  border-color: var(--primary);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-teal);
 }
 
 .stat-body {
-  padding: 1.25rem 1.25rem;
+  padding: var(--spacing-lg) var(--spacing-lg);
 }
 
 .stat-label {
-  color: var(--text-muted);
-  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--spacing-xs);
 }
 
 .stat-value {
-  color: var(--text);
-  font-size: 1.75rem;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .stat-icon {
   width: 48px;
   height: 48px;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
+  font-size: var(--font-size-lg);
 }
 
-.stat-icon-trips { background: var(--primary-soft); color: var(--primary); }
-.stat-icon-destinations { background: var(--secondary-soft); color: var(--secondary-dark); }
-.stat-icon-recommendations { background: var(--accent-soft); color: var(--accent-dark); }
-.stat-icon-itineraries { background: var(--primary-soft); color: var(--primary-dark); }
+.stat-icon-trips { background: rgba(22, 166, 161, 0.12); color: var(--color-teal); }
+.stat-icon-destinations { background: rgba(255, 159, 67, 0.12); color: var(--color-orange); }
+.stat-icon-recommendations { background: rgba(2, 119, 189, 0.12); color: var(--color-info); }
+.stat-icon-itineraries { background: rgba(22, 166, 161, 0.12); color: var(--color-teal-dark); }
 
 .action-card {
   display: block;
-  padding: 1.5rem 1rem;
-  border: 2px solid var(--border);
-  border-radius: 14px;
+  padding: var(--spacing-lg) var(--spacing-md);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
   text-align: center;
-  color: var(--text);
-  background: var(--surface);
-  transition: all 0.2s;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  transition: all var(--transition-base);
   text-decoration: none;
   height: 100%;
 }
 
 .action-card:hover {
-  border-color: var(--primary);
-  color: var(--primary);
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-sm);
+  border-color: var(--color-teal);
+  color: var(--color-teal);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
   text-decoration: none;
 }
 
 .action-icon {
   width: 56px;
   height: 56px;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 1rem;
-  font-size: 1.35rem;
+  margin: 0 auto var(--spacing-md);
+  font-size: var(--font-size-xl);
 }
 
-.action-icon-planner { background: var(--secondary-soft); color: var(--secondary-dark); }
-.action-icon-destinations { background: var(--primary-soft); color: var(--primary); }
-.action-icon-packages { background: var(--secondary-soft); color: var(--secondary-dark); }
-.action-icon-bookings { background: var(--primary-soft); color: var(--primary); }
-.action-icon-chatbot { background: var(--accent-soft); color: var(--accent-dark); }
-.action-icon-preferences { background: var(--primary-soft); color: var(--primary-dark); }
-.action-icon-profile { background: var(--secondary-soft); color: var(--secondary-dark); }
+.action-icon-planner { background: rgba(255, 159, 67, 0.12); color: var(--color-orange); }
+.action-icon-destinations { background: rgba(22, 166, 161, 0.12); color: var(--color-teal); }
+.action-icon-packages { background: rgba(255, 159, 67, 0.12); color: var(--color-orange); }
+.action-icon-bookings { background: rgba(22, 166, 161, 0.12); color: var(--color-teal); }
+.action-icon-chatbot { background: rgba(2, 119, 189, 0.12); color: var(--color-info); }
+.action-icon-preferences { background: rgba(22, 166, 161, 0.12); color: var(--color-teal-dark); }
+.action-icon-profile { background: rgba(255, 159, 67, 0.12); color: var(--color-orange); }
 
 .action-card h6 {
   font-weight: 600;
-  margin-bottom: 0.25rem;
-  color: var(--text);
+  margin-bottom: var(--spacing-xs);
+  color: var(--color-text-primary);
+}
+
+.action-card small {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
 }
 
 .activity-item {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--border);
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) 0;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .activity-item:last-child {
@@ -106,27 +114,31 @@
 .activity-icon {
   width: 40px;
   height: 40px;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--surface-soft);
-  color: var(--primary);
+  background: var(--color-surface-hover);
+  color: var(--color-teal);
 }
 
 .activity-content {
   flex: 1;
+  min-width: 0;
 }
 
 .activity-title {
   font-weight: 500;
-  margin-bottom: 0.25rem;
-  color: var(--text);
+  margin-bottom: var(--spacing-xs);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .activity-time {
-  font-size: 0.8rem;
-  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
 }
 
 /* Dashboard layout */
@@ -137,7 +149,7 @@
 
 .dashboard .container {
   padding-top: 0;
-  padding-bottom: 2rem;
+  padding-bottom: var(--spacing-2xl);
 }
 
 /* Tighter welcome header */
@@ -148,24 +160,27 @@
 
 /* Compact stat cards */
 .stat-card .stat-body {
-  padding: 1rem 1.15rem;
+  padding: var(--spacing-md) var(--spacing-lg);
 }
+
 .stat-value {
-  font-size: 1.5rem;
+  font-size: var(--font-size-xl);
 }
+
 .stat-label {
-  font-size: 0.72rem;
+  font-size: var(--font-size-xs);
   letter-spacing: 0.06em;
 }
+
 .stat-icon {
   width: 40px;
   height: 40px;
-  font-size: 1.1rem;
+  font-size: var(--font-size-lg);
 }
 
 /* Quick Actions header */
 .card-header .badge {
-  font-size: 0.7rem;
+  font-size: var(--font-size-xs);
   letter-spacing: 0.04em;
 }
 
@@ -173,50 +188,50 @@
 .recent-empty-icon {
   width: 64px;
   height: 64px;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto;
-  background: var(--primary-soft);
-  color: var(--primary);
-  font-size: 1.7rem;
+  background: rgba(22, 166, 161, 0.12);
+  color: var(--color-teal);
+  font-size: var(--font-size-2xl);
 }
 
 /* User dropdown (dashboard header) */
 .tm-user-btn {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--spacing-sm);
   background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-  padding: 6px 12px;
-  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-full);
   font-weight: 500;
-  font-size: 0.95rem;
+  font-size: var(--font-size-sm);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--transition-fast);
 }
 
 .tm-user-btn:hover {
-  border-color: var(--primary);
-  color: var(--primary);
+  border-color: var(--color-teal);
+  color: var(--color-teal);
 }
 
 .tm-user-dropdown {
   position: absolute;
   right: 0;
-  top: calc(100% + 8px);
+  top: calc(100% + var(--spacing-sm));
   min-width: 190px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: var(--shadow);
-  padding: 6px 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: var(--spacing-sm) 0;
   list-style: none;
   margin: 0;
-  z-index: 1050;
+  z-index: var(--z-popover);
   display: none;
 }
 
@@ -226,42 +241,42 @@
 
 .tm-user-dropdown-item {
   display: block;
-  padding: 8px 16px;
-  color: var(--text-muted);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  color: var(--color-text-muted);
   text-decoration: none;
-  font-size: 0.95rem;
-  transition: all 0.2s;
+  font-size: var(--font-size-sm);
+  transition: all var(--transition-fast);
 }
 
 .tm-user-dropdown-item:hover {
-  background: var(--secondary-soft);
-  color: var(--primary);
+  background: var(--color-surface-hover);
+  color: var(--color-teal);
 }
 
 .tm-user-dropdown-item.text-danger {
-  color: var(--danger);
+  color: var(--color-danger);
 }
 
 .tm-user-divider {
-  border-color: var(--border);
-  margin: 6px 0;
+  border-color: var(--color-border);
+  margin: var(--spacing-sm) 0;
 }
 
 @media (max-width: 992px) {
   .stat-card {
-    margin-bottom: 1rem;
+    margin-bottom: var(--spacing-md);
   }
 }
 
 @media (max-width: 768px) {
   .dashboard .container {
-    padding-left: 14px;
-    padding-right: 14px;
+    padding-left: var(--spacing-md);
+    padding-right: var(--spacing-md);
   }
 
   .row.mb-4.align-items-center > .col-lg-4.text-lg-end {
     text-align: left;
-    margin-top: 1rem;
+    margin-top: var(--spacing-md);
   }
 
   .row.mb-4.align-items-center > .col-lg-4.text-lg-end .btn-primary {
@@ -271,24 +286,24 @@
 
 @media (max-width: 576px) {
   .stat-value {
-    font-size: 1.4rem;
+    font-size: var(--font-size-xl);
   }
   .action-card {
-    padding: 1.25rem 0.75rem;
+    padding: var(--spacing-md) var(--spacing-sm);
   }
 }
 
 .dashboard-welcome {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: var(--spacing-md);
 }
 
 .dashboard-avatar {
   width: 72px;
   height: 72px;
-  border-radius: 50%;
-  border: 3px solid var(--surface);
+  border-radius: var(--radius-full);
+  border: 3px solid var(--color-surface);
   box-shadow: var(--shadow-sm);
   flex-shrink: 0;
 }
