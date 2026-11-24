@@ -91,7 +91,7 @@
     }
 
     setScene(0);
-    after(3200, function () {
+    after(2800, function () {
       if (brand) brand.classList.add('is-visible');
     });
 
