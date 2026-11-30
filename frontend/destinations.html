@@ -148,7 +148,7 @@
       errorDiv.classList.add('d-none');
 
       try {
-        const response = await fetch(`${API_BASE}/destinations?limit=50`);
+        const response = await fetch(`${API_BASE}/states`);
         const result = await response.json();
 
         if (!response.ok) {
@@ -179,16 +179,13 @@
 
         list.innerHTML = filtered.map(dest => `
           <div class="col-md-6 col-lg-4">
-            <a href="destination.html?id=${dest.id}" class="text-decoration-none">
+            <a href="/state/${dest.slug}" class="text-decoration-none">
               <div class="card destination-card h-100">
-                ${destImagePath(dest.name, 1) ? `<img src="${destImagePath(dest.name, 1)}" class="card-img-top" alt="${escapeHtml(dest.name)}" style="height: 200px; object-fit: cover;" onerror="this.style.display='none';this.parentElement.style.display='flex';this.parentElement.style.background='${categoryColor(dest.category)}';this.parentElement.innerHTML='<i class=\\'fas ${categoryIcon(dest.category)} fa-3x text-white\\'></i>';">` : `<div class="destination-image" style="background: ${categoryColor(dest.category)};display:flex;align-items:center;justify-content:center;"><i class="fas ${categoryIcon(dest.category)} fa-3x text-white"></i></div>`}
+                <img src="${dest.cover_image || '/images/1.1.jpg'}" class="card-img-top" alt="${escapeHtml(dest.name)}" style="height: 200px; object-fit: cover;">
                 <div class="card-body">
                   <h5 class="card-title">${escapeHtml(dest.name)}</h5>
-                  <p class="text-muted small">${escapeHtml(dest.location)} - ${escapeHtml(dest.category)}</p>
-                  <div class="d-flex justify-content-between align-items-center">
-                    <span class="badge bg-primary">₹${Number(dest.estimated_budget || 0).toLocaleString('en-IN')}</span>
-                    <span class="text-muted small"><i class="fas fa-clock me-1"></i>${dest.recommended_duration || '-'} days</span>
-                  </div>
+                  <p class="text-muted small">${escapeHtml(dest.capital || '')}</p>
+                  <p>${escapeHtml(dest.description || '')}</p>
                 </div>
               </div>
             </a>

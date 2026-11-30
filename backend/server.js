@@ -5,6 +5,7 @@ const config = require('./config');
 const { pool, testConnection } = require('./config/database');
 const authRoutes = require('./routes/authRoutes');
 const destinationRoutes = require('./routes/destinationRoutes');
+const stateDestinationRoutes = require('./routes/stateDestinationRoutes');
 const packageRoutes = require('./routes/packageRoutes');
 const preferenceRoutes = require('./routes/preferenceRoutes');
 const recommendationRoutes = require('./routes/recommendationRoutes');
@@ -145,6 +146,7 @@ app.get('/api', (req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/destinations', destinationRoutes);
+app.use('/api/states', stateDestinationRoutes);
 app.use('/api/packages', packageRoutes);
 app.use('/api/preferences', preferenceRoutes);
 app.use('/api/recommendations', recommendationRoutes);
@@ -171,6 +173,14 @@ app.get('/packages', (req, res) => {
 
 app.get('/destinations', (req, res) => {
   res.sendFile(path.join(__dirname, '../frontend/destinations.html'));
+});
+
+app.get('/state/:slug', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/state.html'));
+});
+
+app.get('/destination/:slug', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/destination.html'));
 });
 
 app.get('/payment', (req, res) => {

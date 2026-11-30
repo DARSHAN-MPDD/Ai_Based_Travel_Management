@@ -1,0 +1,252 @@
+Andaman and Nicobar Islands
+  1. Baratang Island
+  2. Havelock Island
+  3. Neil Island
+  4. Port Blair
+  5. Ross Island
+
+Andhra Pradesh
+  1. Araku Valley
+  2. Gandikota
+  3. Tirupati
+  4. Vijayawada
+  5. Visakhapatnam
+
+Arunachal Pradesh
+  1. Bomdila
+  2. Itanagar
+  3. Namdapha National Park
+  4. Tawang
+  5. Ziro Valley
+
+Assam
+  1. Guwahati
+  2. Haflong
+  3. Kaziranga National Park
+  4. Majuli
+  5. Sivasagar
+
+Bihar
+  1. Bodh Gaya
+  2. Nalanda
+  3. Patna
+  4. Rajgir
+  5. Vaishali
+
+Chandigarh
+  1. Capitol Complex
+  2. Rock Garden
+  3. Rose Garden
+  4. Sector 17 Plaza
+  5. Sukhna Lake
+
+Chhattisgarh
+  1. Chitrakote Waterfall
+  2. Jagdalpur
+  3. Kanger Valley National Park
+  4. Mainpat
+  5. Raipur
+
+Dadra and Nagar Haveli and Daman and Diu
+  1. Daman
+  2. Diu
+  3. Dudhni Lake
+  4. Jampore Beach
+  5. Silvassa
+
+Delhi
+  1. Humayun Tomb
+  2. India Gate
+  3. Lotus Temple
+  4. Qutub Minar
+  5. Red Fort
+
+Goa
+  1. Baga Beach
+  2. Calangute Beach
+  3. Dudhsagar Falls
+  4. Old Goa
+  5. Panaji
+
+Gujarat
+  1. Ahmedabad
+  2. Dwarka
+  3. Gir National Park
+  4. Rann of Kutch
+  5. Somnath
+
+Haryana
+  1. Kurukshetra
+  2. Morni Hills
+  3. Pinjore Gardens
+  4. Sultanpur National Park
+  5. Surajkund
+
+Himachal Pradesh
+  1. Dalhousie
+  2. Dharamshala
+  3. Kullu
+  4. Manali
+  5. Shimla
+
+Jammu and Kashmir
+  1. Gulmarg
+  2. Jammu
+  3. Pahalgam
+  4. Patnitop
+  5. Srinagar
+
+Jharkhand
+  1. Betla National Park
+  2. Deoghar
+  3. Netarhat
+  4. Patratu Valley
+  5. Ranchi
+
+Karnataka
+  1. Bengaluru
+  2. Coorg (Kodagu)
+  3. Gokarna
+  4. Hampi
+  5. Mysuru
+
+Kerala
+  1. Alleppey
+  2. Kochi
+  3. Munnar
+  4. Varkala
+  5. Wayanad
+
+Ladakh
+  1. Khardung La
+  2. Leh
+  3. Nubra Valley
+  4. Pangong Lake
+  5. Tso Moriri
+
+Lakshadweep
+  1. Agatti
+  2. Bangaram
+  3. Kadmat
+  4. Kavaratti
+  5. Minicoy
+
+Madhya Pradesh
+  1. Bandhavgarh
+  2. Khajuraho
+  3. Orchha
+  4. Pachmarhi
+  5. Ujjain
+
+Maharashtra
+  1. Ajanta Ellora
+  2. Lonavala
+  3. Mahabaleshwar
+  4. Mumbai
+  5. Pune
+
+Manipur
+  1. Imphal
+  2. Kangla Fort
+  3. Keibul Lamjao
+  4. Loktak Lake
+  5. Ukhrul
+
+Meghalaya
+  1. Cherrapunji
+  2. Dawki
+  3. Mawlynnong
+  4. Nongriat
+  5. Shillong
+
+Mizoram
+  1. Aizawl
+  2. Champhai
+  3. Lunglei
+  4. Reiek
+  5. Serchhip
+
+Nagaland
+  1. Dimapur
+  2. Dzukou Valley
+  3. Kohima
+  4. Mokokchung
+  5. Mon
+
+Odisha
+  1. Bhubaneswar
+  2. Chilika Lake
+  3. Cuttack
+  4. Konark
+  5. Puri
+
+Puducherry
+  1. Arikamedu
+  2. Auroville
+  3. Ousteri Lake
+  4. Paradise Beach
+  5. Puducherry
+
+Punjab
+  1. Amritsar
+  2. Anandpur Sahib
+  3. Chandigarh
+  4. Ludhiana
+  5. Patiala
+
+Rajasthan
+  1. Jaipur
+  2. Jaisalmer
+  3. Jodhpur
+  4. Pushkar
+  5. Udaipur
+
+Sikkim
+  1. Gangtok
+  2. Lachung
+  3. Namchi
+  4. Pelling
+  5. Yuksom
+
+Tamil Nadu
+  1. Chennai
+  2. Kodaikanal
+  3. Madurai
+  4. Mahabalipuram
+  5. Ooty
+
+Telangana
+  1. Bhadrachalam
+  2. Hyderabad
+  3. Nagarjuna Sagar
+  4. Ramoji Film City
+  5. Warangal
+
+Tripura
+  1. Agartala
+  2. Jampui Hills
+  3. Neermahal
+  4. Udaipur
+  5. Unakoti
+
+Uttar Pradesh
+  1. Agra
+  2. Lucknow
+  3. Mathura
+  4. Prayagraj
+  5. Varanasi
+
+Uttarakhand
+  1. Dehradun
+  2. Haridwar
+  3. Mussoorie
+  4. Nainital
+  5. Rishikesh
+
+West Bengal
+  1. Darjeeling
+  2. Kolkata
+  3. Shantiniketan
+  4. Siliguri
+  5. Sundarbans
+
