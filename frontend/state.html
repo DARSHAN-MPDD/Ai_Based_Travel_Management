@@ -1,17 +1,112 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Explore State</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore State &mdash; TravelMind AI</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<style>body{font-family:Arial,sans-serif;margin:0;background:#f7f7f7} .hero{background:#1b3a2f;color:#fff;padding:60px 20px;text-align:center} .container{max-width:1100px;margin:0 auto;padding:20px} .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px} .card{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1)} .card img{width:100%;height:160px;object-fit:cover} .card .body{padding:12px} #map{height:420px;margin:20px 0;border-radius:8px} table{width:100%;border-collapse:collapse;background:#fff} th,td{padding:8px;border:1px solid #ddd} button{cursor:pointer}</style>
-</head><body>
-<div class="hero"><h1 id="stateTitle">Explore</h1><p id="stateSub">Discover destinations.</p></div>
-<div class="container">
-<h2 id="aboutTitle">About State</h2><p id="aboutText"></p>
-<h2>Top Destinations</h2>
-<div id="cards" class="cards"></div>
-<h2>Interactive Map</h2><div id="map"></div>
-<h2>Distance Between Top Destinations</h2>
-<table id="distTable"><thead><tr><th>From</th><th>To</th><th>Road Distance</th><th>Route</th></tr></thead><tbody></tbody></table>
-</div>
+<link rel="stylesheet" href="/css/destination-theme.css">
+</head>
+<body class="dt-page">
+<header class="dt-nav">
+  <div class="dt-nav-inner">
+    <a class="dt-logo" href="/index.html"><span class="dt-logo-mark">TM</span>TravelMind AI</a>
+    <nav aria-label="Primary">
+      <ul class="dt-nav-links">
+        <li><a class="dt-nav-link" href="/index.html">Home</a></li>
+        <li><a class="dt-nav-link" href="/destinations">Destinations</a></li>
+        <li><a class="dt-nav-link" href="/packages">Packages</a></li>
+        <li><a class="dt-nav-link" href="/ai-planner.html">AI Planner</a></li>
+        <li><a class="dt-nav-link dt-nav-cta" href="/destinations">Explore</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="dt-hero" id="hero">
+  <div class="dt-hero-inner">
+    <span class="dt-hero-kicker">Discover India</span>
+    <h1 class="dt-hero-title" id="stateTitle">Explore</h1>
+    <p class="dt-hero-sub" id="stateSub">Discover destinations.</p>
+  </div>
+</section>
+
+<main>
+  <section class="dt-section">
+    <div class="dt-container">
+      <div class="dt-section-head">
+        <h2 class="dt-section-title" id="aboutTitle">About State</h2>
+      </div>
+      <p class="dt-about-text" id="aboutText"></p>
+      <div class="dt-about-meta" id="aboutMeta"></div>
+    </div>
+  </section>
+
+  <section class="dt-section">
+    <div class="dt-container">
+      <div class="dt-section-head">
+        <h2 class="dt-section-title">Top Destinations</h2>
+      </div>
+      <div id="cards" class="dt-cards"></div>
+    </div>
+  </section>
+
+  <section class="dt-section">
+    <div class="dt-container">
+      <div class="dt-section-head">
+        <h2 class="dt-section-title">Interactive Map</h2>
+      </div>
+      <div id="map" class="dt-map"></div>
+    </div>
+  </section>
+
+  <section class="dt-section">
+    <div class="dt-container">
+      <div class="dt-section-head">
+        <h2 class="dt-section-title">Distance Between Top Destinations</h2>
+      </div>
+      <div class="dt-table-wrap">
+        <table id="distTable" class="dt-table">
+          <thead><tr><th>From</th><th>To</th><th>Road Distance</th><th>Route</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="dt-footer">
+  <div class="dt-footer-inner">
+    <div class="dt-footer-top">
+      <div class="dt-footer-brand">
+        <a class="dt-logo" href="/index.html"><span class="dt-logo-mark">TM</span>TravelMind AI</a>
+        <p class="dt-footer-tag">Plan smarter. Travel better. Discover the beauty of India with curated destinations and intelligent planning.</p>
+      </div>
+      <div class="dt-footer-col">
+        <h4>Quick Links</h4>
+        <ul class="dt-footer-links">
+          <li><a href="/destinations">Destinations</a></li>
+          <li><a href="/packages">Packages</a></li>
+          <li><a href="/ai-planner.html">AI Planner</a></li>
+        </ul>
+      </div>
+      <div class="dt-footer-col">
+        <h4>Explore</h4>
+        <ul class="dt-footer-links">
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/budget-calculator.html">Budget Calculator</a></li>
+          <li><a href="/dashboard.html">Dashboard</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="dt-footer-bottom">&copy; 2026 TravelMind AI. All rights reserved.</div>
+  </div>
+</footer>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const stateSlug=location.pathname.split('/').pop();
@@ -23,20 +118,38 @@ async function init(){
   document.getElementById('stateTitle').textContent='Explore '+st.name;
   document.getElementById('stateSub').textContent='Discover the beauty of '+st.name;
   document.getElementById('aboutTitle').textContent='About '+st.name;
-  document.getElementById('aboutText').textContent='Capital: '+st.capital+'. '+st.description;
+  document.getElementById('aboutText').textContent=st.description||'';
+  const hero=document.getElementById('hero');
+  const stateImg='/images/states/'+stateSlug+'.jpg';
+  const probe=new Image();
+  probe.onload=()=>{ hero.style.backgroundImage=`url("${stateImg}")`; };
+  probe.onerror=()=>{ if(st.cover_image){ hero.style.backgroundImage=`url("${st.cover_image}")`; } };
+  probe.src=stateImg;
+  const meta=document.getElementById('aboutMeta');
+  if(st.capital){
+    const item=document.createElement('div'); item.className='dt-meta-item';
+    item.innerHTML='<span class="dt-meta-label">Capital</span><span class="dt-meta-value"></span>';
+    item.querySelector('.dt-meta-value').textContent=st.capital;
+    meta.appendChild(item);
+  }
   const res=await fetch('/api/states/'+stateSlug+'/destinations');
   const j=await res.json();
   const dests=j.data;
   const cards=document.getElementById('cards');
   dests.forEach(d=>{
-    const div=document.createElement('div'); div.className='card';
-    div.innerHTML=`<img src="${d.cover_image||'/images/1.1.jpg'}" alt="${d.name}"><div class="body"><h3>${d.name}</h3><p>${d.district||''}</p><p>${d.category||''}</p><p>${d.short_description||''}</p><a href="/destination/${d.slug}"><button>View Details</button></a></div>`;
+    const div=document.createElement('div'); div.className='dt-card';
+    div.innerHTML=`<div class="dt-card-media"><img src="${d.cover_image||'/images/1.1.jpg'}" alt="${d.name}" loading="lazy"></div>`
+      +`<div class="dt-card-body"><h3 class="dt-card-title">${d.name}</h3>`
+      +(d.district?`<p class="dt-card-loc">${d.district}</p>`:'')
+      +(d.category?`<span class="dt-card-cat">${d.category}</span>`:'')
+      +(d.short_description?`<p class="dt-card-desc">${d.short_description}</p>`:'')
+      +`<a class="dt-btn dt-btn-primary" href="/destination/${d.slug}">View Details</a></div>`;
     cards.appendChild(div);
   });
   map=L.map('map').setView([14,76],6);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(map);
   dests.forEach(d=>{
-    const m=L.marker([d.latitude,d.longitude]).addTo(map).bindPopup(`${d.name}<br><a href="/destination/${d.slug}">View Details</a>`);
+    const m=L.marker([d.latitude,d.longitude]).addTo(map).bindPopup(`<strong>${d.name}</strong><br><a href="/destination/${d.slug}">View Details</a>`);
     markers[d.slug]=m;
   });
   // distances table
@@ -45,7 +158,7 @@ async function init(){
   for(let i=0;i<dests.length;i++) for(let j=i+1;j<dests.length;j++) pairs.push([dests[i],dests[j]]);
   for(const [a,b] of pairs){
     const tr=document.createElement('tr');
-    tr.innerHTML=`<td>${a.name}</td><td>${b.name}</td><td id="d-${a.slug}-${b.slug}">Loading...</td><td><button onclick="showRoute('${a.slug}','${b.slug}')">View Route</button></td>`;
+    tr.innerHTML=`<td>${a.name}</td><td>${b.name}</td><td id="d-${a.slug}-${b.slug}">Loading...</td><td><button class="dt-btn dt-btn-accent" onclick="showRoute('${a.slug}','${b.slug}')">View Route</button></td>`;
     tbody.appendChild(tr);
     fetchRoute(a,b,true);
   }
@@ -76,4 +189,5 @@ async function showRoute(sa,sb){
   alert('Road distance: '+res.km+' km');
 }
 init();
-</script></body></html>
+</script></body>
+</html>

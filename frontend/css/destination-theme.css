@@ -1,0 +1,836 @@
+/* ==========================================================================
+   TravelMind AI — Modern Eco-Luxury Travel
+   Dedicated, scoped stylesheet for destination pages only:
+     - state.html  (all State & Union Territory pages, served at /state/:slug)
+     - destination.html (all individual destination pages, /destination/:slug)
+   Everything is scoped under .dt-page / .dt- prefixed classes so that no
+   other page on the site is affected. The global css/style.css is NOT touched.
+   ========================================================================== */
+
+:root {
+  /* Brand palette */
+  --dt-primary: #153D32;        /* Forest Green */
+  --dt-secondary: #E8F0E9;      /* Sage Green */
+  --dt-bg: #F7F5EF;             /* Warm Ivory */
+  --dt-accent: #C68B54;         /* Terracotta Gold */
+  --dt-text: #26352F;           /* Dark Charcoal */
+  --dt-muted: #707B74;          /* Muted Grey */
+  --dt-card: #FFFFFF;           /* Cards */
+
+  /* Derived, subtle tones (no loud gradients) */
+  --dt-primary-soft: #1F5144;
+  --dt-border: #E4E1D6;
+  --dt-border-strong: #D6D2C4;
+  --dt-overlay: rgba(21, 61, 50, 0.55);
+
+  /* Typography */
+  --dt-font-head: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --dt-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+
+  /* Shape & depth */
+  --dt-radius-sm: 10px;
+  --dt-radius-md: 16px;
+  --dt-radius-lg: 22px;
+  --dt-radius-pill: 999px;
+  --dt-shadow-sm: 0 2px 10px rgba(21, 61, 50, 0.06);
+  --dt-shadow-md: 0 10px 30px rgba(21, 61, 50, 0.10);
+  --dt-shadow-lg: 0 22px 54px rgba(21, 61, 50, 0.16);
+
+  /* Motion */
+  --dt-ease: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layout */
+  --dt-container: 1180px;
+}
+
+/* --------------------------------------------------------------------------
+   Base / page wrapper (scoped)
+   -------------------------------------------------------------------------- */
+.dt-page {
+  margin: 0;
+  background-color: var(--dt-bg);
+  color: var(--dt-text);
+  font-family: var(--dt-font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+.dt-page *,
+.dt-page *::before,
+.dt-page *::after {
+  box-sizing: border-box;
+}
+
+.dt-page img {
+  max-width: 100%;
+  display: block;
+}
+
+.dt-page a {
+  color: var(--dt-primary);
+  text-decoration: none;
+  transition: color var(--dt-ease);
+}
+
+.dt-page a:hover {
+  color: var(--dt-accent);
+}
+
+.dt-container {
+  width: 100%;
+  max-width: var(--dt-container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* --------------------------------------------------------------------------
+   Headings
+   -------------------------------------------------------------------------- */
+.dt-page h1,
+.dt-page h2,
+.dt-page h3 {
+  font-family: var(--dt-font-head);
+  color: var(--dt-primary);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+  letter-spacing: 0.2px;
+}
+
+/* --------------------------------------------------------------------------
+   Navigation (self-contained, scoped — does not rely on Bootstrap/style.css)
+   -------------------------------------------------------------------------- */
+.dt-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  background-color: rgba(247, 245, 239, 0.92);
+  backdrop-filter: saturate(140%) blur(8px);
+  border-bottom: 1px solid var(--dt-border);
+}
+
+.dt-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: var(--dt-container);
+  margin: 0 auto;
+  padding: 14px 24px;
+}
+
+.dt-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--dt-font-head);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--dt-primary);
+  letter-spacing: 0.3px;
+}
+
+.dt-logo:hover {
+  color: var(--dt-primary);
+}
+
+.dt-logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--dt-primary);
+  color: var(--dt-secondary);
+  font-family: var(--dt-font-body);
+  font-size: 0.95rem;
+}
+
+.dt-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dt-nav-link {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: var(--dt-radius-pill);
+  color: var(--dt-text);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background-color var(--dt-ease), color var(--dt-ease);
+}
+
+.dt-nav-link:hover {
+  background-color: var(--dt-secondary);
+  color: var(--dt-primary);
+}
+
+.dt-nav-cta {
+  background-color: var(--dt-primary);
+  color: #fff;
+}
+
+.dt-nav-cta:hover {
+  background-color: var(--dt-primary-soft);
+  color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+.dt-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(340px, 52vh, 560px);
+  padding: 72px 24px;
+  color: #fff;
+  background-color: var(--dt-primary);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.dt-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(21, 61, 50, 0.55) 0%,
+    rgba(21, 61, 50, 0.78) 100%
+  );
+}
+
+.dt-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--dt-container);
+  width: 100%;
+  margin: 0 auto;
+}
+
+.dt-hero-title {
+  font-family: var(--dt-font-head);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  line-height: 1.1;
+  color: #fff;
+  margin: 0 0 14px;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.35);
+  animation: dtFadeUp 700ms var(--dt-ease) both;
+}
+
+.dt-hero-sub {
+  font-family: var(--dt-font-body);
+  font-weight: 400;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  color: #fff;
+  max-width: 640px;
+  margin: 0;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
+  animation: dtFadeUp 700ms 120ms var(--dt-ease) both;
+}
+
+.dt-hero-kicker {
+  display: inline-block;
+  font-family: var(--dt-font-body);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #153D32;
+  background-color: var(--dt-accent);
+  padding: 6px 14px;
+  border-radius: var(--dt-radius-pill);
+  margin-bottom: 16px;
+  animation: dtFadeUp 700ms 60ms var(--dt-ease) both;
+}
+
+/* --------------------------------------------------------------------------
+   Sections
+   -------------------------------------------------------------------------- */
+.dt-section {
+  padding: 64px 0;
+}
+
+.dt-section + .dt-section {
+  border-top: 1px solid var(--dt-border);
+}
+
+.dt-section-head {
+  margin-bottom: 28px;
+}
+
+.dt-section-title {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  position: relative;
+  padding-bottom: 14px;
+  display: inline-block;
+}
+
+.dt-section-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 64px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--dt-accent);
+}
+
+/* --------------------------------------------------------------------------
+   About
+   -------------------------------------------------------------------------- */
+.dt-about-text {
+  max-width: 760px;
+  color: var(--dt-text);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  margin: 0 0 28px;
+}
+
+.dt-about-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.dt-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 22px;
+  background-color: var(--dt-card);
+  border: 1px solid var(--dt-border);
+  border-left: 3px solid var(--dt-accent);
+  border-radius: var(--dt-radius-sm);
+  box-shadow: var(--dt-shadow-sm);
+  min-width: 200px;
+}
+
+.dt-meta-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #4A5650;
+  font-weight: 600;
+}
+
+.dt-meta-value {
+  font-family: var(--dt-font-head);
+  font-size: 1.15rem;
+  color: var(--dt-primary);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Destination cards
+   -------------------------------------------------------------------------- */
+.dt-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.dt-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--dt-card);
+  border-radius: var(--dt-radius-md);
+  overflow: hidden;
+  box-shadow: var(--dt-shadow-sm);
+  border: 1px solid var(--dt-border);
+  transition: transform var(--dt-ease), box-shadow var(--dt-ease);
+  height: 100%;
+}
+
+.dt-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--dt-shadow-lg);
+}
+
+.dt-card-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: var(--dt-secondary);
+}
+
+.dt-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms var(--dt-ease);
+}
+
+.dt-card:hover .dt-card-media img {
+  transform: scale(1.06);
+}
+
+.dt-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px 22px 22px;
+}
+
+.dt-card-title {
+  font-size: 1.35rem;
+  margin: 0 0 6px;
+  color: var(--dt-primary);
+}
+
+.dt-card-loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #4A5650;
+  margin: 0 0 14px;
+}
+
+.dt-card-cat {
+  align-self: flex-start;
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 4px 12px;
+  border-radius: var(--dt-radius-pill);
+  background-color: var(--dt-secondary);
+  color: var(--dt-primary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.dt-card-desc {
+  color: var(--dt-text);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  margin: 0 0 20px;
+  flex: 1;
+}
+
+.dt-card .dt-btn {
+  align-self: flex-start;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+.dt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--dt-font-body);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 12px 22px;
+  border-radius: var(--dt-radius-pill);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--dt-ease), color var(--dt-ease),
+    transform var(--dt-ease), box-shadow var(--dt-ease);
+}
+
+.dt-btn-primary {
+  background-color: var(--dt-primary);
+  color: #fff;
+}
+
+.dt-btn-primary:hover {
+  background-color: var(--dt-primary-soft);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: var(--dt-shadow-md);
+}
+
+.dt-btn-secondary {
+  background-color: var(--dt-secondary);
+  color: var(--dt-primary);
+}
+
+.dt-btn-secondary:hover {
+  background-color: #DCE8DE;
+  color: var(--dt-primary);
+  transform: translateY(-1px);
+}
+
+.dt-btn-accent {
+  background-color: var(--dt-accent);
+  color: #fff;
+}
+
+.dt-btn-accent:hover {
+  background-color: #B57B46;
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: var(--dt-shadow-md);
+}
+
+/* Accessible focus ring for keyboard users */
+.dt-page a:focus-visible,
+.dt-page button:focus-visible,
+.dt-page .dt-btn:focus-visible {
+  outline: 3px solid var(--dt-accent);
+  outline-offset: 2px;
+  border-radius: var(--dt-radius-sm);
+}
+
+/* --------------------------------------------------------------------------
+   Map
+   -------------------------------------------------------------------------- */
+.dt-map {
+  height: 460px;
+  width: 100%;
+  border-radius: var(--dt-radius-md);
+  overflow: hidden;
+  border: 1px solid var(--dt-border-strong);
+  box-shadow: var(--dt-shadow-md);
+  background-color: var(--dt-secondary);
+  z-index: 1;
+}
+
+/* Attractive, on-brand Leaflet popups */
+.dt-page .leaflet-popup-content-wrapper {
+  border-radius: var(--dt-radius-sm);
+  box-shadow: var(--dt-shadow-md);
+  border: 1px solid var(--dt-border);
+}
+
+.dt-page .leaflet-popup-content {
+  font-family: var(--dt-font-body);
+  color: var(--dt-text);
+  margin: 12px 16px;
+  line-height: 1.5;
+}
+
+.dt-page .leaflet-popup-content a {
+  color: var(--dt-primary);
+  font-weight: 600;
+}
+
+.dt-page .leaflet-popup-tip {
+  box-shadow: var(--dt-shadow-sm);
+}
+
+.dt-page .leaflet-bar a {
+  color: var(--dt-primary);
+  border-color: var(--dt-border);
+}
+
+/* --------------------------------------------------------------------------
+   Distance table
+   -------------------------------------------------------------------------- */
+.dt-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--dt-radius-md);
+  border: 1px solid var(--dt-border);
+  box-shadow: var(--dt-shadow-sm);
+  background-color: var(--dt-card);
+  -webkit-overflow-scrolling: touch;
+}
+
+.dt-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+  font-size: 0.95rem;
+}
+
+.dt-table thead th {
+  background-color: var(--dt-primary);
+  color: #fff;
+  font-family: var(--dt-font-body);
+  font-weight: 600;
+  text-align: left;
+  padding: 16px 20px;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+
+.dt-table tbody td {
+  padding: 14px 20px;
+  border-top: 1px solid var(--dt-border);
+  color: var(--dt-text);
+  vertical-align: middle;
+}
+
+.dt-table tbody tr:nth-child(odd) {
+  background-color: var(--dt-card);
+}
+
+.dt-table tbody tr:nth-child(even) {
+  background-color: var(--dt-bg);
+}
+
+.dt-table tbody tr:hover {
+  background-color: var(--dt-secondary);
+}
+
+.dt-table td:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.dt-table .dt-btn {
+  padding: 8px 18px;
+  font-size: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
+   Destination detail layout
+   -------------------------------------------------------------------------- */
+.dt-detail-hero {
+  min-height: clamp(300px, 44vh, 480px);
+}
+
+.dt-lead {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--dt-text);
+  max-width: 820px;
+  margin: 0 0 8px;
+}
+
+.dt-detail-block {
+  margin-bottom: 36px;
+}
+
+.dt-detail-block h2 {
+  font-size: 1.5rem;
+  padding-bottom: 12px;
+  position: relative;
+  display: inline-block;
+}
+
+.dt-detail-block h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 52px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--dt-accent);
+}
+
+.dt-detail-block p {
+  margin: 0 0 14px;
+  max-width: 820px;
+}
+
+.dt-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin: 8px 0 8px;
+}
+
+.dt-info-card {
+  background-color: var(--dt-card);
+  border: 1px solid var(--dt-border);
+  border-radius: var(--dt-radius-sm);
+  padding: 18px 22px;
+  box-shadow: var(--dt-shadow-sm);
+}
+
+.dt-info-card .dt-info-label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--dt-muted);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.dt-info-card .dt-info-value {
+  font-family: var(--dt-font-head);
+  font-size: 1.15rem;
+  color: var(--dt-primary);
+  font-weight: 600;
+}
+
+/* Cover image injected at top of the detail container by existing JS */
+.dt-container > img {
+  width: 100%;
+  height: clamp(240px, 40vh, 420px);
+  object-fit: cover;
+  border-radius: var(--dt-radius-md);
+  box-shadow: var(--dt-shadow-md);
+  margin: 28px 0 8px;
+}
+
+.dt-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   Footer (scoped)
+   -------------------------------------------------------------------------- */
+.dt-footer {
+  background-color: var(--dt-primary);
+  color: var(--dt-secondary);
+  padding: 56px 0 28px;
+  margin-top: 0;
+}
+
+.dt-footer-inner {
+  max-width: var(--dt-container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.dt-footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 32px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.dt-footer-brand .dt-logo {
+  color: #fff;
+}
+
+.dt-footer-brand .dt-logo-mark {
+  background-color: var(--dt-accent);
+  color: #fff;
+}
+
+.dt-footer-tag {
+  color: rgba(255, 255, 255, 0.78);
+  margin: 12px 0 0;
+  max-width: 320px;
+  font-size: 0.95rem;
+}
+
+.dt-footer-col h4 {
+  font-family: var(--dt-font-body);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 0.78rem;
+  color: var(--dt-accent);
+  margin: 0 0 14px;
+}
+
+.dt-footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.dt-footer-links a {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.92rem;
+}
+
+.dt-footer-links a:hover {
+  color: #fff;
+}
+
+.dt-footer-bottom {
+  padding-top: 22px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
+   Animations
+   -------------------------------------------------------------------------- */
+@keyframes dtFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dt-page *,
+  .dt-page *::before,
+  .dt-page *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .dt-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .dt-nav-links {
+    display: none;
+  }
+
+  .dt-section {
+    padding: 48px 0;
+  }
+
+  .dt-cards {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .dt-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dt-map {
+    height: 360px;
+  }
+
+  .dt-footer-top {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .dt-container {
+    padding: 0 18px;
+  }
+
+  .dt-hero {
+    padding: 56px 18px;
+  }
+
+  .dt-about-meta {
+    flex-direction: column;
+  }
+
+  .dt-meta-item {
+    min-width: 0;
+  }
+}

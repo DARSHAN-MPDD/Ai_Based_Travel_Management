@@ -9,6 +9,34 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
   <link href="css/page-effects.css" rel="stylesheet">
+  <style>
+    /* Scoped state-card photo enhancements (does not alter global style.css) */
+    .destination-card {
+      overflow: hidden;
+      border: 1px solid #E4E1D6;
+      border-radius: 16px;
+      box-shadow: 0 2px 10px rgba(21, 61, 50, 0.06);
+      transition: transform 250ms ease, box-shadow 250ms ease;
+    }
+    .destination-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 54px rgba(21, 61, 50, 0.16);
+    }
+    .destination-card .card-img-top {
+      height: 200px;
+      width: 100%;
+      object-fit: cover;
+      border-radius: 16px 16px 0 0;
+      transition: transform 500ms ease;
+    }
+    .destination-card:hover .card-img-top {
+      transform: scale(1.06);
+    }
+    .destination-card:focus-within {
+      outline: 3px solid #C68B54;
+      outline-offset: 2px;
+    }
+  </style>
 </head>
 <body>
   <header class="tm-header">
@@ -139,6 +167,9 @@
       return n ? '/images/' + n + '.' + (idx || 1) + '.jpg' : '';
     }
 
+    // Unique, verified state/UT photograph (frontend/images/states/<slug>.jpg).
+    function stateImage(slug) { return '/images/states/' + slug + '.jpg'; }
+
     async function loadDestinations() {
       const loading = document.getElementById('destinationsLoading');
       const errorDiv = document.getElementById('destinationsError');
@@ -181,7 +212,7 @@
           <div class="col-md-6 col-lg-4">
             <a href="/state/${dest.slug}" class="text-decoration-none">
               <div class="card destination-card h-100">
-                <img src="${dest.cover_image || '/images/1.1.jpg'}" class="card-img-top" alt="${escapeHtml(dest.name)}" style="height: 200px; object-fit: cover;">
+                <img src="${stateImage(dest.slug)}" class="card-img-top" alt="${escapeHtml(dest.name)} — ${escapeHtml(dest.type === 'union territory' ? 'Union Territory' : 'State')} landmark photograph" loading="lazy" onerror="this.onerror=function(){this.onerror=null;this.src='/images/1.1.jpg';};this.src='${dest.cover_image || '/images/1.1.jpg'}';">
                 <div class="card-body">
                   <h5 class="card-title">${escapeHtml(dest.name)}</h5>
                   <p class="text-muted small">${escapeHtml(dest.capital || '')}</p>

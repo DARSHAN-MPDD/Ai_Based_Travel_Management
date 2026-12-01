@@ -1,23 +1,113 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Destination</title>
-<style>body{font-family:Arial,sans-serif;margin:0;background:#f7f7f7} .hero{background:#1b3a2f;color:#fff;padding:60px 20px;text-align:center} .container{max-width:900px;margin:0 auto;padding:20px;background:#fff;border-radius:8px;margin-top:20px} img{max-width:100%}</style>
-</head><body>
-<div class="hero"><h1 id="name"></h1><p id="state">Karnataka</p></div>
-<div class="container">
-<p id="short"></p>
-<h2>About</h2><p id="detail"></p>
-<p><b>Location:</b> <span id="district"></span></p>
-<p><b>Best time:</b> <span id="best"></span></p>
-<h2>How to reach</h2><p id="how"></p>
-<h2>Culture & Food</h2><p id="culture"></p><p id="food"></p>
-<h2>Travel tips</h2><p id="tips"></p>
-<a href="/state/karnataka">Back to Karnataka</a>
-</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Destination &mdash; TravelMind AI</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/destination-theme.css">
+</head>
+<body class="dt-page">
+<header class="dt-nav">
+  <div class="dt-nav-inner">
+    <a class="dt-logo" href="/index.html"><span class="dt-logo-mark">TM</span>TravelMind AI</a>
+    <nav aria-label="Primary">
+      <ul class="dt-nav-links">
+        <li><a class="dt-nav-link" href="/index.html">Home</a></li>
+        <li><a class="dt-nav-link" href="/destinations">Destinations</a></li>
+        <li><a class="dt-nav-link" href="/packages">Packages</a></li>
+        <li><a class="dt-nav-link" href="/ai-planner.html">AI Planner</a></li>
+        <li><a class="dt-nav-link dt-nav-cta" href="/destinations">Explore</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="dt-hero dt-detail-hero">
+  <div class="dt-hero-inner">
+    <span class="dt-hero-kicker">Destination</span>
+    <h1 class="dt-hero-title" id="name"></h1>
+    <p class="dt-hero-sub" id="state"></p>
+  </div>
+</section>
+
+<main>
+  <div class="dt-container container">
+    <p class="dt-lead" id="short"></p>
+
+    <div class="dt-detail-block">
+      <h2>About</h2>
+      <p id="detail"></p>
+    </div>
+
+    <div class="dt-info-grid">
+      <div class="dt-info-card">
+        <span class="dt-info-label">Location</span>
+        <span class="dt-info-value" id="district"></span>
+      </div>
+      <div class="dt-info-card">
+        <span class="dt-info-label">Best time to visit</span>
+        <span class="dt-info-value" id="best"></span>
+      </div>
+    </div>
+
+    <div class="dt-detail-block">
+      <h2>How to reach</h2>
+      <p id="how"></p>
+    </div>
+
+    <div class="dt-detail-block">
+      <h2>Culture &amp; Food</h2>
+      <p id="culture"></p>
+      <p id="food"></p>
+    </div>
+
+    <div class="dt-detail-block">
+      <h2>Travel tips</h2>
+      <p id="tips"></p>
+    </div>
+
+    <a class="dt-btn dt-btn-secondary dt-back" href="/state/karnataka">&larr; Back to Karnataka</a>
+  </div>
+</main>
+
+<footer class="dt-footer">
+  <div class="dt-footer-inner">
+    <div class="dt-footer-top">
+      <div class="dt-footer-brand">
+        <a class="dt-logo" href="/index.html"><span class="dt-logo-mark">TM</span>TravelMind AI</a>
+        <p class="dt-footer-tag">Plan smarter. Travel better. Discover the beauty of India with curated destinations and intelligent planning.</p>
+      </div>
+      <div class="dt-footer-col">
+        <h4>Quick Links</h4>
+        <ul class="dt-footer-links">
+          <li><a href="/destinations">Destinations</a></li>
+          <li><a href="/packages">Packages</a></li>
+          <li><a href="/ai-planner.html">AI Planner</a></li>
+        </ul>
+      </div>
+      <div class="dt-footer-col">
+        <h4>Explore</h4>
+        <ul class="dt-footer-links">
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/budget-calculator.html">Budget Calculator</a></li>
+          <li><a href="/dashboard.html">Dashboard</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="dt-footer-bottom">&copy; 2026 TravelMind AI. All rights reserved.</div>
+  </div>
+</footer>
+
 <script>
 const slug=location.pathname.split('/').pop();
 fetch('/api/states/destination/'+slug).then(r=>r.json()).then(j=>{
   const d=j.data;
   document.getElementById('name').textContent=d.name;
+  document.getElementById('state').textContent=d.state_name||d.state||'';
   document.getElementById('short').textContent=d.short_description||'';
   document.getElementById('detail').textContent=d.detailed_description||'';
   document.getElementById('district').textContent=d.district||'';
@@ -26,6 +116,7 @@ fetch('/api/states/destination/'+slug).then(r=>r.json()).then(j=>{
   document.getElementById('culture').textContent=d.local_culture||'';
   document.getElementById('food').textContent=d.famous_food||'';
   document.getElementById('tips').textContent=d.travel_tips||'';
-  if(d.cover_image){const img=document.createElement('img');img.src=d.cover_image;document.querySelector('.container').prepend(img);}
+  if(d.cover_image){const img=document.createElement('img');img.src=d.cover_image;img.alt=d.name;document.querySelector('.container').prepend(img);}
 });
-</script></body></html>
+</script></body>
+</html>
