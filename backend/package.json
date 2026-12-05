@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",
+    "seed": "node seed-phase2.js && node seed-karnataka.js",
     "test:db": "node config/testDatabase.js",
     "test": "jest --config jest.config.json",
     "test:auth": "jest --config jest.config.json tests/api-tests/auth.test.js"
