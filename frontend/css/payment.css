@@ -33,7 +33,7 @@
 }
 
 .payment-option:hover {
-  border-color: var(--color-teal);
+  border-color: var(--color-primary);
   transform: translateY(-2px);
   box-shadow: var(--shadow-sm);
 }
@@ -43,9 +43,9 @@
 }
 
 .payment-option:has(input:checked) {
-  border-color: var(--color-teal);
-  background: rgba(22, 166, 161, 0.12);
-  box-shadow: 0 0 0 3px rgba(22, 166, 161, 0.15);
+  border-color: var(--color-primary);
+  background: rgba(21, 61, 50, 0.12);
+  box-shadow: 0 0 0 3px rgba(21, 61, 50, 0.15);
 }
 
 .payment-option-body {
@@ -117,7 +117,7 @@
 .summary-value {
   font-size: var(--font-size-lg);
   font-weight: 700;
-  color: var(--color-teal);
+  color: var(--color-primary);
   word-break: break-word;
 }
 
@@ -141,7 +141,7 @@
   align-items: center;
   font-size: var(--font-size-lg);
   font-weight: 700;
-  color: var(--color-teal);
+  color: var(--color-primary);
 }
 
 /* Success view */

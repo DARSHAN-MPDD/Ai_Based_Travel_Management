@@ -138,7 +138,7 @@
 }
 
 .hover-glow:hover {
-  box-shadow: 0 0 24px rgba(22, 166, 161, 0.3);
+  box-shadow: 0 0 24px rgba(21, 61, 50, 0.3);
 }
 
 .transition-all {
@@ -225,7 +225,7 @@
 .dropdown-item:hover,
 .dropdown-item:focus {
   background-color: var(--color-surface-hover);
-  color: var(--color-teal);
+  color: var(--color-primary);
   text-decoration: none;
 }
 
@@ -294,7 +294,7 @@
   position: fixed;
   inset: 0;
   z-index: var(--z-modal-backdrop);
-  background-color: rgba(20, 43, 74, 0.5);
+  background-color: rgba(21, 61, 50, 0.5);
   backdrop-filter: blur(4px);
   opacity: 0;
   visibility: hidden;
@@ -394,12 +394,12 @@
 }
 
 .tab-btn:hover {
-  color: var(--color-teal);
+  color: var(--color-primary);
 }
 
 .tab-btn.active {
-  color: var(--color-teal);
-  border-bottom-color: var(--color-teal);
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
 }
 
 .tab-panel {
@@ -442,7 +442,7 @@
   justify-content: center;
   width: 24px;
   height: 24px;
-  color: var(--color-teal);
+  color: var(--color-primary);
   transition: transform var(--transition-fast);
 }
 
@@ -476,12 +476,12 @@
 
 .rating-star:hover,
 .rating-star.active {
-  color: var(--color-orange);
+  color: var(--color-accent);
   transform: scale(1.1);
 }
 
 .rating-star.filled {
-  color: var(--color-orange);
+  color: var(--color-accent);
 }
 
 .image-zoom {
@@ -506,7 +506,7 @@
 
 .progress-bar {
   height: 100%;
-  background-color: var(--color-teal);
+  background-color: var(--color-primary);
   border-radius: var(--radius-full);
   transition: width var(--transition-slow) ease;
 }
@@ -520,7 +520,7 @@
   font-size: var(--font-size-sm);
   font-weight: 600;
   color: var(--color-text-white);
-  background-color: var(--color-teal);
+  background-color: var(--color-primary);
   border-radius: var(--radius-full);
   overflow: hidden;
 }
@@ -576,7 +576,7 @@
 }
 
 .breadcrumb-item a:hover {
-  color: var(--color-teal);
+  color: var(--color-primary);
 }
 
 .breadcrumb-item.active {
@@ -599,7 +599,7 @@
   padding: 0 var(--spacing-md);
   font-size: var(--font-size-sm);
   font-weight: 500;
-  color: var(--color-teal);
+  color: var(--color-primary);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -607,14 +607,14 @@
 }
 
 .page-link:hover {
-  background-color: var(--color-teal);
-  border-color: var(--color-teal);
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
   color: var(--color-text-white);
 }
 
 .page-item.active .page-link {
-  background-color: var(--color-teal);
-  border-color: var(--color-teal);
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
   color: var(--color-text-white);
 }
 
@@ -637,9 +637,9 @@
 }
 
 .tag-primary {
-  background-color: rgba(22, 166, 161, 0.12);
-  color: var(--color-teal-dark);
-  border-color: rgba(22, 166, 161, 0.2);
+  background-color: rgba(21, 61, 50, 0.12);
+  color: var(--color-primary-dark);
+  border-color: rgba(21, 61, 50, 0.2);
 }
 
 .tag-removable {

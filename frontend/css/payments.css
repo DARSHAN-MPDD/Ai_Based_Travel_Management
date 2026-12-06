@@ -57,7 +57,7 @@
 
 .payment-method-logo i {
   font-size: var(--font-size-2xl);
-  color: var(--color-text-muted);
+  color: var(--color-primary);
 }
 
 .payment-method-name {

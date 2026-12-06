@@ -16,7 +16,7 @@
 }
 
 .review-stars {
-  color: var(--color-orange);
+  color: var(--color-accent);
   font-size: var(--font-size-lg);
 }
 
@@ -28,12 +28,12 @@
 }
 
 .rating-input .stars i.fas {
-  color: var(--color-orange);
+  color: var(--color-accent);
 }
 
 .rating-input .stars i:hover,
 .rating-input .stars i:hover ~ i {
-  color: var(--color-orange);
+  color: var(--color-accent);
 }
 
 .rating-input .stars i.far {
@@ -41,7 +41,7 @@
 }
 
 .rating-input .stars i.far:hover {
-  color: var(--color-orange);
+  color: var(--color-accent);
 }
 
 .destination-detail-image {

@@ -32,7 +32,7 @@
 }
 
 .booking-list-item:hover {
-  border-color: var(--color-teal);
+  border-color: var(--color-primary);
   box-shadow: var(--shadow-sm);
 }
 
@@ -93,15 +93,15 @@
 }
 
 .package-option:hover {
-  border-color: var(--color-teal);
-  box-shadow: 0 4px 16px rgba(22, 166, 161, 0.1);
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 16px rgba(21, 61, 50, 0.1);
   transform: translateY(-2px);
 }
 
 .package-option.selected {
-  border-color: var(--color-teal);
-  background: rgba(22, 166, 161, 0.12);
-  box-shadow: 0 4px 16px rgba(22, 166, 161, 0.15);
+  border-color: var(--color-primary);
+  background: rgba(21, 61, 50, 0.12);
+  box-shadow: 0 4px 16px rgba(21, 61, 50, 0.15);
 }
 
 .package-option .package-name {
@@ -124,7 +124,7 @@
 .summary-value {
   font-size: var(--font-size-xl);
   font-weight: 700;
-  color: var(--color-teal);
+  color: var(--color-primary);
 }
 
 .summary-label {
@@ -207,7 +207,7 @@
 
 /* Pagination */
 .pagination .page-link {
-  color: var(--color-teal);
+  color: var(--color-primary);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -216,14 +216,14 @@
 }
 
 .pagination .page-link:hover {
-  background-color: var(--color-teal);
-  border-color: var(--color-teal);
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
   color: var(--color-text-white);
 }
 
 .pagination .page-item.active .page-link {
-  background-color: var(--color-teal);
-  border-color: var(--color-teal);
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
   color: var(--color-text-white);
 }
 

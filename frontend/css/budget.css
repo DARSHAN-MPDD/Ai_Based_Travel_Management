@@ -5,13 +5,13 @@
 
 .budget-hero {
   padding: 140px 24px 60px;
-  background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-teal-dark) 100%);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
   color: var(--color-text-white);
   text-align: center;
 }
 
 .budget-hero .tm-section-eyebrow {
-  color: var(--color-orange);
+  color: var(--color-accent);
 }
 
 .budget-hero-title {
@@ -41,7 +41,7 @@
 }
 
 .budget-form-title {
-  color: var(--color-navy);
+  color: var(--color-primary);
   font-weight: 700;
   font-size: 1.25rem;
   margin-bottom: 20px;
@@ -74,8 +74,8 @@
 .budget-input:focus,
 .budget-select:focus {
   outline: none;
-  border-color: var(--color-teal);
-  box-shadow: 0 0 0 3px rgba(22, 166, 161, 0.15);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(21, 61, 50, 0.15);
   background: var(--color-surface);
 }
 
@@ -110,7 +110,7 @@
 }
 
 .budget-style-card i {
-  color: var(--color-teal);
+  color: var(--color-primary);
   font-size: 1.4rem;
 }
 
@@ -126,23 +126,23 @@
 }
 
 .budget-style-option input:checked + .budget-style-card {
-  border-color: var(--color-teal);
-  background: rgba(22, 166, 161, 0.10);
-  box-shadow: 0 0 0 3px rgba(22, 166, 161, 0.15);
+  border-color: var(--color-primary);
+  background: rgba(21, 61, 50, 0.10);
+  box-shadow: 0 0 0 3px rgba(21, 61, 50, 0.15);
 }
 
 .budget-calc-btn {
   width: 100%;
   padding: 14px;
   border-radius: var(--radius-md);
-  background: var(--color-teal);
+  background: var(--color-primary);
   color: var(--color-text-white);
   font-weight: 600;
   transition: all var(--transition-fast);
 }
 
 .budget-calc-btn:hover {
-  background: var(--color-teal-dark);
+  background: var(--color-primary-dark);
   color: var(--color-text-white);
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
@@ -160,7 +160,7 @@
 }
 
 .budget-results-title {
-  color: var(--color-navy);
+  color: var(--color-primary);
   font-weight: 700;
   font-size: 1.25rem;
   margin-bottom: 4px;
@@ -175,7 +175,7 @@
 .budget-total {
   font-size: clamp(2rem, 4vw, 2.8rem);
   font-weight: 800;
-  color: var(--color-teal-dark);
+  color: var(--color-primary-dark);
   line-height: 1.1;
 }
 
@@ -191,8 +191,8 @@
   margin-top: 8px;
   padding: 6px 14px;
   border-radius: var(--radius-full);
-  background: rgba(22, 166, 161, 0.12);
-  color: var(--color-teal-dark);
+  background: rgba(21, 61, 50, 0.12);
+  color: var(--color-primary-dark);
   font-weight: 600;
   font-size: var(--font-size-sm);
 }
@@ -231,7 +231,7 @@
 .budget-bar-fill {
   height: 100%;
   border-radius: var(--radius-full);
-  background: var(--color-teal);
+  background: var(--color-primary);
   transition: width var(--transition-slow);
 }
 
@@ -245,13 +245,13 @@
 
 .budget-ref-title {
   font-weight: 600;
-  color: var(--color-navy);
+  color: var(--color-primary);
   font-size: var(--font-size-sm);
   margin-bottom: 6px;
 }
 
 .budget-ref-price {
-  color: var(--color-teal-dark);
+  color: var(--color-primary-dark);
   font-weight: 700;
   font-size: 1.1rem;
 }
@@ -273,7 +273,7 @@
 }
 
 .budget-note i {
-  color: var(--color-teal);
+  color: var(--color-primary);
   margin-top: 2px;
   flex-shrink: 0;
 }
@@ -286,7 +286,7 @@
 
 .budget-empty i {
   font-size: 2.4rem;
-  color: var(--color-teal);
+  color: var(--color-primary);
   margin-bottom: 12px;
 }
 
