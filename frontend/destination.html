@@ -26,7 +26,7 @@
   </div>
 </header>
 
-<section class="dt-hero dt-detail-hero">
+<section class="dt-hero dt-detail-hero" id="hero">
   <div class="dt-hero-inner">
     <span class="dt-hero-kicker">Destination</span>
     <h1 class="dt-hero-title" id="name"></h1>
@@ -37,6 +37,8 @@
 <main>
   <div class="dt-container container">
     <p class="dt-lead" id="short"></p>
+
+    <div class="dt-gallery" id="gallery" aria-label="Destination photo gallery"></div>
 
     <div class="dt-detail-block">
       <h2>About</h2>
@@ -70,7 +72,7 @@
       <p id="tips"></p>
     </div>
 
-    <a class="dt-btn dt-btn-secondary dt-back" href="/state/karnataka">&larr; Back to Karnataka</a>
+    <a class="dt-btn dt-btn-secondary dt-back" id="backLink" href="/destinations">&larr; Back</a>
   </div>
 </main>
 
@@ -102,21 +104,177 @@
   </div>
 </footer>
 
+<div class="dt-lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox">
+  <button class="dt-lightbox-close" id="lightboxClose" aria-label="Close lightbox">&times;</button>
+  <button class="dt-lightbox-prev" id="lightboxPrev" aria-label="Previous image">&lsaquo;</button>
+  <button class="dt-lightbox-next" id="lightboxNext" aria-label="Next image">&rsaquo;</button>
+  <div class="dt-lightbox-content">
+    <img id="lightboxImg" src="" alt="">
+    <div class="dt-lightbox-caption" id="lightboxCaption"></div>
+  </div>
+  <div class="dt-lightbox-counter" id="lightboxCounter"></div>
+</div>
+
 <script>
-const slug=location.pathname.split('/').pop();
-fetch('/api/states/destination/'+slug).then(r=>r.json()).then(j=>{
-  const d=j.data;
-  document.getElementById('name').textContent=d.name;
-  document.getElementById('state').textContent=d.state_name||d.state||'';
-  document.getElementById('short').textContent=d.short_description||'';
-  document.getElementById('detail').textContent=d.detailed_description||'';
-  document.getElementById('district').textContent=d.district||'';
-  document.getElementById('best').textContent=d.best_time_to_visit||d.best_time||'';
-  document.getElementById('how').textContent=d.how_to_reach||'';
-  document.getElementById('culture').textContent=d.local_culture||'';
-  document.getElementById('food').textContent=d.famous_food||'';
-  document.getElementById('tips').textContent=d.travel_tips||'';
-  if(d.cover_image){const img=document.createElement('img');img.src=d.cover_image;img.alt=d.name;document.querySelector('.container').prepend(img);}
-});
+const slug = location.pathname.split('/').pop();
+let galleryImages = [];
+let currentLightboxIndex = 0;
+let destinationData = null;
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+}
+
+async function loadDestination() {
+  try {
+    const res = await fetch('/api/states/destination/' + slug);
+    const j = await res.json();
+    const d = j.data;
+    destinationData = d;
+
+    document.getElementById('name').textContent = d.name;
+    document.getElementById('state').textContent = d.state_name || d.state || '';
+    const back = document.getElementById('backLink');
+    if (back && d.state_slug) { back.href = '/state/' + d.state_slug; back.textContent = '\u2190 Back to ' + (d.state_name || 'State'); }
+    document.getElementById('short').textContent = d.short_description || '';
+    document.getElementById('detail').textContent = d.detailed_description || '';
+    document.getElementById('district').textContent = d.district || '';
+    document.getElementById('best').textContent = d.best_time_to_visit || d.best_time || '';
+    document.getElementById('how').textContent = d.how_to_reach || '';
+    document.getElementById('culture').textContent = d.local_culture || '';
+    document.getElementById('food').textContent = d.famous_food || '';
+    document.getElementById('tips').textContent = d.travel_tips || '';
+
+    // Load gallery images from database
+    await loadGallery(d.id);
+  } catch (e) {
+    console.error('Failed to load destination:', e);
+  }
+}
+
+async function loadGallery(destinationId) {
+  const galleryEl = document.getElementById('gallery');
+  try {
+    const res = await fetch('/api/images/destination/' + destinationId);
+    const j = await res.json();
+    const images = j.data?.images || [];
+
+    if (images.length === 0) {
+      // Fallback to cover image if no gallery images
+      if (destinationData?.cover_image) {
+        galleryImages = [{
+          url: destinationData.cover_image,
+          caption: destinationData.name,
+          alt_text: destinationData.name,
+          attribution_text: ''
+        }];
+      }
+    } else {
+      galleryImages = images.map(img => ({
+        url: img.image_url,
+        thumbnail: img.thumbnail_url || img.image_url,
+        caption: img.caption || '',
+        alt_text: img.alt_text || destinationData.name,
+        attribution_text: img.attribution_text || '',
+        is_cover: img.is_cover
+      }));
+    }
+
+    renderGallery();
+    setupLightbox();
+  } catch (e) {
+    console.error('Failed to load gallery:', e);
+    // Fallback to cover image
+    if (destinationData?.cover_image) {
+      galleryImages = [{
+        url: destinationData.cover_image,
+        caption: destinationData.name,
+        alt_text: destinationData.name,
+        attribution_text: ''
+      }];
+      renderGallery();
+      setupLightbox();
+    }
+  }
+}
+
+function renderGallery() {
+  const galleryEl = document.getElementById('gallery');
+  if (!galleryImages.length) return;
+
+  // Sort: cover image first
+  const sorted = [...galleryImages].sort((a, b) => (b.is_cover ? 1 : 0) - (a.is_cover ? 1 : 0));
+
+  galleryEl.innerHTML = sorted.map((img, i) => `
+    <figure class="dt-gallery-item" data-index="${i}">
+      <img src="${escapeHtml(img.thumbnail)}" alt="${escapeHtml(img.alt_text)}" loading="lazy" data-full="${escapeHtml(img.url)}" data-caption="${escapeHtml(img.caption)}" data-attribution="${escapeHtml(img.attribution_text)}">
+      ${img.caption ? `<figcaption class="dt-gallery-caption">${escapeHtml(img.caption)}</figcaption>` : ''}
+      ${img.attribution_text ? `<div class="dt-gallery-attribution">${escapeHtml(img.attribution_text)}</div>` : ''}
+    </figure>
+  `).join('');
+
+  // Click to open lightbox
+  galleryEl.querySelectorAll('.dt-gallery-item img').forEach((imgEl, i) => {
+    imgEl.addEventListener('click', () => openLightbox(i));
+  });
+}
+
+function setupLightbox() {
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+  const lightboxCounter = document.getElementById('lightboxCounter');
+  const closeBtn = document.getElementById('lightboxClose');
+  const prevBtn = document.getElementById('lightboxPrev');
+  const nextBtn = document.getElementById('lightboxNext');
+
+  function updateLightbox(index) {
+    const img = galleryImages[index];
+    if (!img) return;
+    lightboxImg.src = img.url;
+    lightboxImg.alt = img.alt_text;
+    lightboxCaption.innerHTML = img.caption ? `${escapeHtml(img.caption)}${img.attribution_text ? ' — ' + escapeHtml(img.attribution_text) : ''}` : (img.attribution_text ? escapeHtml(img.attribution_text) : '');
+    lightboxCounter.textContent = `${index + 1} / ${galleryImages.length}`;
+    currentLightboxIndex = index;
+  }
+
+  function openLightbox(index) {
+    updateLightbox(index);
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function nextImage() {
+    const next = (currentLightboxIndex + 1) % galleryImages.length;
+    updateLightbox(next);
+  }
+
+  function prevImage() {
+    const prev = (currentLightboxIndex - 1 + galleryImages.length) % galleryImages.length;
+    updateLightbox(prev);
+  }
+
+  closeBtn.addEventListener('click', closeLightbox);
+  prevBtn.addEventListener('click', prevImage);
+  nextBtn.addEventListener('click', nextImage);
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') prevImage();
+    if (e.key === 'ArrowRight') nextImage();
+  });
+}
+
+loadDestination();
 </script></body>
 </html>

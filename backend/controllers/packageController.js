@@ -12,7 +12,8 @@ const getPackages = async (req, res) => {
       minPrice,
       maxPrice,
       duration,
-      sort = 'price_asc'
+      category,
+      sort = 'name'
     } = req.query;
 
     // Safe pagination values
@@ -47,6 +48,11 @@ const getPackages = async (req, res) => {
     if (duration !== undefined) {
       whereClause += ' AND tp.duration_days = ?';
       params.push(parseInt(duration, 10));
+    }
+
+    if (category) {
+      whereClause += ' AND tp.category = ?';
+      params.push(category);
     }
 
     // Sorting
@@ -86,11 +92,13 @@ const getPackages = async (req, res) => {
     const selectQuery = `
       SELECT tp.id, tp.destination_id, tp.name, tp.description, tp.duration_days,
              tp.price_per_person, tp.inclusions, tp.exclusions, tp.image_url,
-             tp.max_travelers, tp.is_active, tp.created_at, tp.updated_at,
+             tp.max_travelers, tp.is_active, tp.created_at, tp.updated_at, tp.category,
              d.name AS destination_name, d.location AS destination_location,
-             d.category AS destination_category, d.image_url AS destination_image
+             d.category AS destination_category, d.image_url AS destination_image,
+             d.slug AS destination_slug, s.slug AS state_slug, s.name AS state_name
       FROM travel_packages tp
       JOIN destinations d ON tp.destination_id = d.id
+      LEFT JOIN states s ON s.id = d.state_id
       ${whereClause}
       ${orderClause}
       LIMIT ${limitNum} OFFSET ${offset}
@@ -135,12 +143,14 @@ const getPackageById = async (req, res) => {
     const [packages] = await pool.execute(
       `SELECT tp.id, tp.destination_id, tp.name, tp.description, tp.duration_days,
               tp.price_per_person, tp.inclusions, tp.exclusions, tp.image_url,
-              tp.max_travelers, tp.is_active, tp.created_at, tp.updated_at,
+              tp.max_travelers, tp.is_active, tp.created_at, tp.updated_at, tp.category,
               d.name AS destination_name, d.location AS destination_location,
               d.category AS destination_category, d.description AS destination_description,
-              d.image_url AS destination_image
+              d.image_url AS destination_image, d.slug AS destination_slug,
+              s.slug AS state_slug, s.name AS state_name
        FROM travel_packages tp
        JOIN destinations d ON tp.destination_id = d.id
+       LEFT JOIN states s ON s.id = d.state_id
        WHERE tp.id = ?`,
       [id]
     );
@@ -180,13 +190,14 @@ const createPackage = async (req, res) => {
       inclusions,
       exclusions,
       image_url,
-      max_travelers
+      max_travelers,
+      category
     } = req.body;
 
-    if (!destination_id || !name || !duration_days || !price_per_person) {
+    if (!destination_id || !name || !duration_days) {
       return res.status(400).json({
         success: false,
-        message: 'Destination ID, name, duration, and price are required'
+        message: 'Destination ID, name and duration are required'
       });
     }
 
@@ -216,7 +227,7 @@ const createPackage = async (req, res) => {
       });
     }
 
-    if (isNaN(price_per_person) || price_per_person <= 0) {
+    if (price_per_person !== undefined && price_per_person !== null && (isNaN(price_per_person) || price_per_person <= 0)) {
       return res.status(400).json({
         success: false,
         message: 'Price must be a positive number'
@@ -233,18 +244,19 @@ const createPackage = async (req, res) => {
     const [result] = await pool.execute(
       `INSERT INTO travel_packages (
         destination_id, name, description, duration_days,
-        price_per_person, inclusions, exclusions, image_url, max_travelers
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        price_per_person, inclusions, exclusions, image_url, max_travelers, category
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         parseInt(destination_id, 10),
         name.trim(),
         description?.trim() || null,
         parseInt(duration_days, 10),
-        parseFloat(price_per_person),
+        parseFloat(price_per_person) || null,
         inclusions ? JSON.stringify(inclusions) : null,
         exclusions ? JSON.stringify(exclusions) : null,
         image_url?.trim() || null,
-        max_travelers ? parseInt(max_travelers, 10) : 10
+        max_travelers ? parseInt(max_travelers, 10) : 10,
+        category?.trim() || null
       ]
     );
 
@@ -306,7 +318,8 @@ const updatePackage = async (req, res) => {
       'exclusions',
       'image_url',
       'max_travelers',
-      'is_active'
+      'is_active',
+      'category'
     ];
 
     const updates = [];

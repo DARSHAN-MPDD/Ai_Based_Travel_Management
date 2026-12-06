@@ -1,0 +1,352 @@
+[
+  {
+    "id": 1,
+    "destination_id": 1,
+    "name": "Coorg Coffee Trail",
+    "description": "Experience the best of Coorg coffee plantations and nature",
+    "duration_days": 3,
+    "price_per_person": "12000.00",
+    "inclusions": [
+      "2 nights accommodation",
+      "All meals",
+      "Coffee plantation tour",
+      "Guide",
+      "Transport from Bangalore"
+    ],
+    "exclusions": [
+      "Flights",
+      "Personal expenses",
+      "Adventure activities"
+    ],
+    "image_url": "https://images.unsplash.com/photo-1596422846543-75c6fc6ac79b",
+    "max_travelers": 10,
+    "is_active": 1,
+    "created_at": "2026-10-10T17:03:20.000Z",
+    "updated_at": "2026-10-10T17:03:20.000Z"
+  },
+  {
+    "id": 2,
+    "destination_id": 1,
+    "name": "Coorg Adventure Escape",
+    "description": "Thrilling adventure activities in the hills of Coorg",
+    "duration_days": 4,
+    "price_per_person": "18000.00",
+    "inclusions": [
+      "3 nights accommodation",
+      "All meals",
+      "River rafting",
+      "Trekking",
+      "Zip lining",
+      "Guide",
+      "Transport"
+    ],
+    "exclusions": [
+      "Flights",
+      "Personal expenses",
+      "Travel insurance"
+    ],
+    "image_url": "https://images.unsplash.com/photo-1596422846543-75c6fc6ac79b",
+    "max_travelers": 8,
+    "is_active": 1,
+    "created_at": "2026-10-10T17:03:20.000Z",
+    "updated_at": "2026-10-10T17:03:20.000Z"
+  },
+  {
+    "id": 3,
+    "destination_id": 2,
+    "name": "Chikmagalur Coffee Retreat",
+    "description": "Peaceful stay in coffee estates with nature walks",
+    "duration_days": 3,
+    "price_per_person": "10000.00",
+    "inclusions": [
+      "2 nights homestay",
+      "All meals",
+      "Estate walk",
+      "Waterfall visit",
+      "Bird watching"
+    ],
+    "exclusions": [
+      "Transport to Chikmagalur",
+      "Personal expenses",
+      "Adventure activities"
+    ],
+    "image_url": "/images/2.1.jpg",
+    "max_travelers": 10,
+    "is_active": 1,
+    "created_at": "2026-10-10T17:03:20.000Z",
+    "updated_at": "2026-11-21T17:32:50.000Z"
+  },
+  {
+    "id": 4,
+    "destination_id": 3,
+    "name": "Mysuru Heritage Tour",
+    "description": "Explore the royal heritage of Mysuru in 2 days",
+    "duration_days": 2,
+    "price_per_person": "8000.00",
+    "inclusions": [
+      "1 night hotel",
+      "Breakfast",
+      "Palace entry fees",
+      "Guide",
+      "Local transport"
+    ],
+    "exclusions": [
+      "Lunch/Dinner",
+      "Flights/Trains",
+      "Shopping",
+      "Personal expenses"
+    ],
+    "image_url": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220",
+    "max_travelers": 15,
+    "is_active": 1,
+    "created_at": "2026-10-10T17:03:20.000Z",
+    "updated_at": "2026-10-10T17:03:20.000Z"
+  },
+  {
+    "id": 5,
+    "destination_id": 4,
+    "name": "Gokarna Beach Bliss",
+    "description": "Relaxing beach getaway with temple visits",
+    "duration_days": 3,
+    "price_per_person": "7000.00",
+    "inclusions": [
+      "2 nights beach resort",
+      "All meals",
+      "Beach activities",
+      "Temple tour",
+      "Sunset cruise"
+    ],
+    "exclusions": [
+      "Transport",
+      "Water sports",
+      "Personal expenses",
+      "Travel insurance"
+    ],
+    "image_url": "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2",
+    "max_travelers": 12,
+    "is_active": 1,
+    "created_at": "2026-10-10T17:03:20.000Z",
+    "updated_at": "2026-10-10T17:03:20.000Z"
+  },
+  {
+    "id": 6,
+    "destination_id": 5,
+    "name": "Wayanad Wildlife Explorer",
+    "description": "Wildlife and nature exploration in Wayanad",
+    "duration_days": 3,
+    "price_per_person": "13000.00",
+    "inclusions": [
+      "2 nights resort",
+      "All meals",
+      "Safari",
+      "Cave visit",
+      "Guide",
+      "Local transport"
+    ],
+    "exclusions": [
+      "Transport to Wayanad",
+      "Personal expenses",
+      "Camera fees"
+    ],
+    "image_url": "/images/5.1.jpg",
+    "max_travelers": 10,
+    "is_active": 1,
+    "created_at": "2026-10-10T17:03:20.000Z",
+    "updated_at": "2026-11-21T17:32:50.000Z"
+  },
+  {
+    "id": 7,
+    "destination_id": 6,
+    "name": "Munnar Tea Garden Escape",
+    "description": "Serene stay amidst tea plantations of Munnar",
+    "duration_days": 3,
+    "price_per_person": "14000.00",
+    "inclusions": [
+      "2 nights tea estate resort",
+      "All meals",
+      "Tea museum",
+      "National park",
+      "Guide"
+    ],
+    "exclusions": [
+      "Flights",
+      "Personal expenses",
+      "Adventure activities",
+      "Shopping"
+    ],
+    "image_url": "/images/6.1.jpg",
+    "max_travelers": 8,
+    "is_active": 1,
+    "created_at": "2026-10-10T17:03:20.000Z",
+    "updated_at": "2026-11-21T17:32:50.000Z"
+  },
+  {
+    "id": 8,
+    "destination_id": 7,
+    "name": "Ooty Hill Station Classic",
+    "description": "Classic Ooty experience with toy train and gardens",
+    "duration_days": 3,
+    "price_per_person": "11000.00",
+    "inclusions": [
+      "2 nights hotel",
+      "Breakfast",
+      "Toy train",
+      "Botanical garden",
+      "Lake boating",
+      "Guide"
+    ],
+    "exclusions": [
+      "Lunch/Dinner",
+      "Transport to Ooty",
+      "Personal expenses",
+      "Shopping"
+    ],
+    "image_url": "/images/7.1.jpg",
+    "max_travelers": 15,
+    "is_active": 1,
+    "created_at": "2026-10-10T17:03:20.000Z",
+    "updated_at": "2026-11-21T17:32:50.000Z"
+  },
+  {
+    "id": 9,
+    "destination_id": 8,
+    "name": "Goa Beach Party Package",
+    "description": "Ultimate Goa experience with beaches and nightlife",
+    "duration_days": 4,
+    "price_per_person": "18000.00",
+    "inclusions": [
+      "3 nights beach resort",
+      "Breakfast",
+      "Water sports",
+      "Party passes",
+      "Bike rental",
+      "Airport transfer"
+    ],
+    "exclusions": [
+      "Flights",
+      "Lunch/Dinner",
+      "Casino entry",
+      "Personal expenses",
+      "Travel insurance"
+    ],
+    "image_url": "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2",
+    "max_travelers": 10,
+    "is_active": 1,
+    "created_at": "2026-10-10T17:03:20.000Z",
+    "updated_at": "2026-10-10T17:03:20.000Z"
+  },
+  {
+    "id": 10,
+    "destination_id": 9,
+    "name": "Jaipur Royal Heritage",
+    "description": "Experience the royal grandeur of the Pink City",
+    "duration_days": 3,
+    "price_per_person": "15000.00",
+    "inclusions": [
+      "2 nights heritage hotel",
+      "Breakfast",
+      "Fort/palace entries",
+      "Guide",
+      "Elephant ride",
+      "Local transport"
+    ],
+    "exclusions": [
+      "Flights/Trains",
+      "Lunch/Dinner",
+      "Shopping",
+      "Personal expenses",
+      "Camera fees"
+    ],
+    "image_url": "https://images.unsplash.com/photo-1477587458883-47145e9b0e7a",
+    "max_travelers": 12,
+    "is_active": 1,
+    "created_at": "2026-10-10T17:03:20.000Z",
+    "updated_at": "2026-10-10T17:03:20.000Z"
+  },
+  {
+    "id": 11,
+    "destination_id": 10,
+    "name": "Udaipur Lake Romance",
+    "description": "Romantic getaway in the City of Lakes",
+    "duration_days": 3,
+    "price_per_person": "16000.00",
+    "inclusions": [
+      "2 nights lake view hotel",
+      "All meals",
+      "Boat rides",
+      "Palace tours",
+      "Cultural show",
+      "Guide"
+    ],
+    "exclusions": [
+      "Flights",
+      "Personal expenses",
+      "Shopping",
+      "Spa",
+      "Travel insurance"
+    ],
+    "image_url": "https://images.unsplash.com/photo-1477587458883-47145e9b0e7a",
+    "max_travelers": 10,
+    "is_active": 1,
+    "created_at": "2026-10-10T17:03:20.000Z",
+    "updated_at": "2026-10-10T17:03:20.000Z"
+  },
+  {
+    "id": 12,
+    "destination_id": 11,
+    "name": "Manali Adventure Mania",
+    "description": "Adventure packed trip in the Himalayas",
+    "duration_days": 4,
+    "price_per_person": "20000.00",
+    "inclusions": [
+      "3 nights hotel",
+      "All meals",
+      "Rohtang Pass",
+      "Solang Valley",
+      "River rafting",
+      "Paragliding",
+      "Guide",
+      "Local transport"
+    ],
+    "exclusions": [
+      "Flights",
+      "Personal expenses",
+      "Travel insurance",
+      "Shopping",
+      "Additional adventures"
+    ],
+    "image_url": "/images/12.1.jpg",
+    "max_travelers": 8,
+    "is_active": 1,
+    "created_at": "2026-10-10T17:03:20.000Z",
+    "updated_at": "2026-11-21T17:32:50.000Z"
+  },
+  {
+    "id": 13,
+    "destination_id": 12,
+    "name": "Alleppey Backwater Bliss",
+    "description": "Peaceful houseboat experience in Kerala backwaters",
+    "duration_days": 3,
+    "price_per_person": "13000.00",
+    "inclusions": [
+      "1 night houseboat",
+      "1 night resort",
+      "All meals",
+      "Backwater cruise",
+      "Village tour",
+      "Ayurvedic massage"
+    ],
+    "exclusions": [
+      "Flights/Trains",
+      "Personal expenses",
+      "Shopping",
+      "Additional spa",
+      "Travel insurance"
+    ],
+    "image_url": "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2",
+    "max_travelers": 8,
+    "is_active": 1,
+    "created_at": "2026-10-10T17:03:20.000Z",
+    "updated_at": "2026-10-10T17:03:20.000Z"
+  }
+]

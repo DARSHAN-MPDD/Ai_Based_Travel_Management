@@ -22,7 +22,7 @@ const getStateDestinations = async (req, res) => {
 const getDestinationBySlug = async (req, res) => {
   try {
     const slug = req.params.slug;
-    const [rows] = await pool.execute('SELECT * FROM destinations WHERE slug=?', [slug]);
+    const [rows] = await pool.execute('SELECT d.*, s.slug AS state_slug, s.name AS state_name FROM destinations d LEFT JOIN states s ON s.id=d.state_id WHERE d.slug=?', [slug]);
     if (!rows.length) return res.status(404).json({ success:false, message:'Destination not found' });
     res.json({ success:true, data: rows[0] });
   } catch (e) { res.status(500).json({ success:false, message:'Failed' }); }

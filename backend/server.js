@@ -7,6 +7,7 @@ const authRoutes = require('./routes/authRoutes');
 const destinationRoutes = require('./routes/destinationRoutes');
 const stateDestinationRoutes = require('./routes/stateDestinationRoutes');
 const packageRoutes = require('./routes/packageRoutes');
+const imageRoutes = require('./routes/imageRoutes');
 const preferenceRoutes = require('./routes/preferenceRoutes');
 const recommendationRoutes = require('./routes/recommendationRoutes');
 const itineraryRoutes = require('./routes/itineraryRoutes');
@@ -92,6 +93,10 @@ app.get('/api', (req, res) => {
         update: 'PUT /api/packages/:id (admin)',
         delete: 'DELETE /api/packages/:id (admin)'
       },
+      images: {
+        destination: 'GET /api/images/destination/:id',
+        package: 'GET /api/images/package/:id'
+      },
       preferences: {
         get: 'GET /api/preferences',
         save: 'POST /api/preferences',
@@ -148,6 +153,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/destinations', destinationRoutes);
 app.use('/api/states', stateDestinationRoutes);
 app.use('/api/packages', packageRoutes);
+app.use('/api/images', imageRoutes);
 app.use('/api/preferences', preferenceRoutes);
 app.use('/api/recommendations', recommendationRoutes);
 app.use('/api/itinerary', itineraryRoutes);

@@ -138,7 +138,8 @@ async function init(){
   const cards=document.getElementById('cards');
   dests.forEach(d=>{
     const div=document.createElement('div'); div.className='dt-card';
-    div.innerHTML=`<div class="dt-card-media"><img src="${d.cover_image||'/images/1.1.jpg'}" alt="${d.name}" loading="lazy"></div>`
+    const imgSrc = d.cover_image || '/images/1.1.jpg';
+    div.innerHTML=`<div class="dt-card-media"><img src="${imgSrc}" alt="${d.name}" loading="lazy"></div>`
       +`<div class="dt-card-body"><h3 class="dt-card-title">${d.name}</h3>`
       +(d.district?`<p class="dt-card-loc">${d.district}</p>`:'')
       +(d.category?`<span class="dt-card-cat">${d.category}</span>`:'')

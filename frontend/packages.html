@@ -66,7 +66,6 @@
           <li class="tm-nav-item"><a class="tm-nav-link" href="index.html">Home</a></li>
           <li class="tm-nav-item"><a class="tm-nav-link" href="destinations.html">Destinations</a></li>
           <li class="tm-nav-item"><a class="tm-nav-link active" href="packages.html">Packages</a></li>
-
 <li class="tm-nav-item"><a class="tm-nav-link" href="ai-planner.html">AI Planner</a></li>
           <li class="tm-nav-item"><a class="tm-nav-link" href="budget-calculator.html">Budget Calculator</a></li>
           <li class="tm-nav-item" id="tmNavLoginItem"><a class="tm-nav-link" href="login.html" id="navLogin">Login</a></li>
@@ -147,6 +146,8 @@
   <script src="js/auth.js"></script>
   <script src="js/destination-images.js"></script>
   <script>
+    const API_BASE = '/api';
+
     function escapeHtml(str) {
       if (!str) return '';
       return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
@@ -174,15 +175,51 @@
     function getImageChain(destinationName) { return DestinationImages.getImageChain(destinationName); }
     function getRelatedImages(destinationName) { return DestinationImages.getGalleryImages(destinationName); }
 
-    function renderPackageImage(pkg) {
-      const destName = pkg.destination_name || 'destination';
-      const chain = getImageChain(destName).filter(Boolean);
-      if (!chain.length) chain.push(pkg.image_url);
+    async function fetchPackageImages(packageId) {
+      try {
+        const res = await fetch(`${API_BASE}/images/package/${packageId}`);
+        const j = await res.json();
+        return j.data?.images || [];
+      } catch (e) {
+        console.warn('Failed to fetch package images for', packageId, e);
+        return [];
+      }
+    }
+
+    function renderPackageImage(pkg, images) {
+      let chain = [];
+      
+      if (images && images.length > 0) {
+        // Sort: cover image first, then by display_order
+        const sorted = [...images].sort((a, b) => {
+          if (a.is_cover && !b.is_cover) return -1;
+          if (!a.is_cover && b.is_cover) return 1;
+          return (a.display_order || 0) - (b.display_order || 0);
+        });
+        chain = sorted.map(img => img.image_url).filter(Boolean);
+      }
+      
+      // Fallback to destination images if no package images
+      if (!chain.length) {
+        const destName = pkg.destination_name || 'destination';
+        chain = getImageChain(destName).filter(Boolean);
+      }
+      
+      // Final fallback to package's own image_url
+      if (!chain.length && pkg.image_url) {
+        chain.push(pkg.image_url);
+      }
+      
+      // Ultimate fallback
+      if (!chain.length) {
+        chain.push('/images/1.1.jpg');
+      }
+
       const cid = 'pkgCarousel' + pkg.id;
 
       const slides = chain.map((url, i) =>
         `<div class="carousel-item${i === 0 ? ' active' : ''}">` +
-          `<img src="${url}" class="d-block w-100 package-slide-img" alt="${escapeHtml(pkg.name)} — photo ${i + 1}" loading="lazy" onerror="this.onerror=null;this.src='${chain[0]}';">` +
+          `<img src="${escapeHtml(url)}" class="d-block w-100 package-slide-img" alt="${escapeHtml(pkg.name)} — photo ${i + 1}" loading="lazy" onerror="this.onerror=null;this.src='${escapeHtml(chain[0])}';">` +
         `</div>`
       ).join('');
 
@@ -235,14 +272,21 @@
           return;
         }
 
+        // Fetch images for all packages in parallel
+        const packageImages = await Promise.all(
+          packages.map(pkg => fetchPackageImages(pkg.id).then(images => ({ id: pkg.id, images })))
+        );
+        const imagesMap = new Map(packageImages.map(p => [p.id, p.images]));
+
         list.innerHTML = packages.map(pkg => {
           const inclusions = parseInclusions(pkg.inclusions);
           const inclusionBadges = inclusions.slice(0, 4).map(i =>
             `<span class="badge bg-light text-dark border me-1">${escapeHtml(i)}</span>`).join('');
+          const pkgImages = imagesMap.get(pkg.id) || [];
           return `
           <div class="col-md-6 col-lg-4">
             <div class="card destination-card h-100">
-              ${renderPackageImage(pkg)}
+              ${renderPackageImage(pkg, pkgImages)}
               <div class="card-body">
                 <h5 class="card-title">${escapeHtml(pkg.name)}</h5>
                 <p class="text-muted small">
@@ -338,4 +382,3 @@
   <script src="js/page-effects.js"></script>
 </body>
 </html>
-
