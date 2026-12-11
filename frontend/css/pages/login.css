@@ -1,0 +1,254 @@
+/*
+ * TravelMind AI - Login/Register Page Styles (Minimal Light Style)
+ */
+
+.tm-style-minimal .tm-page {
+  background-color: var(--bg);
+}
+
+.tm-style-minimal .tm-page-main {
+  padding-top: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--tm-space-8) var(--tm-space-4);
+}
+
+.tm-style-minimal .tm-auth-container {
+  width: 100%;
+  max-width: 420px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: var(--tm-space-10);
+  box-shadow: var(--shadow-lg);
+}
+
+.tm-style-minimal .tm-auth-header {
+  text-align: center;
+  margin-bottom: var(--tm-space-8);
+}
+
+.tm-style-minimal .tm-auth-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+  color: var(--text-light);
+  font-size: 1.75rem;
+  margin-bottom: var(--tm-space-4);
+}
+
+.tm-style-minimal .tm-auth-title {
+  font-size: var(--tm-text-2xl);
+  font-weight: var(--tm-font-weight-bold);
+  color: var(--text);
+  margin-bottom: var(--tm-space-2);
+}
+
+.tm-style-minimal .tm-auth-subtitle {
+  color: var(--text-secondary);
+  font-size: var(--tm-text-base);
+  margin: 0;
+}
+
+.tm-style-minimal .tm-form-group {
+  margin-bottom: var(--tm-space-5);
+}
+
+.tm-style-minimal .tm-form-label {
+  display: block;
+  font-size: var(--tm-text-sm);
+  font-weight: var(--tm-font-weight-semibold);
+  color: var(--text);
+  margin-bottom: var(--tm-space-2);
+}
+
+.tm-style-minimal .tm-form-control {
+  width: 100%;
+  padding: var(--tm-space-3) var(--tm-space-4);
+  font-size: var(--tm-text-base);
+  font-family: var(--tm-font-sans);
+  color: var(--text);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color var(--tm-transition-fast), box-shadow var(--tm-transition-fast);
+}
+
+.tm-style-minimal .tm-form-control:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 15%, transparent);
+}
+
+.tm-style-minimal .tm-form-control::placeholder {
+  color: var(--text-muted);
+}
+
+.tm-style-minimal .tm-form-control.is-invalid {
+  border-color: var(--error);
+}
+
+.tm-style-minimal .tm-form-control.is-invalid:focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--error) 15%, transparent);
+}
+
+.tm-style-minimal .tm-invalid-feedback {
+  display: block;
+  font-size: var(--tm-text-sm);
+  color: var(--error);
+  margin-top: var(--tm-space-1);
+}
+
+.tm-style-minimal .tm-form-check {
+  display: flex;
+  align-items: center;
+  gap: var(--tm-space-2);
+  margin-bottom: var(--tm-space-5);
+}
+
+.tm-style-minimal .tm-form-check-input {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.tm-style-minimal .tm-form-check-label {
+  font-size: var(--tm-text-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.tm-style-minimal .tm-form-check a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: var(--tm-font-weight-medium);
+}
+
+.tm-style-minimal .tm-form-check a:hover {
+  text-decoration: underline;
+}
+
+.tm-style-minimal .tm-btn-auth {
+  width: 100%;
+  padding: var(--tm-space-4);
+  font-size: var(--tm-text-base);
+  font-weight: var(--tm-font-weight-semibold);
+  margin-top: var(--tm-space-2);
+}
+
+.tm-style-minimal .tm-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--tm-space-4);
+  margin: var(--tm-space-6) 0;
+  color: var(--text-secondary);
+  font-size: var(--tm-text-sm);
+}
+
+.tm-style-minimal .tm-divider::before,
+.tm-style-minimal .tm-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.tm-style-minimal .tm-social-btns {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--tm-space-3);
+}
+
+.tm-style-minimal .tm-social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--tm-space-2);
+  padding: var(--tm-space-3);
+  font-size: var(--tm-text-sm);
+  font-weight: var(--tm-font-weight-medium);
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all var(--tm-transition-fast);
+}
+
+.tm-style-minimal .tm-social-btn:hover {
+  background: var(--bg-soft);
+  border-color: var(--border-hover);
+}
+
+.tm-style-minimal .tm-social-btn i {
+  font-size: 1.25rem;
+}
+
+.tm-style-minimal .tm-auth-footer {
+  text-align: center;
+  margin-top: var(--tm-space-6);
+  padding-top: var(--tm-space-6);
+  border-top: 1px solid var(--border);
+  font-size: var(--tm-text-sm);
+  color: var(--text-secondary);
+}
+
+.tm-style-minimal .tm-auth-footer a {
+  color: var(--primary);
+  font-weight: var(--tm-font-weight-semibold);
+  text-decoration: none;
+}
+
+.tm-style-minimal .tm-auth-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Toast messages for auth */
+.tm-style-minimal .tm-toast {
+  min-width: 300px;
+}
+
+/* Password toggle */
+.tm-style-minimal .tm-password-toggle {
+  position: absolute;
+  right: var(--tm-space-4);
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: var(--tm-space-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tm-style-minimal .tm-password-toggle:hover {
+  color: var(--text);
+}
+
+.tm-style-minimal .tm-form-group {
+  position: relative;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .tm-style-minimal .tm-auth-container {
+    padding: var(--tm-space-6);
+    border-radius: var(--radius-lg);
+  }
+
+  .tm-style-minimal .tm-social-btns {
+    grid-template-columns: 1fr;
+  }
+}

@@ -8,6 +8,7 @@
   var scenes = Array.prototype.slice.call(intro.querySelectorAll('.tm-intro__scene'));
   var brand = document.getElementById('tmIntroBrand');
   var progress = document.getElementById('tmIntroProgress');
+  var progressBar = progress ? progress.querySelector('span') : null;
   var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   var timers = [];
@@ -66,7 +67,7 @@
     function tick() {
       if (finished) return;
       var pct = Math.min(100, ((Date.now() - start) / total) * 100);
-      if (progress) progress.style.width = pct + '%';
+      if (progressBar) progressBar.style.width = pct + '%';
       if (pct < 100) rafId = requestAnimationFrame(tick);
     }
     rafId = requestAnimationFrame(tick);

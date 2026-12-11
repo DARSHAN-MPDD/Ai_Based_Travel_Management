@@ -1,194 +1,432 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Explore State &mdash; TravelMind AI</title>
-<link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="/css/destination-theme.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="statePageTitle">Explore State &mdash; TravelMind AI</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link href="/css/design-system.css" rel="stylesheet">
+  <link href="/css/components.css" rel="stylesheet">
+  <link href="/css/layout.css" rel="stylesheet">
+  <link href="/css/pages/state.css" rel="stylesheet">
 </head>
-<body class="dt-page">
-<header class="dt-nav">
-  <div class="dt-nav-inner">
-    <a class="dt-logo" href="/index.html"><span class="dt-logo-mark">TM</span>TravelMind AI</a>
-    <nav aria-label="Primary">
-      <ul class="dt-nav-links">
-        <li><a class="dt-nav-link" href="/index.html">Home</a></li>
-        <li><a class="dt-nav-link" href="/destinations">Destinations</a></li>
-        <li><a class="dt-nav-link" href="/packages">Packages</a></li>
-        <li><a class="dt-nav-link" href="/ai-planner.html">AI Planner</a></li>
-        <li><a class="dt-nav-link dt-nav-cta" href="/destinations">Explore</a></li>
+<body class="tm-style-editorial tm-state">
+<header class="tm-header">
+  <nav class="tm-nav">
+    <div class="tm-nav-container">
+      <a class="tm-logo" href="/index.html"><i class="fas fa-compass"></i>TravelMind AI</a>
+      <button class="tm-nav-toggle" type="button" aria-label="Toggle navigation" id="tmNavToggle"><span class="tm-nav-toggle-bar"></span><span class="tm-nav-toggle-bar"></span><span class="tm-nav-toggle-bar"></span></button>
+      <ul class="tm-nav-links" id="tmNavLinks">
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/index.html">Home</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/destinations.html">Destinations</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/packages.html">Packages</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/ai-planner.html">AI Planner</a></li>
       </ul>
-    </nav>
-  </div>
+    </div>
+  </nav>
 </header>
 
-<section class="dt-hero" id="hero">
-  <div class="dt-hero-inner">
-    <span class="dt-hero-kicker">Discover India</span>
-    <h1 class="dt-hero-title" id="stateTitle">Explore</h1>
-    <p class="dt-hero-sub" id="stateSub">Discover destinations.</p>
+<section class="state-hero" id="hero">
+  <div class="state-hero-bg" id="stateHeroBg"></div>
+  <div class="state-hero-overlay"></div>
+  <div class="tm-hero-content state-hero-content">
+    <span class="tm-hero-kicker" id="stateKicker">Discover India</span>
+    <h1 class="tm-hero-title" id="stateTitle">Explore</h1>
+    <p class="tm-hero-subtitle" id="stateSub">Discover destinations.</p>
   </div>
 </section>
 
-<main>
-  <section class="dt-section">
-    <div class="dt-container">
-      <div class="dt-section-head">
-        <h2 class="dt-section-title" id="aboutTitle">About State</h2>
-      </div>
-      <p class="dt-about-text" id="aboutText"></p>
-      <div class="dt-about-meta" id="aboutMeta"></div>
+<main class="tm-page-main">
+  <div class="container">
+    <div class="tm-breadcrumb mb-4">
+      <a href="/index.html">Home</a>
+      <span class="tm-breadcrumb-separator">&rsaquo;</span>
+      <a href="/destinations.html">Destinations</a>
+      <span class="tm-breadcrumb-separator">&rsaquo;</span>
+      <span id="stateBreadcrumb">State</span>
     </div>
-  </section>
 
-  <section class="dt-section">
-    <div class="dt-container">
-      <div class="dt-section-head">
-        <h2 class="dt-section-title">Top Destinations</h2>
+    <section class="tm-section--sm">
+      <div class="tm-section-head mb-4">
+        <h2 class="tm-section-title" id="aboutTitle">About State</h2>
       </div>
-      <div id="cards" class="dt-cards"></div>
-    </div>
-  </section>
+      <p class="tm-lead" id="aboutText"></p>
+      <div id="aboutMeta" class="mt-4"></div>
+    </section>
 
-  <section class="dt-section">
-    <div class="dt-container">
-      <div class="dt-section-head">
-        <h2 class="dt-section-title">Interactive Map</h2>
+    <section class="tm-section">
+      <div class="tm-section-head mb-4">
+        <h2 class="tm-section-title">Top Destinations</h2>
       </div>
-      <div id="map" class="dt-map"></div>
-    </div>
-  </section>
+      <div id="cards" class="row g-3"></div>
+    </section>
 
-  <section class="dt-section">
-    <div class="dt-container">
-      <div class="dt-section-head">
-        <h2 class="dt-section-title">Distance Between Top Destinations</h2>
+    <section class="tm-section" id="interactiveMap">
+      <div class="tm-section-head mb-4">
+        <h2 class="tm-section-title">Interactive Map</h2>
+        <p class="tm-map-hint"><i class="fas fa-hand-pointer me-1"></i>Tap a numbered pin, a card above, or a place below to fly to it. Use <strong>View Route</strong> in the table to draw the road path between any two places.</p>
       </div>
-      <div class="dt-table-wrap">
-        <table id="distTable" class="dt-table">
-          <thead><tr><th>From</th><th>To</th><th>Road Distance</th><th>Route</th></tr></thead>
-          <tbody></tbody>
-        </table>
+      <div class="tm-map-shell" id="mapShell">
+        <div id="map" class="dt-map tm-map"></div>
+        <div class="tm-map-base-toggle" role="group" aria-label="Map style">
+          <button type="button" class="tm-map-base-btn is-active" id="baseStreetsBtn"><i class="fas fa-map me-1"></i>Streets</button>
+          <button type="button" class="tm-map-base-btn" id="baseSatelliteBtn"><i class="fas fa-satellite me-1"></i>Satellite</button>
+        </div>
+        <div class="tm-map-tools">
+          <button type="button" class="tm-map-tool-btn" id="mapFitBtn" title="Show all destinations" aria-label="Show all destinations"><i class="fas fa-vector-square"></i></button>
+          <button type="button" class="tm-map-tool-btn" id="mapFullscreenBtn" title="Fullscreen" aria-label="Toggle fullscreen"><i class="fas fa-expand" id="mapFullscreenIcon"></i></button>
+        </div>
+        <div class="tm-map-route-info" id="mapRouteInfo" hidden>
+          <span class="tm-map-route-dot is-from"></span>
+          <span id="mapRouteText"></span>
+          <span class="tm-map-route-dot is-to"></span>
+          <button type="button" class="tm-map-route-close" id="mapRouteClose" aria-label="Clear route"><i class="fas fa-times"></i></button>
+        </div>
       </div>
-    </div>
-  </section>
+      <div class="tm-map-chips" id="mapChips" aria-label="Destinations on the map"></div>
+    </section>
+
+    <section class="tm-section">
+      <div class="tm-section-head mb-4">
+        <h2 class="tm-section-title">Distance Between Top Destinations</h2>
+      </div>
+      <div class="tm-card">
+        <div class="tm-card-body p-0">
+          <div class="dt-table-wrap">
+            <table id="distTable" class="table dt-table">
+              <thead><tr><th>From</th><th>To</th><th>Road Distance</th><th>Route</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
 </main>
 
-<footer class="dt-footer">
-  <div class="dt-footer-inner">
-    <div class="dt-footer-top">
-      <div class="dt-footer-brand">
-        <a class="dt-logo" href="/index.html"><span class="dt-logo-mark">TM</span>TravelMind AI</a>
-        <p class="dt-footer-tag">Plan smarter. Travel better. Discover the beauty of India with curated destinations and intelligent planning.</p>
-      </div>
-      <div class="dt-footer-col">
-        <h4>Quick Links</h4>
-        <ul class="dt-footer-links">
-          <li><a href="/destinations">Destinations</a></li>
-          <li><a href="/packages">Packages</a></li>
-          <li><a href="/ai-planner.html">AI Planner</a></li>
-        </ul>
-      </div>
-      <div class="dt-footer-col">
-        <h4>Explore</h4>
-        <ul class="dt-footer-links">
-          <li><a href="/index.html">Home</a></li>
-          <li><a href="/budget-calculator.html">Budget Calculator</a></li>
-          <li><a href="/dashboard.html">Dashboard</a></li>
-        </ul>
-      </div>
+<footer class="tm-footer">
+  <div class="tm-footer-main">
+    <a class="tm-footer-brand" href="/index.html"><i class="fas fa-compass"></i> TravelMind AI</a>
+    <p class="tm-footer-text">Plan smarter. Travel better. AI-powered itineraries, smart budgets and handpicked destinations for every kind of traveler.</p>
+    <ul class="tm-footer-links">
+      <li><a href="/destinations.html"><i class="fas fa-map-marker-alt me-2"></i>Destinations</a></li>
+      <li><a href="/packages.html"><i class="fas fa-box me-2"></i>Packages</a></li>
+      <li><a href="/ai-planner.html"><i class="fas fa-brain me-2"></i>AI Planner</a></li>
+      <li><a href="/budget-calculator.html"><i class="fas fa-calculator me-2"></i>Budget Calculator</a></li>
+    </ul>
+    <div class="tm-social-links tm-footer-social">
+      <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
     </div>
-    <div class="dt-footer-bottom">&copy; 2026 TravelMind AI. All rights reserved.</div>
+    <div class="tm-footer-contact-row">
+      <span><i class="fas fa-envelope"></i> support@travelmind.ai</span>
+      <span><i class="fas fa-phone"></i> +91 80 1234 5678</span>
+      <span><i class="fas fa-map-marker-alt"></i> Bangalore, India</span>
+    </div>
+  </div>
+  <hr class="tm-footer-divider">
+  <div class="tm-footer-bottom">
+    <p class="tm-footer-copy">&copy; 2026 TravelMind AI. All rights reserved.</p>
   </div>
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-const stateSlug=location.pathname.split('/').pop();
-let map, markers={}, routeLayer=null;
-async function init(){
-  const sres=await fetch('/api/states/'+stateSlug);
-  const sj=await sres.json();
-  const st=sj.data;
-  document.getElementById('stateTitle').textContent='Explore '+st.name;
-  document.getElementById('stateSub').textContent='Discover the beauty of '+st.name;
-  document.getElementById('aboutTitle').textContent='About '+st.name;
-  document.getElementById('aboutText').textContent=st.description||'';
-  const hero=document.getElementById('hero');
-  const stateImg='/images/states/'+stateSlug+'.jpg';
-  const probe=new Image();
-  probe.onload=()=>{ hero.style.backgroundImage=`url("${stateImg}")`; };
-  probe.onerror=()=>{ if(st.cover_image){ hero.style.backgroundImage=`url("${st.cover_image}")`; } };
-  probe.src=stateImg;
-  const meta=document.getElementById('aboutMeta');
-  if(st.capital){
-    const item=document.createElement('div'); item.className='dt-meta-item';
-    item.innerHTML='<span class="dt-meta-label">Capital</span><span class="dt-meta-value"></span>';
-    item.querySelector('.dt-meta-value').textContent=st.capital;
-    meta.appendChild(item);
+  const stateSlug = location.pathname.split('/').pop();
+  let map, markers = {}, routeLayers = [], routeEndpoints = [], routeLayer = null;
+  let destBounds = null, baseLayers = {}, currentBaseLayer = null, currentBase = 'streets';
+  function escapeHtml(str) {
+    if (!str) return '';
+    return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
   }
-  const res=await fetch('/api/states/'+stateSlug+'/destinations');
-  const j=await res.json();
-  const dests=j.data;
-  const cards=document.getElementById('cards');
-  dests.forEach(d=>{
-    const div=document.createElement('div'); div.className='dt-card';
-    const imgSrc = d.cover_image || '/images/1.1.jpg';
-    div.innerHTML=`<div class="dt-card-media"><img src="${imgSrc}" alt="${d.name}" loading="lazy"></div>`
-      +`<div class="dt-card-body"><h3 class="dt-card-title">${d.name}</h3>`
-      +(d.district?`<p class="dt-card-loc">${d.district}</p>`:'')
-      +(d.category?`<span class="dt-card-cat">${d.category}</span>`:'')
-      +(d.short_description?`<p class="dt-card-desc">${d.short_description}</p>`:'')
-      +`<a class="dt-btn dt-btn-primary" href="/destination/${d.slug}">View Details</a></div>`;
-    cards.appendChild(div);
-  });
-  map=L.map('map').setView([14,76],6);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(map);
-  dests.forEach(d=>{
-    const m=L.marker([d.latitude,d.longitude]).addTo(map).bindPopup(`<strong>${d.name}</strong><br><a href="/destination/${d.slug}">View Details</a>`);
-    markers[d.slug]=m;
-  });
-  // distances table
-  const tbody=document.querySelector('#distTable tbody');
-  const pairs=[];
-  for(let i=0;i<dests.length;i++) for(let j=i+1;j<dests.length;j++) pairs.push([dests[i],dests[j]]);
-  for(const [a,b] of pairs){
-    const tr=document.createElement('tr');
-    tr.innerHTML=`<td>${a.name}</td><td>${b.name}</td><td id="d-${a.slug}-${b.slug}">Loading...</td><td><button class="dt-btn dt-btn-accent" onclick="showRoute('${a.slug}','${b.slug}')">View Route</button></td>`;
-    tbody.appendChild(tr);
-    fetchRoute(a,b,true);
+  function formatDuration(sec) {
+    if (!isFinite(sec)) return '';
+    const mins = Math.round(sec / 60);
+    if (mins < 60) return '≈ ' + mins + ' min';
+    const h = Math.floor(mins / 60), r = mins % 60;
+    return '≈ ' + h + ' h' + (r ? ' ' + r + ' min' : '');
   }
-  window._dests=dests;
-}
-async function fetchRoute(a,b,fill=false){
-  const url=`https://router.project-osrm.org/route/v1/driving/${a.longitude},${a.latitude};${b.longitude},${b.latitude}?overview=full&geometries=geojson`;
-  try{
-    const r=await fetch(url); const j=await r.json();
-    if(j.code!=='Ok') throw new Error('fail');
-    const km=(j.routes[0].distance/1000).toFixed(1);
-    const coords=j.routes[0].geometry.coordinates.map(c=>[c[1],c[0]]);
-    if(fill){ const cell=document.getElementById(`d-${a.slug}-${b.slug}`); if(cell) cell.textContent=km+' km'; }
-    return {km,coords};
-  }catch(e){
-    if(fill){ const cell=document.getElementById(`d-${a.slug}-${b.slug}`); if(cell) cell.textContent='Distance unavailable'; }
-    return null;
+  async function init() {
+    const sres = await fetch('/api/states/' + stateSlug);
+    const sj = await sres.json();
+    const st = sj.data;
+    document.getElementById('stateTitle').textContent = 'Explore ' + st.name;
+    document.getElementById('stateSub').textContent = 'Discover the beauty of ' + st.name;
+    document.getElementById('stateKicker').textContent = st.name + ' · Destination';
+    document.getElementById('statePageTitle').textContent = st.name + ' — TravelMind AI';
+    document.getElementById('aboutTitle').textContent = 'About ' + st.name;
+    document.getElementById('aboutText').textContent = st.description || '';
+
+    const hero = document.getElementById('hero');
+    const stateImg = '/images/states/' + stateSlug + '.jpg';
+    const probe = new Image();
+    probe.onload = () => { hero.style.backgroundImage = 'url("' + stateImg + '")'; hero.style.backgroundSize = 'cover'; hero.style.backgroundPosition = 'center'; };
+    probe.onerror = () => { if (st.cover_image) { hero.style.backgroundImage = 'url("' + st.cover_image + '")'; hero.style.backgroundSize = 'cover'; hero.style.backgroundPosition = 'center'; } };
+    probe.src = stateImg;
+
+    const meta = document.getElementById('aboutMeta');
+    if (st.capital) {
+      const item = document.createElement('div');
+      item.className = 'd-flex align-items-center gap-2 mb-2';
+      item.innerHTML = '<span class="text-muted small">Capital</span><span class="fw-medium"></span>';
+      item.querySelector('.fw-medium').textContent = st.capital;
+      meta.appendChild(item);
+    }
+
+    const res = await fetch('/api/states/' + stateSlug + '/destinations');
+    const j = await res.json();
+    const dests = (j.data || []).filter(d => d.latitude && d.longitude);    const cards = document.getElementById('cards');
+    dests.forEach((d, idx) => {
+      const div = document.createElement('div');
+      div.className = 'col-12 col-sm-6 col-lg-3';
+      const imgSrc = d.cover_image || '/images/1.1.jpg';
+      div.innerHTML =
+        '<a class="tm-destination-card text-decoration-none" data-map-slug="' + d.slug + '" href="/destination/' + d.slug + '" aria-label="View ' + d.name + '" style="display:block;height:100%;">' +
+        '<div class="tm-card-media" style="height:160px;">' +
+        '<img src="' + imgSrc + '" alt="' + d.name + '" loading="lazy" onerror="this.onerror=null;this.src=\'/images/1.1.jpg\';">' +
+        (d.category ? '<span class="tm-card-badge tm-badge tm-badge--soft">' + d.category + '</span>' : '') +
+        '</div>' +
+        '<div class="tm-card-body" style="padding:var(--tm-space-4);">' +
+        '<h5 class="tm-card-title">' + d.name + '</h5>' +
+        (d.district ? '<p class="tm-card-meta mb-2"><span><i class="fas fa-map-marker-alt"></i>' + d.district + '</span></p>' : '') +
+        (d.short_description ? '<p class="tm-card-description mb-0">' + d.short_description + '</p>' : '') +
+        '</div>' +
+        '</a>';
+      cards.appendChild(div);
+      const cardEl = div.querySelector('.tm-destination-card');
+      cardEl.addEventListener('mouseenter', () => setPinHighlight(d.slug, true));
+      cardEl.addEventListener('mouseleave', () => setPinHighlight(d.slug, false));
+    });
+
+    initMap(dests);
+
+    const tbody = document.querySelector('#distTable tbody');
+    const pairs = [];
+    for (let i = 0; i < dests.length; i++) for (let j = i + 1; j < dests.length; j++) pairs.push([dests[i], dests[j]]);
+    for (const [a, b] of pairs) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + a.name + '</td><td>' + b.name + '</td><td id="d-' + a.slug + '-' + b.slug + '">Loading...</td><td><button class="tm-btn tm-btn--ghost tm-btn--sm" onclick="showRoute(\'' + a.slug + '\',\'' + b.slug + '\')"><i class="fas fa-route"></i>View Route</button></td>';
+      tbody.appendChild(tr);
+      tr.addEventListener('mouseenter', () => { setPinHighlight(a.slug, true); setPinHighlight(b.slug, true); });
+      tr.addEventListener('mouseleave', () => { setPinHighlight(a.slug, false); setPinHighlight(b.slug, false); });
+      fetchRoute(a, b, true);
+    }
+    window._dests = dests;
   }
-}
-async function showRoute(sa,sb){
-  const dests=window._dests;
-  const a=dests.find(d=>d.slug===sa), b=dests.find(d=>d.slug===sb);
-  const res=await fetchRoute(a,b);
-  if(!res) return;
-  if(routeLayer) map.removeLayer(routeLayer);
-  routeLayer=L.polyline(res.coords,{color:'blue'}).addTo(map);
-  map.fitBounds(routeLayer.getBounds());
-  alert('Road distance: '+res.km+' km');
-}
-init();
-</script></body>
+  async function fetchRoute(a, b, fill = false) {
+    const url = 'https://router.project-osrm.org/route/v1/driving/' + a.longitude + ',' + a.latitude + ';' + b.longitude + ',' + b.latitude + '?overview=full&geometries=geojson';
+    try {
+      const r = await fetch(url); const j = await r.json();
+      if (j.code !== 'Ok') throw new Error('fail');
+      const km = (j.routes[0].distance / 1000).toFixed(1);
+      const durationText = formatDuration(j.routes[0].duration);
+      const coords = j.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
+      if (fill) { const cell = document.getElementById('d-' + a.slug + '-' + b.slug); if (cell) { cell.textContent = km + ' km'; cell.classList.remove('is-unavailable'); } }
+      return { km, coords, durationText };
+    } catch (e) {
+      if (fill) { const cell = document.getElementById('d-' + a.slug + '-' + b.slug); if (cell) { cell.textContent = 'Distance unavailable'; cell.classList.add('is-unavailable'); } }
+      return null;
+    }
+  }
+  function buildPopupHtml(d, i) {
+    const img = d.cover_image || '/images/1.1.jpg';
+    const meta = [d.district, d.category].filter(Boolean).map(escapeHtml).join(' · ');
+    return '<div class="tm-map-popup-card">' +
+      '<img class="tm-map-popup-img" src="' + escapeHtml(img) + '" alt="' + escapeHtml(d.name) + '" loading="lazy" onerror="this.onerror=null;this.src=\'/images/1.1.jpg\';">' +
+      '<div class="tm-map-popup-body">' +
+      (meta ? '<div class="tm-map-popup-meta"><i class="fas fa-map-marker-alt"></i> ' + meta + '</div>' : '') +
+      '<h6 class="tm-map-popup-title"><span class="tm-map-popup-num">' + (i + 1) + '</span>' + escapeHtml(d.name) + '</h6>' +
+      (d.short_description ? '<p class="tm-map-popup-desc">' + escapeHtml(d.short_description) + '</p>' : '') +
+      '<div class="tm-map-popup-actions">' +
+      '<a class="tm-map-popup-btn is-primary" href="/destination/' + encodeURIComponent(d.slug) + '">View Details <i class="fas fa-arrow-right"></i></a>' +
+      '<a class="tm-map-popup-btn is-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + d.latitude + ',' + d.longitude + '"><i class="fas fa-directions"></i> Directions</a>' +
+      '</div></div></div>';
+  }
+  function initMap(dests) {
+    const mapEl = document.getElementById('map');
+    const shell = document.getElementById('mapShell');
+    if (typeof L === 'undefined') {
+      mapEl.innerHTML = '<div class="tm-map-fallback"><i class="fas fa-map-marked-alt"></i><p>Map could not be loaded. Please check your connection and refresh.</p></div>';
+      if (shell) shell.classList.add('is-no-map');
+      return;
+    }
+    if (!dests.length) {
+      mapEl.innerHTML = '<div class="tm-map-fallback"><i class="fas fa-map-marked-alt"></i><p>No mapped destinations for this state yet.</p></div>';
+      if (shell) shell.classList.add('is-no-map');
+      return;
+    }
+    map = L.map('map', { zoomControl: false, worldCopyJump: true }).setView([21, 78], 5);
+    // Keyless basemaps only: CARTO raster tiles now show an "API KEY REQUIRED"
+    // placeholder without a key (since Sep 2026), so Streets uses OpenStreetMap
+    // and Satellite uses Esri World Imagery + Esri place labels, neither needs a key.
+    baseLayers.streets = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
+      maxZoom: 19
+    });
+    baseLayers.satellite = L.layerGroup([
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Imagery © Esri, Maxar, Earthstar Geographics', maxZoom: 19
+      }),
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+        attribution: '© Esri Contributors', maxZoom: 19
+      })
+    ]);
+    currentBaseLayer = baseLayers.streets;
+    currentBaseLayer.addTo(map);
+    L.control.zoom({ position: 'bottomright' }).addTo(map);
+    L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map);
+    destBounds = L.latLngBounds(dests.map(d => [parseFloat(d.latitude), parseFloat(d.longitude)]));
+    dests.forEach((d, i) => {
+      const icon = L.divIcon({
+        className: 'tm-map-pin-wrap',
+        html: '<span class="tm-map-pin-pulse"></span><span class="tm-map-pin"><span class="tm-map-pin-num">' + (i + 1) + '</span></span>',
+        iconSize: [38, 48], iconAnchor: [19, 46], popupAnchor: [0, -42], tooltipAnchor: [0, -46]
+      });
+      const m = L.marker([d.latitude, d.longitude], { icon, title: d.name, riseOnHover: true }).addTo(map);
+      m.bindPopup(buildPopupHtml(d, i), { maxWidth: 280, className: 'tm-map-popup' });
+      m.bindTooltip('<strong>#' + (i + 1) + ' · ' + escapeHtml(d.name) + '</strong>', { direction: 'top', offset: [0, -44], opacity: 1, className: 'tm-map-tooltip' });
+      m.on('popupopen', () => setActiveDestination(d.slug));
+      m.on('popupclose', () => setActiveDestination(null));
+      markers[d.slug] = m;
+    });
+    wireMapToolbar();
+    buildMapChips(dests);
+    // Zoom straight to THIS state (frame all of its destinations)
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (dests.length === 1) {
+      if (reduceMotion) map.setView([dests[0].latitude, dests[0].longitude], 12);
+      else map.flyTo([dests[0].latitude, dests[0].longitude], 12, { duration: 1.2 });
+    } else if (reduceMotion) {
+      map.fitBounds(destBounds, { paddingTopLeft: [30, 30], paddingBottomRight: [30, 30], maxZoom: 11 });
+    } else {
+      setTimeout(() => { if (map) map.flyToBounds(destBounds, { paddingTopLeft: [30, 30], paddingBottomRight: [30, 30], maxZoom: 11, duration: 1.2 }); }, 250);
+    }
+  }
+  function buildMapChips(dests) {
+    const wrap = document.getElementById('mapChips');
+    if (!wrap) return;
+    wrap.innerHTML = dests.map((d, i) =>
+      '<button type="button" class="tm-map-chip" data-map-slug="' + escapeHtml(d.slug) + '"><span class="tm-map-chip-num">' + (i + 1) + '</span><span>' + escapeHtml(d.name) + '</span></button>'
+    ).join('');
+    wrap.querySelectorAll('.tm-map-chip').forEach(ch =>
+      ch.addEventListener('click', () => focusDestination(ch.getAttribute('data-map-slug'))));
+  }
+  function setPinHighlight(slug, on) {
+    const m = markers[slug];
+    if (!m) return;
+    const el = m.getElement();
+    if (el) el.classList.toggle('is-hover', !!on);
+  }
+  function setActiveDestination(slug) {
+    Object.keys(markers).forEach(k => {
+      const el = markers[k].getElement();
+      if (el) el.classList.toggle('is-active', k === slug);
+    });
+    document.querySelectorAll('.tm-map-chip').forEach(c => c.classList.toggle('is-active', c.getAttribute('data-map-slug') === slug));
+    document.querySelectorAll('#cards .tm-destination-card').forEach(c => c.classList.toggle('is-map-active', c.getAttribute('data-map-slug') === slug));
+  }
+  function focusDestination(slug) {
+    if (!map || !markers[slug]) return;
+    setActiveDestination(slug);
+    const zoom = Math.max(map.getZoom(), 11);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      map.setView(markers[slug].getLatLng(), zoom);
+      markers[slug].openPopup();
+      return;
+    }
+    map.flyTo(markers[slug].getLatLng(), Math.max(map.getZoom(), 11), { duration: 0.9 });
+    setTimeout(() => { if (markers[slug]) markers[slug].openPopup(); }, 950);
+  }
+  function fitAllDestinations() {
+    if (!map || !destBounds) return;
+    if (destBounds.getNorthEast().equals(destBounds.getSouthWest())) {
+      map.flyTo(destBounds.getCenter(), 12, { duration: 1 });
+      return;
+    }
+    map.flyToBounds(destBounds, { paddingTopLeft: [30, 30], paddingBottomRight: [30, 30], maxZoom: 11, duration: 1 });
+  }
+  function setBaseLayer(name) {
+    if (!map || !baseLayers[name]) return;
+    if (currentBase !== name) {
+      if (currentBaseLayer) map.removeLayer(currentBaseLayer);
+      currentBaseLayer = baseLayers[name];
+      currentBaseLayer.addTo(map);
+      currentBase = name;
+    }
+    document.getElementById('baseStreetsBtn').classList.toggle('is-active', name === 'streets');
+    document.getElementById('baseSatelliteBtn').classList.toggle('is-active', name === 'satellite');
+  }
+  function toggleMapFullscreen() {
+    const shell = document.getElementById('mapShell');
+    if (!shell || !map) return;
+    if (document.fullscreenElement) { document.exitFullscreen(); }
+    else if (shell.requestFullscreen) { shell.requestFullscreen(); }
+    else if (shell.webkitRequestFullscreen) { shell.webkitRequestFullscreen(); }
+  }
+  function wireMapToolbar() {
+    const fitBtn = document.getElementById('mapFitBtn');
+    const fsBtn = document.getElementById('mapFullscreenBtn');
+    const closeBtn = document.getElementById('mapRouteClose');
+    if (fitBtn) fitBtn.addEventListener('click', fitAllDestinations);
+    if (fsBtn) fsBtn.addEventListener('click', toggleMapFullscreen);
+    if (closeBtn) closeBtn.addEventListener('click', clearRoute);
+    document.getElementById('baseStreetsBtn').addEventListener('click', () => setBaseLayer('streets'));
+    document.getElementById('baseSatelliteBtn').addEventListener('click', () => setBaseLayer('satellite'));
+    document.addEventListener('fullscreenchange', () => {
+      const icon = document.getElementById('mapFullscreenIcon');
+      if (icon) icon.className = document.fullscreenElement ? 'fas fa-compress' : 'fas fa-expand';
+      setTimeout(() => { if (map) map.invalidateSize(); }, 60);
+    });
+    // Keep the map sized correctly if the page layout shifts (e.g. devtools, rotation)
+    window.addEventListener('resize', () => { if (map) map.invalidateSize(); });
+  }
+  function clearRoute() {
+    routeLayers.forEach(l => { if (map) map.removeLayer(l); });
+    routeLayers = [];
+    routeEndpoints.forEach(l => { if (map) map.removeLayer(l); });
+    routeEndpoints = [];
+    routeLayer = null;
+    const info = document.getElementById('mapRouteInfo');
+    if (info) info.hidden = true;
+  }
+  async function showRoute(sa, sb) {
+    const dests = window._dests || [];
+    const a = dests.find(d => d.slug === sa), b = dests.find(d => d.slug === sb);
+    if (!a || !b || !map) return;
+    document.getElementById('interactiveMap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const res = await fetchRoute(a, b);
+    if (!res) return;
+    clearRoute();
+    map.closePopup();
+    setActiveDestination(null);
+    const casing = L.polyline(res.coords, { color: '#ffffff', weight: 9, opacity: 0.95, lineJoin: 'round' }).addTo(map);
+    const line = L.polyline(res.coords, { color: '#087E83', weight: 4.5, opacity: 1, dashArray: '10 14', lineJoin: 'round', className: 'tm-route-line' }).addTo(map);
+    routeLayers = [casing, line];
+    routeLayer = line;
+    [a, b].forEach((d, idx) => {
+      routeEndpoints.push(L.circleMarker([d.latitude, d.longitude], {
+        radius: 13, color: idx ? '#E89430' : '#102A43', weight: 3, fillColor: '#ffffff', fillOpacity: 0.9
+      }).addTo(map));
+    });
+    map.flyToBounds(line.getBounds(), { paddingTopLeft: [50, 50], paddingBottomRight: [50, 50], duration: 1 });
+    const info = document.getElementById('mapRouteInfo');
+    const txt = document.getElementById('mapRouteText');
+    if (info && txt) {
+      txt.innerHTML = '<strong>' + escapeHtml(a.name) + '</strong> → <strong>' + escapeHtml(b.name) + '</strong> · ' + res.km + ' km by road' + (res.durationText ? ' · ' + res.durationText + ' drive' : '');
+      info.hidden = false;
+    }
+  }
+  init();
+</script>
+<script src="/js/common-nav.js"></script></body>
 </html>
+

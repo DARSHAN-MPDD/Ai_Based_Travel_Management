@@ -1,0 +1,370 @@
+/*
+ * TravelMind AI - Destination Detail Page Styles (Travel Editorial Style)
+ */
+
+.tm-style-editorial .tm-hero--sm {
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  padding: var(--tm-space-16) 0;
+}
+
+.tm-style-editorial .tm-hero-overlay {
+  background: linear-gradient(180deg, rgba(16, 42, 67, 0.7) 0%, rgba(16, 42, 67, 0.3) 60%, rgba(16, 42, 67, 0.15) 100%);
+}
+
+.tm-style-editorial .tm-hero-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+.tm-style-editorial .tm-hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Lead text */
+.tm-style-editorial .tm-lead {
+  font-size: var(--tm-text-lg);
+  line-height: var(--tm-line-height-relaxed);
+  color: var(--text-secondary);
+  max-width: 800px;
+  margin-bottom: var(--tm-space-8);
+}
+
+/* Gallery */
+.tm-style-editorial .tm-gallery {
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--tm-space-3);
+  margin-bottom: var(--tm-space-8);
+}
+
+.tm-style-editorial .tm-gallery-item {
+  aspect-ratio: 4/3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.tm-style-editorial .tm-gallery-item:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+  aspect-ratio: 8/6;
+}
+
+@media (max-width: 992px) {
+  .tm-style-editorial .tm-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tm-style-editorial .tm-gallery-item:first-child {
+    grid-column: span 2;
+    grid-row: span 1;
+    aspect-ratio: 16/9;
+  }
+}
+
+@media (max-width: 576px) {
+  .tm-style-editorial .tm-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .tm-style-editorial .tm-gallery-item:first-child {
+    grid-column: 1;
+    grid-row: 1;
+    aspect-ratio: 16/9;
+  }
+}
+
+/* Cards/Sections */
+.tm-style-editorial .tm-card {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  background: var(--bg-alt);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--tm-space-6);
+}
+
+.tm-style-editorial .tm-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--secondary);
+}
+
+.tm-style-editorial .tm-card-header {
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  padding: var(--tm-space-4) var(--tm-space-6);
+}
+
+.tm-style-editorial .tm-card-body {
+  padding: var(--tm-space-6);
+}
+
+.tm-style-editorial .tm-card h3 {
+  color: var(--text);
+  font-size: var(--tm-text-xl);
+  margin-bottom: var(--tm-space-4);
+}
+
+.tm-style-editorial .tm-card p {
+  color: var(--text-secondary);
+  line-height: var(--tm-line-height-relaxed);
+}
+
+/* Info cards sidebar */
+.tm-style-editorial .tm-card.sticky-top {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  background: var(--bg-alt);
+}
+
+.tm-style-editorial .tm-card.sticky-top .tm-card-body {
+  padding: var(--tm-space-5);
+}
+
+/* Grid for culture/food */
+.tm-style-editorial .row.g-4 > div {
+  padding-right: var(--tm-space-4);
+}
+
+/* Destination info sidebar */
+.tm-style-editorial .tm-stat-item {
+  margin-bottom: var(--tm-space-2);
+}
+
+.tm-style-editorial .tm-stat-value {
+  color: var(--text);
+  font-weight: var(--tm-font-weight-bold);
+}
+
+.tm-style-editorial .tm-stat-label {
+  color: var(--text-secondary);
+  font-size: var(--tm-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Buttons in sidebar */
+.tm-style-editorial .tm-grid--2 .tm-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Map container */
+.tm-style-editorial #map {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+/* Distance table */
+.tm-style-editorial .tm-table {
+  font-size: var(--tm-text-sm);
+}
+
+.tm-style-editorial .tm-table th {
+  background-color: var(--bg-soft);
+  font-weight: var(--tm-font-weight-semibold);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: var(--tm-text-xs);
+}
+
+.tm-style-editorial .tm-table tbody tr:hover {
+  background-color: var(--bg-soft);
+}
+
+/* Modal/Lightbox */
+.tm-style-editorial .tm-modal-overlay {
+  background: rgba(16, 42, 67, 0.5);
+}
+
+.tm-style-editorial .tm-modal {
+  border-radius: var(--radius-xl);
+}
+
+.tm-style-editorial .tm-modal-header {
+  border-bottom: 1px solid var(--border);
+  padding: var(--tm-space-4) var(--tm-space-6);
+}
+
+.tm-style-editorial .tm-modal-body {
+  padding: var(--tm-space-4);
+}
+
+/* Breadcrumb */
+.tm-style-editorial .tm-breadcrumb {
+  color: var(--text-secondary);
+  margin-bottom: var(--tm-space-4);
+}
+
+.tm-style-editorial .tm-breadcrumb a:hover {
+  color: var(--secondary);
+}
+
+/* Section spacing */
+.tm-style-editorial .tm-section {
+  padding: var(--tm-space-10) 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .tm-style-editorial .tm-hero--sm {
+    min-height: 40vh;
+    padding: var(--tm-space-10) 0;
+  }
+
+  .tm-style-editorial .tm-card-body {
+    padding: var(--tm-space-4);
+  }
+
+  .tm-style-editorial .tm-gallery {
+    gap: var(--tm-space-2);
+  }
+}
+
+/* ==========================================================================
+   PROFESSIONAL POLISH (headings font, colours, gallery captions, sidebar)
+   ========================================================================== */
+.tm-style-editorial .tm-page-main {
+  background: linear-gradient(180deg, #f3f7f8 0%, #ffffff 360px);
+}
+
+.tm-style-editorial .tm-hero-kicker {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.tm-style-editorial .tm-hero-title,
+.tm-style-editorial .tm-card h3,
+.tm-style-editorial .tm-card h5 {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  color: var(--tm-brand-navy);
+}
+
+.tm-style-editorial .tm-hero-title {
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.tm-style-editorial .tm-hero-subtitle {
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.tm-style-editorial .tm-lead {
+  color: var(--tm-brand-navy-light);
+  font-weight: 500;
+  border-left: 4px solid var(--tm-brand-teal);
+  padding-left: 18px;
+}
+
+.tm-style-editorial .tm-card h3 {
+  position: relative;
+  font-weight: 700;
+  padding-bottom: 10px;
+}
+
+.tm-style-editorial .tm-card h3::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 46px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--tm-brand-teal), var(--tm-brand-orange));
+}
+
+.tm-style-editorial .tm-card p {
+  color: #40566b;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.tm-style-editorial .tm-card strong {
+  color: var(--tm-brand-navy);
+}
+
+/* Sidebar: info labels/values and action buttons */
+.tm-style-editorial .tm-card.sticky-top {
+  box-shadow: 0 14px 36px rgba(16, 42, 67, 0.1);
+}
+
+.tm-style-editorial .tm-card.sticky-top h5 {
+  font-weight: 700;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e3ebef;
+}
+
+.tm-style-editorial .tm-card.sticky-top .text-muted {
+  color: var(--tm-brand-teal-dark);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-size: 0.7rem;
+}
+
+.tm-style-editorial #destDistrict,
+.tm-style-editorial #destBestTime {
+  color: var(--tm-brand-navy);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-top: 3px;
+}
+
+.tm-style-editorial .tm-card.sticky-top .tm-btn {
+  font-size: 0.88rem;
+  border-radius: 12px;
+}
+
+/* Gallery: hover zoom + clean gradient captions */
+.tm-style-editorial .tm-gallery-item {
+  position: relative;
+  cursor: zoom-in;
+}
+
+.tm-style-editorial .tm-gallery-item img {
+  transition: transform 0.45s ease;
+}
+
+.tm-style-editorial .tm-gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+.tm-style-editorial .tm-gallery-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 26px 12px 9px;
+  background: linear-gradient(180deg, rgba(11, 34, 54, 0), rgba(11, 34, 54, 0.72));
+  color: #ffffff;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Lightbox title */
+.tm-style-editorial .tm-modal-title {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  color: var(--tm-brand-navy);
+  font-size: 1rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}

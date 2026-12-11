@@ -22,7 +22,7 @@ const getStateDestinations = async (req, res) => {
 const getDestinationBySlug = async (req, res) => {
   try {
     const slug = req.params.slug;
-    const [rows] = await pool.execute('SELECT d.*, s.slug AS state_slug, s.name AS state_name FROM destinations d LEFT JOIN states s ON s.id=d.state_id WHERE d.slug=?', [slug]);
+    const [rows] = await pool.execute('SELECT d.*, s.slug AS state_slug, s.name AS state_name, s.type AS state_type FROM destinations d LEFT JOIN states s ON s.id=d.state_id WHERE d.slug=?', [slug]);
     if (!rows.length) return res.status(404).json({ success:false, message:'Destination not found' });
     res.json({ success:true, data: rows[0] });
   } catch (e) { res.status(500).json({ success:false, message:'Failed' }); }
@@ -48,6 +48,13 @@ const getDestinationAttractions = async (req, res) => {
   } catch (e) { res.status(500).json({ success:false, message:'Failed' }); }
 };
 
+const getAllDestinations = async (req, res) => {
+  try {
+    const [rows] = await pool.execute('SELECT d.id,d.name,d.slug,d.district,d.category,d.short_description,d.cover_image,d.location,s.slug AS state_slug,s.name AS state_name,s.type AS state_type FROM destinations d LEFT JOIN states s ON s.id=d.state_id WHERE d.is_active=TRUE ORDER BY d.name');
+    res.json({ success:true, data: rows });
+  } catch (e) { console.error(e); res.status(500).json({ success:false, message:'Failed' }); }
+};
+
 const getStates = async (req, res) => {
   try {
     const [rows] = await pool.execute('SELECT * FROM states ORDER BY name');
@@ -55,4 +62,4 @@ const getStates = async (req, res) => {
   } catch (e) { res.status(500).json({ success:false, message:'Failed' }); }
 };
 
-module.exports = { getStates, getState, getStateDestinations, getDestinationBySlug, getDestinationImages, getDestinationAttractions };
+module.exports = { getStates, getState, getStateDestinations, getDestinationBySlug, getDestinationImages, getDestinationAttractions, getAllDestinations };

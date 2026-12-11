@@ -3,124 +3,120 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Itineraries - TravelMind AI</title>
+  <title>My Itineraries - TravelMind AI</title>
   <link rel="icon" href="data:,">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
-  <link href="css/style.css" rel="stylesheet">
-  <link href="css/planner.css" rel="stylesheet">
-  <link href="css/page-effects.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="/css/design-system.css" rel="stylesheet">
+  <link href="/css/components.css" rel="stylesheet">
+  <link href="/css/layout.css" rel="stylesheet">
 </head>
-<body>
-  <header class="tm-header">
-    <nav class="tm-nav">
-      <div class="tm-nav-container">
-        <a class="tm-logo" href="index.html">
-          <i class="fas fa-compass me-2"></i>TravelMind AI
-        </a>
-        <button class="tm-nav-toggle" type="button" aria-label="Toggle navigation" id="tmNavToggle">
-          <span class="tm-nav-toggle-bar"></span>
-          <span class="tm-nav-toggle-bar"></span>
-          <span class="tm-nav-toggle-bar"></span>
+<body class="tm-style-clean tm-itinerary">
+<header class="tm-header">
+  <nav class="tm-nav">
+    <div class="tm-nav-container">
+      <a class="tm-logo" href="/index.html"><i class="fas fa-compass"></i>TravelMind AI</a>
+      <button class="tm-nav-toggle" type="button" aria-label="Toggle navigation" id="tmNavToggle"><span class="tm-nav-toggle-bar"></span><span class="tm-nav-toggle-bar"></span><span class="tm-nav-toggle-bar"></span></button>
+      <ul class="tm-nav-links" id="tmNavLinks">
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/dashboard.html">Dashboard</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/destinations.html">Destinations</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/packages.html">Packages</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/ai-planner.html">AI Planner</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/budget-calculator.html">Budget Calculator</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/my-bookings.html">My Bookings</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link active" href="/itinerary.html">My Itineraries</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/profile.html">Profile</a></li>
+      </ul>
+      <div class="tm-user-menu" id="tmUserMenu" style="display:none;">
+        <button class="tm-user-btn" type="button" id="tmUserBtn" aria-expanded="false" aria-label="User menu">
+          <span id="tmUserName">User</span>
+          <i class="fas fa-chevron-down ms-1"></i>
         </button>
-        <ul class="tm-nav-links" id="tmNavLinks">
-          <li class="tm-nav-item"><a class="tm-nav-link" href="dashboard.html">Dashboard</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="destinations.html">Destinations</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="packages.html">Packages</a></li>
-
-<li class="tm-nav-item"><a class="tm-nav-link" href="ai-planner.html">AI Planner</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="budget-calculator.html">Budget Calculator</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="my-bookings.html">My Bookings</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link active" href="itinerary.html">My Itineraries</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="profile.html">Profile</a></li>
+        <ul class="tm-user-dropdown" id="tmUserDropdown">
+          <li><a class="tm-user-dropdown-item" href="/profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
+          <li><hr class="tm-user-divider"></li>
+          <li><a class="tm-user-dropdown-item text-danger" href="#" id="tmLogoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
         </ul>
-        <div class="tm-user-menu" id="tmUserMenu" style="display:none;">
-          <button class="tm-user-btn" type="button" id="tmUserBtn" aria-expanded="false" aria-label="User menu">
-            <span id="tmUserName">User</span>
-            <i class="fas fa-chevron-down ms-1"></i>
-          </button>
-          <ul class="tm-user-dropdown" id="tmUserDropdown">
-            <li><a class="tm-user-dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
-            <li><hr class="tm-user-divider"></li>
-            <li><a class="tm-user-dropdown-item text-danger" href="#" id="tmLogoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
-          </ul>
-        </div>
       </div>
-    </nav>
-  </header>
+    </div>
+  </nav>
+</header>
 
-  <main class="pt-5" style="padding-top: 80px;">
-    <div class="container py-4">
-      <div class="row mb-4">
-        <div class="col">
-          <h1 class="fw-bold">My Itineraries</h1>
-          <p class="text-muted">View and manage your saved travel plans</p>
-        </div>
+<main class="tm-page-main">
+  <div class="container">
+    <div class="tm-breadcrumb mb-4">
+      <a href="/dashboard.html">Dashboard</a>
+      <span class="tm-breadcrumb-separator">&rsaquo;</span>
+      <span>My Itineraries</span>
+    </div>
+
+    <div class="row mb-4">
+      <div class="col">
+        <h1 style="font-size:var(--tm-text-3xl);font-weight:700;color:var(--tm-text-dark);margin:0;">My Itineraries</h1>
+        <p class="text-muted" style="margin-top:var(--tm-space-1);">View and manage your saved travel plans</p>
       </div>
+    </div>
 
-      <div class="row">
-        <div class="col-12">
-          <div class="card planner-card">
-            <div class="card-header d-flex justify-content-between align-items-center">
-              <h5 class="mb-0"><i class="fas fa-list me-2 text-primary"></i>Saved Itineraries</h5>
-              <a href="ai-planner.html" class="btn btn-primary btn-sm">
-                <i class="fas fa-plus me-1"></i>Create New
-              </a>
+    <div class="row">
+      <div class="col-12">
+        <div class="tm-card" style="border:1px solid var(--tm-border);">
+          <div style="padding:var(--tm-space-4) var(--tm-space-5);border-bottom:1px solid var(--tm-border);display:flex;justify-content:space-between;align-items:center;">
+            <h5 style="font-weight:600;margin:0;color:var(--tm-text-dark);"><i class="fas fa-list me-2" style="color:var(--tm-primary);"></i>Saved Itineraries</h5>
+            <a href="/ai-planner.html" class="tm-btn tm-btn--primary tm-btn--sm"><i class="fas fa-plus me-1"></i>Create New</a>
+          </div>
+          <div class="tm-card-body" id="itinerariesContainer" style="padding:var(--tm-space-4) var(--tm-space-5);">
+            <div class="text-center py-5" id="loadingState">
+              <div class="tm-spinner" style="width:28px;height:28px;border-width:3px;" role="status"><span class="visually-hidden">Loading...</span></div>
+              <p class="mt-2 text-muted">Loading your itineraries...</p>
             </div>
-            <div class="card-body" id="itinerariesContainer">
-              <div class="text-center py-5" id="loadingState">
-                <div class="spinner-border text-primary" role="status">
-                  <span class="visually-hidden">Loading...</span>
-                </div>
-                <p class="mt-2 text-muted">Loading your itineraries...</p>
-              </div>
-              
-              <div id="emptyState" class="text-center py-5" style="display: none;">
-                <i class="fas fa-route fa-3x text-muted mb-3"></i>
-                <h5>No Itineraries Yet</h5>
-                <p class="text-muted">Create your first AI-powered travel plan</p>
-                <a href="ai-planner.html" class="btn btn-primary mt-2">
-                  <i class="fas fa-magic me-1"></i>Plan Your First Trip
-                </a>
-              </div>
 
-              <div id="itinerariesList" style="display: none;">
-                <!-- Populated by JS -->
-              </div>
-
-              <nav id="paginationNav" style="display: none;" aria-label="Itineraries pagination">
-                <ul class="pagination justify-content-center" id="paginationList"></ul>
-              </nav>
+            <div class="text-center py-5" id="emptyState" style="display: none;">
+              <i class="fas fa-route fa-3x text-muted mb-3"></i>
+              <h5 style="color:var(--tm-text-dark);font-weight:600;">No Itineraries Yet</h5>
+              <p class="text-muted">Create your first AI-powered travel plan</p>
+              <a href="/ai-planner.html" class="tm-btn tm-btn--primary mt-2"><i class="fas fa-magic me-1"></i>Plan Your First Trip</a>
             </div>
+
+            <div id="itinerariesList" style="display: none;">
+              <!-- Populated by JS -->
+            </div>
+
+            <nav id="paginationNav" style="display: none;" aria-label="Itineraries pagination">
+              <ul class="pagination justify-content-center" id="paginationList"></ul>
+            </nav>
           </div>
         </div>
       </div>
     </div>
-  </main>
-
-  <div class="modal fade" id="itineraryDetailModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-xl modal-dialog-scrollable">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="modalTitle">Itinerary Details</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body" id="modalBody">
-          <!-- Populated by JS -->
-        </div>
   </div>
+</main>
+
+<div class="modal fade" id="itineraryDetailModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalTitle">Itinerary Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- Populated by JS -->
+      </div>
+    </div>
   </div>
 </div>
 
 <footer class="tm-footer">
   <div class="tm-footer-main">
-    <a class="tm-footer-brand" href="index.html"><i class="fas fa-compass"></i> TravelMind AI</a>
+    <a class="tm-footer-brand" href="/index.html"><i class="fas fa-compass"></i> TravelMind AI</a>
     <p class="tm-footer-text">Plan smarter. Travel better. AI-powered itineraries, smart budgets and handpicked destinations for every kind of traveler.</p>
     <ul class="tm-footer-links">
-      <li><a href="destinations.html"><i class="fas fa-map-marker-alt me-2"></i>Destinations</a></li>
-      <li><a href="packages.html"><i class="fas fa-box me-2"></i>Packages</a></li>
-      <li><a href="ai-planner.html"><i class="fas fa-brain me-2"></i>AI Planner</a></li>
-      <li><a href="budget-calculator.html"><i class="fas fa-calculator me-2"></i>Budget Calculator</a></li>
+      <li><a href="/destinations.html"><i class="fas fa-map-marker-alt me-2"></i>Destinations</a></li>
+      <li><a href="/packages.html"><i class="fas fa-box me-2"></i>Packages</a></li>
+      <li><a href="/ai-planner.html"><i class="fas fa-brain me-2"></i>AI Planner</a></li>
+      <li><a href="/budget-calculator.html"><i class="fas fa-calculator me-2"></i>Budget Calculator</a></li>
     </ul>
     <div class="tm-social-links tm-footer-social">
       <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
@@ -142,9 +138,9 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/destination-images.js"></script>
-  <script src="js/itinerary.js"></script>
-  <script src="js/page-effects.js"></script>
-</body>
+<script src="/js/auth.js"></script>
+<script src="/js/destination-images.js"></script>
+<script src="/js/itinerary.js"></script>
+<script src="/js/common-nav.js"></script></body>
 </html>
+

@@ -16,11 +16,29 @@ const createBookingValidation = [
     .withMessage('Travel date is required')
     .isISO8601()
     .withMessage('Travel date must be a valid date (YYYY-MM-DD)'),
+  body('return_date')
+    .optional()
+    .isISO8601()
+    .withMessage('Return date must be a valid date (YYYY-MM-DD)'),
   body('travelers')
     .notEmpty()
     .withMessage('Number of travelers is required')
     .isInt({ min: 1, max: 20 })
     .withMessage('Travelers must be an integer between 1 and 20'),
+  body('departure_city')
+    .optional()
+    .trim()
+    .isLength({ max: 100 })
+    .withMessage('Departure city must not exceed 100 characters'),
+  body('departure_state')
+    .optional()
+    .trim()
+    .isLength({ max: 100 })
+    .withMessage('Departure state must not exceed 100 characters'),
+  body('transport_mode')
+    .optional()
+    .isIn(['train', 'bus', 'flight', 'private_car', 'self_drive'])
+    .withMessage('Invalid transport mode'),
   body('special_requests')
     .optional()
     .isString()

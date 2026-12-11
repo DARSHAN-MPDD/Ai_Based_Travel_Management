@@ -9,149 +9,307 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-  <link href="css/style.css" rel="stylesheet">
-  <link href="css/home.css" rel="stylesheet">
-
-  <script src="js/auth.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="/css/design-system.css" rel="stylesheet">
+  <link href="/css/components.css" rel="stylesheet">
+  <link href="/css/layout.css" rel="stylesheet">
+  <link href="/css/pages/home.css" rel="stylesheet">
+<link href="/css/intro.css" rel="stylesheet">
+  <script src="/js/auth.js"></script>
 </head>
-<body class="home-page">
-<header class="tm-header sticky-top">
+<body class="tm-style-editorial tm-page">
+<div id="tmIntro" class="tm-intro">
+  <div class="tm-intro__media">
+    <div class="tm-intro__scene" style="background-image:url('assets/images/intro-valley.jpg')"></div>
+  </div>
+  <div class="tm-intro__tint"></div>
+  <div class="tm-intro__grade"></div>
+  <div class="tm-intro__grain"></div>
+  <div id="tmIntroBrand" class="tm-intro__brand">
+    <div class="tm-intro__brand-mark"><i class="fas fa-compass"></i></div>
+    <div class="tm-intro__title"><span>TravelMind AI</span></div>
+    <div class="tm-intro__tagline">Your journey begins</div>
+    <div class="tm-intro__rule"></div>
+  </div>
+  <div id="tmIntroProgress" class="tm-intro__progress"><span></span></div>
+</div>
+
+<header class="tm-header">
   <nav class="tm-nav">
-    <div class="tm-nav-container container">
-      <a class="tm-logo" href="index.html"><i class="fas fa-compass me-2"></i>TravelMind AI</a>
+    <div class="tm-nav-container">
+      <a class="tm-logo" href="/index.html"><i class="fas fa-compass"></i>TravelMind AI</a>
       <button class="tm-nav-toggle" type="button" id="tmNavToggle"><span class="tm-nav-toggle-bar"></span><span class="tm-nav-toggle-bar"></span><span class="tm-nav-toggle-bar"></span></button>
-      <ul class="tm-nav-menu" id="tmNavMenu">
-        <li><a href="index.html" class="active">Home</a></li>
-        <li><a href="destinations.html">Destinations</a></li>
-        <li><a href="packages.html">Packages</a></li>
-        <li><a href="ai-planner.html">AI Planner</a></li>
-        <li><a href="budget-calculator.html">Budget Calculator</a></li>
-        <li><a href="dashboard.html">Dashboard</a></li>
+      <ul class="tm-nav-links" id="tmNavLinks">
+        <li class="tm-nav-item"><a class="tm-nav-link active" href="/index.html">Home</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/destinations.html">Destinations</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/packages.html">Packages</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/ai-planner.html">AI Planner</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/budget-calculator.html">Budget Calculator</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/chatbot.html">AI Assistant</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link tm-nav-cta" href="/dashboard.html">Dashboard</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/profile.html">Profile</a></li>
       </ul>
-      <div class="tm-nav-actions" id="tmNavActions"></div>
+      <div class="tm-nav-actions">
+        <li class="tm-nav-item" id="tmNavLoginItem"><a class="tm-nav-link" href="/login.html" id="navLogin">Login</a></li>
+        <li class="tm-nav-item" id="tmNavRegisterItem"><a class="tm-nav-link" href="/register.html" id="navRegister">Register</a></li>
+        <div class="tm-user-menu" id="tmUserMenu" style="display:none;">
+          <button class="tm-user-btn" type="button" id="tmUserBtn" aria-expanded="false" aria-label="User menu">
+            <span id="tmUserName">User</span>
+            <i class="fas fa-chevron-down ms-1"></i>
+          </button>
+          <ul class="tm-user-dropdown" id="tmUserDropdown">
+            <li><a class="tm-user-dropdown-item" href="/profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
+            <li><hr class="tm-user-divider"></li>
+            <li><a class="tm-user-dropdown-item text-danger" href="#" id="tmLogoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </nav>
 </header>
 
-<section class="hero-section">
-  <div class="hero-overlay"></div>
-  <div class="container hero-content">
-    <h1>Explore Incredible India with TravelMind-AI</h1>
-    <p>Discover amazing destinations, explore travel packages, plan smarter journeys and manage your travel budget with AI.</p>
-    <div class="hero-buttons">
-      <a href="destinations.html" class="btn btn-primary">Explore Destinations</a>
-      <a href="ai-planner.html" class="btn btn-outline-light">Plan My Trip</a>
+<main class="tm-page-main tm-section--bg">
+  <section class="tm-hero tm-section--lg">
+    <div class="tm-hero-bg">
+      <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1600&q=80" alt="Travel hero background" loading="lazy">
     </div>
-    <div class="hero-search">
-      <input type="text" id="heroSearchInput" placeholder="Search destination, state or Union Territory..." />
-      <button id="heroSearchBtn">Search</button>
-      <div id="heroSuggestions" class="suggestions"></div>
+    <div class="tm-hero-overlay"></div>
+    <div class="tm-hero-content">
+      <span class="tm-hero-kicker"><i class="fas fa-gem me-2"></i>Premium AI Travel Planning</span>
+      <h1 class="tm-hero-title">Plan Your Perfect Journey with <span class="tm-hero-title-accent">TravelMind-AI</span></h1>
+      <p class="tm-hero-subtitle">Discover handpicked destinations, curated packages and AI-generated itineraries across 36 states and union territories of India.</p>
+      <div class="tm-search">
+        <input type="text" id="heroSearchInput" class="tm-search-input" placeholder="Search destination, state or Union Territory..." />
+        <button id="heroSearchBtn" class="tm-search-btn"><i class="fas fa-search me-2"></i>Search</button>
+        <div id="heroSuggestions" class="tm-suggestions"></div>
+      </div>
+      <div class="tm-hero-actions">
+        <a href="/destinations.html" class="tm-btn tm-btn--primary tm-btn--lg"><i class="fas fa-map-marker-alt me-2"></i>Explore Destinations</a>
+        <a href="/ai-planner.html" class="tm-btn tm-btn--outline tm-btn--lg"><i class="fas fa-magic me-2"></i>Plan My Trip</a>
+      </div>
     </div>
-    <div class="hero-stats" id="heroStats">
-      <div><strong id="statStates">-</strong><span>States & UTs</span></div>
-      <div><strong id="statDest">-</strong><span>Destinations</span></div>
-      <div><strong id="statPkg">-</strong><span>Active Packages</span></div>
-      <div><strong>AI</strong><span>Travel Planning</span></div>
+  </section>
+
+  <section class="tm-section tm-section--sm">
+    <div class="container">
+      <div class="section-header home-states__head">
+        <h2 class="home-states__title">Explore <span class="home-states__title-accent">India's</span> Top States &amp; Union Territories</h2>
+        <p class="home-states__subtitle">Discover incredible places, diverse cultures and unforgettable travel experiences across India.</p>
+      </div>
+      <div class="tm-grid tm-grid-auto-fit" id="statesGrid"></div>
+      <div class="text-center mt-6"><a href="/destinations.html" class="tm-btn tm-btn--outline tm-btn--lg home-section-btn"><i class="fas fa-compass me-2"></i>View All States and UTs</a></div>
     </div>
+  </section>
 
+  <section class="tm-section">
+    <div class="container">
+      <div class="section-header home-states__head home-packages__head">
+        <h2 class="home-packages__title">Popular Travel <span class="home-packages__title-accent">Packages</span></h2>
+        <p>Explore thoughtfully organised travel packages for your next adventure.</p>
+      </div>
+      <div class="tm-grid tm-grid-auto-fit" id="pkgGrid"></div>
+      <div class="text-center mt-6"><a href="/packages.html" class="tm-btn tm-btn--outline tm-btn--lg home-section-btn"><i class="fas fa-box me-2"></i>Browse All Packages</a></div>
+    </div>
+  </section>
 
-  </div>
-</section>
+  <section class="tm-section tm-section--bg how-works-section">
+    <div class="container">
+      <div class="section-header home-states__head how-works__head">
+        <span class="home-states__eyebrow"><i class="fas fa-route"></i>Simple 3-Step Process</span>
+        <h2>How TravelMind-AI Works</h2>
+        <p>Plan smarter with AI-powered recommendations and step-by-step itinerary generation.</p>
+      </div>
+      <div class="tm-steps how-works-steps">
+        <div class="tm-step">
+          <div class="tm-step-number">1</div>
+          <h6>Set Your Preferences</h6>
+          <p>Select travel preferences, choose interests and budget, specify travel requirements.</p>
+        </div>
+        <div class="tm-step">
+          <div class="tm-step-number">2</div>
+          <h6>AI Recommends</h6>
+          <p>Discover suitable destinations, receive personalised recommendations, explore relevant travel packages.</p>
+        </div>
+        <div class="tm-step">
+          <div class="tm-step-number">3</div>
+          <h6>Get Your Itinerary</h6>
+          <p>Generate suggested travel plans, organise activities and destinations, review and adjust your travel plan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section class="section" id="featuredStates">
-  <div class="container">
-    <h2>Explore India's Top States and Union Territories</h2>
-    <p class="subtitle">Discover incredible places, diverse cultures and unforgettable travel experiences across India.</p>
-    <div class="row g-4" id="statesGrid"></div>
-    <div class="text-center mt-4"><a href="destinations.html" class="btn btn-outline-primary">View All States and UTs</a></div>
-  </div>
-</section>
+  <section class="tm-section why-choose-section">
+    <div class="container">
+      <div class="section-header home-states__head why-choose__head">
+        <span class="home-states__eyebrow"><i class="fas fa-gem"></i>Why TravelMind-AI</span>
+        <h2>Why Choose TravelMind-AI</h2>
+        <p>A premium travel platform built for trust, comfort and adventure.</p>
+      </div>
+      <div class="tm-grid tm-grid--3 why-choose-grid">
+        <div class="tm-feature-card">
+          <div class="tm-feature-icon"><i class="fas fa-magic"></i></div>
+          <h5>AI-Powered Travel Planning</h5>
+          <p>Smart, AI-assisted planning tailored to your route, pace and interests.</p>
+        </div>
+        <div class="tm-feature-card">
+          <div class="tm-feature-icon"><i class="fas fa-brain"></i></div>
+          <h5>Personalised Recommendations</h5>
+          <p>Recommendations matched to your interests, travel style and budget.</p>
+        </div>
+        <div class="tm-feature-card">
+          <div class="tm-feature-icon"><i class="fas fa-wallet"></i></div>
+          <h5>Smart Budget Planning</h5>
+          <p>Clear cost estimates to plan your spending and travel with confidence.</p>
+        </div>
+        <div class="tm-feature-card">
+          <div class="tm-feature-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <h5>Destination Discovery</h5>
+          <p>Explore 192 handpicked destinations across India, state by state.</p>
+        </div>
+        <div class="tm-feature-card">
+          <div class="tm-feature-icon"><i class="fas fa-box"></i></div>
+          <h5>Travel Package Management</h5>
+          <p>Handpicked, curated packages crafted for every kind of traveller.</p>
+        </div>
+        <div class="tm-feature-card">
+          <div class="tm-feature-icon"><i class="fas fa-ticket-alt"></i></div>
+          <h5>Easy Booking Management</h5>
+          <p>A smooth, seamless booking flow from planning to confirmation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <section class="tm-section ai-designer-section">
+    <div class="container">
+      <div class="tm-ai-promo ai-designer-box">
+        <div class="ai-designer-box__grid">
+          <div class="ai-designer-box__content">
+            <span class="ai-designer-box__kicker"><i class="fas fa-magic me-2"></i>AI Travel Planning</span>
+            <h2>Your Personal <span class="ai-designer-box__accent">AI Trip Designer</span></h2>
+            <p class="ai-designer-box__lead">Plan your next journey with personalised destination recommendations and suggested itineraries.</p>
+            <ul class="ai-designer-box__list">
+              <li><span class="ai-designer-box__check"><i class="fas fa-check"></i></span>Personalised recommendations</li>
+              <li><span class="ai-designer-box__check"><i class="fas fa-check"></i></span>Suggested itineraries</li>
+              <li><span class="ai-designer-box__check"><i class="fas fa-check"></i></span>Smart planning</li>
+            </ul>
+            <a href="/ai-planner.html" class="ai-designer-box__btn"><i class="fas fa-magic me-2"></i>Create My Itinerary<i class="fas fa-arrow-right ms-2 ai-designer-box__btn-arrow"></i></a>
+          </div>
+          <div class="ai-designer-box__media">
+            <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1600&q=80&auto=format&fit=crop" alt="Traveller planning a journey with maps and travel essentials" loading="lazy" onerror="this.onerror=function(){this.src='assets/images/intro-valley.jpg';};this.src='https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1200&q=80';">
+            <span class="ai-designer-box__location"><i class="fas fa-globe me-1"></i>Plan Anywhere in India</span>
+            <div class="ai-designer-box__badge">
+              <span class="ai-designer-box__badge-icon"><i class="fas fa-route"></i></span>
+              <span><strong>Smart Itinerary</strong><small>Route · Stays · Budget</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-
-
-  <div class="container">
-    <h2>Popular Travel Packages</h2>
-    <p class="subtitle">Explore thoughtfully organised travel packages for your next adventure.</p>
-    <div class="row g-4" id="pkgGrid"></div>
-    <div class="text-center mt-4"><a href="packages.html" class="btn btn-outline-primary">Browse All Packages</a></div>
-  </div>
-</section>
-
-<section class="section"><div class="container">
-  <h2>How TravelMind-AI Works</h2>
-  <div class="row g-4">
-    <div class="col-md-4"><div class="card step-card"><i class="fas fa-sliders-h"></i><h5>Set Your Preferences</h5><p>Select travel preferences, choose interests and budget, specify travel requirements.</p></div></div>
-    <div class="col-md-4"><div class="card step-card"><i class="fas fa-robot"></i><h5>AI Recommends</h5><p>Discover suitable destinations, receive personalised recommendations, explore relevant travel packages.</p></div></div>
-    <div class="col-md-4"><div class="card step-card"><i class="fas fa-route"></i><h5>Get Your Itinerary</h5><p>Generate suggested travel plans, organise activities and destinations, review and adjust your travel plan.</p></div></div>
-  </div>
-</div></section>
-
-<section class="section"><div class="container">
-  <h2>Why Choose TravelMind-AI</h2>
-  <div class="row g-4">
-    <div class="col-md-4"><div class="card feat-card"><h5>AI-Powered Travel Planning</h5><p>Smart planning assistance.</p></div></div>
-    <div class="col-md-4"><div class="card feat-card"><h5>Personalised Recommendations</h5><p>Tailored to your interests.</p></div></div>
-    <div class="col-md-4"><div class="card feat-card"><h5>Smart Budget Planning</h5><p>Estimate and manage costs.</p></div></div>
-    <div class="col-md-4"><div class="card feat-card"><h5>Destination Discovery</h5><p>Explore 192 destinations.</p></div></div>
-    <div class="col-md-4"><div class="card feat-card"><h5>Travel Package Management</h5><p>Curated active packages.</p></div></div>
-    <div class="col-md-4"><div class="card feat-card"><h5>Easy Booking Management</h5><p>Seamless booking flow.</p></div></div>
-  </div>
-</div></section>
-
-<section class="section ai-promo"><div class="container">
-  <div class="row align-items-center">
-    <div class="col-md-6"><img src="/images/states/kerala.jpg" class="img-fluid rounded" alt="AI trip designer"></div>
-    <div class="col-md-6 promo-panel">
-      <small>AI TRAVEL PLANNING</small>
-      <h2>Your Personal AI Trip Designer</h2>
-      <p>Plan your next journey with personalised destination recommendations and suggested itineraries.</p>
-      <ul><li>Personalised recommendations</li><li>Suggested itineraries</li><li>Smart planning</li></ul>
-      <a href="ai-planner.html" class="btn btn-primary">Create My Itinerary</a>
+  <div class="tm-cta tm-section home-cta">
+    <div class="home-cta__bg" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1920&q=80&auto=format&fit=crop" alt="" loading="lazy" onerror="this.parentNode.style.display='none';">
+    </div>
+    <div class="home-cta__overlay" aria-hidden="true"></div>
+    <div class="home-cta__content">
+      <span class="home-cta__eyebrow"><i class="fas fa-compass me-2"></i>Start Your Journey</span>
+      <h2>Ready to Plan Your Next <span class="home-cta__accent">Adventure?</span></h2>
+      <p>Explore destinations, discover travel packages and create your next journey with TravelMind-AI.</p>
+      <div class="home-cta__actions">
+        <a href="/ai-planner.html" class="home-cta__btn home-cta__btn--primary"><i class="fas fa-magic me-2"></i>Plan My Trip<i class="fas fa-arrow-right ms-2 home-cta__btn-arrow"></i></a>
+        <a href="/destinations.html" class="home-cta__btn home-cta__btn--ghost"><i class="fas fa-map-marker-alt me-2"></i>Explore Destinations</a>
+      </div>
     </div>
   </div>
-</div></section>
+</main>
 
-<section class="section budget-promo"><div class="container">
-  <div class="row align-items-center">
-    <div class="col-md-6"><img src="/images/states/rajasthan.jpg" class="img-fluid rounded" alt="Budget calculator"></div>
-    <div class="col-md-6 promo-panel">
-      <small>SMART TRIP BUDGET CALCULATOR</small>
-      <h2>Know Your Trip Cost Before You Go</h2>
-      <p>Estimate your travel expenses and plan your journey according to your budget.</p>
-      <ul><li>Travel expense estimation</li><li>Transport cost estimation where supported</li><li>Accommodation estimation where supported</li><li>Food and activity expenses where supported</li></ul>
-      <a href="budget-calculator.html" class="btn btn-primary">Open Budget Calculator</a>
+<footer class="tm-footer tm-site-footer">
+  <div class="tm-footer-main tm-footer-main--centered">
+    <nav class="tm-footer-nav--left" aria-label="Footer">
+      <h6 class="tm-footer-heading">Explore</h6>
+      <ul class="tm-footer-links">
+        <li><a href="/destinations.html"><i class="fas fa-map-marker-alt"></i>Destinations</a></li>
+        <li><a href="/packages.html"><i class="fas fa-box"></i>Packages</a></li>
+        <li><a href="/ai-planner.html"><i class="fas fa-brain"></i>AI Planner</a></li>
+        <li><a href="/budget-calculator.html"><i class="fas fa-calculator"></i>Budget Calculator</a></li>
+      </ul>
+    </nav>
+    <div class="tm-footer-brand-block">
+      <a class="tm-footer-brand" href="/index.html"><i class="fas fa-compass"></i> TravelMind AI</a>
+      <p class="tm-footer-text">Plan smarter. Travel better. AI-powered itineraries, smart budgets and handpicked destinations for every kind of traveler.</p>
+      <div class="tm-social-links tm-footer-social">
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div class="tm-footer-contact--right">
+      <h6 class="tm-footer-heading">Contact Us</h6>
+      <div class="tm-footer-contact-row">
+        <a href="mailto:support@travelmind.ai"><i class="fas fa-envelope"></i>support@travelmind.ai</a>
+        <a href="tel:+919876543210"><i class="fas fa-phone"></i>+91 98765 43210</a>
+        <span><i class="fas fa-map-marker-alt"></i>Bengaluru, India</span>
+      </div>
     </div>
   </div>
-</div></section>
+  <hr class="tm-footer-divider">
+  <div class="tm-footer-bottom">
+    <p class="tm-footer-copy">&copy; 2026 TravelMind AI. All rights reserved.</p>
+    <p class="tm-footer-copy">Plan Smarter. Travel Better.</p>
+  </div>
+</footer>
 
-<section class="section cta-section"><div class="container text-center">
-  <h2>Ready to Plan Your Next Adventure?</h2>
-  <p>Explore destinations, discover travel packages and create your next journey with TravelMind-AI.</p>
-  <a href="ai-planner.html" class="btn btn-primary">Plan My Trip</a>
-  <a href="destinations.html" class="btn btn-outline-primary">Explore Destinations</a>
-</div></section>
-
-<footer class="tm-footer"><div class="container text-center">
-  <p><strong>TravelMind AI</strong></p>
-  <p>Plan smarter. Travel better. AI-powered itineraries, smart budgets and handpicked destinations for every kind of traveler.</p>
-  <p>support@travelmind.ai</p>
-  <p>+91 98765 43210</p>
-  <p>Bengaluru, India</p>
-  <p class="copyright">© 2026 TravelMind AI. All rights reserved.</p>
-  <p>Plan Smarter. Travel Better.</p>
-</div></footer>
-
-<script src="js/home.js"></script>
+<script src="/js/intro.js"></script>
+<script src="/js/destination-images.js"></script>
+<script src="/js/home.js"></script>
 <script>
-  document.getElementById('year').textContent = new Date().getFullYear();
   const toggle = document.getElementById('tmNavToggle');
-  const menu = document.getElementById('tmNavMenu');
+  const menu = document.getElementById('tmNavLinks');
   if (toggle) toggle.addEventListener('click', ()=> menu.classList.toggle('open'));
   const inp = document.getElementById('heroSearchInput');
   const btn = document.getElementById('heroSearchBtn');
-  if (btn) btn.addEventListener('click', ()=> { const q=inp.value.trim(); if(q) window.location.href='destinations.html?search='+encodeURIComponent(q); });
+  if (btn) btn.addEventListener('click', ()=> { const q=inp.value.trim(); if(q) window.location.href='/destinations.html?search='+encodeURIComponent(q); });
+  const loginItem = document.getElementById('tmNavLoginItem');
+  const registerItem = document.getElementById('tmNavRegisterItem');
+  const dashboardItem = document.getElementById('tmNavDashboardItem');
+  const navDashboard = document.getElementById('navDashboard');
+  const userMenu = document.getElementById('tmUserMenu');
+  const tmUserBtn = document.getElementById('tmUserBtn');
+  const tmUserDropdown = document.getElementById('tmUserDropdown');
+  const tmUserName = document.getElementById('tmUserName');
+  const tmLogoutBtn = document.getElementById('tmLogoutBtn');
+
+  if (localStorage.getItem('token')) {
+    if (loginItem) loginItem.style.display = 'none';
+    if (registerItem) registerItem.style.display = 'none';
+    if (dashboardItem) dashboardItem.style.display = 'flex';
+    if (navDashboard) navDashboard.style.display = 'flex';
+    if (userMenu) userMenu.style.display = 'block';
+    const user = Auth.getCurrentUser();
+    if (user && tmUserName) tmUserName.textContent = user.name?.split(' ')[0] || 'User';
+  }
+
+  if (tmLogoutBtn) {
+    tmLogoutBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      Auth.logout();
+    });
+  }
+
+  if (tmUserBtn && tmUserDropdown) {
+    tmUserBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      tmUserDropdown.classList.toggle('show');
+    });
+    document.addEventListener('click', () => {
+      tmUserDropdown.classList.remove('show');
+    });
+  }
 </script>
-</body>
+<script src="/js/common-nav.js"></script></body>
 </html>
+

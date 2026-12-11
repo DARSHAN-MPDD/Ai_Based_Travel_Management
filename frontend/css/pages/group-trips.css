@@ -1,0 +1,562 @@
+/*
+ * TravelMind AI - Group Trips Page Styles (Clean Light Style)
+ */
+
+.tm-style-clean .tm-group-trips {
+  min-height: 100vh;
+}
+
+.tm-style-clean .tm-group-trips-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--tm-z-sticky);
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+  padding: var(--tm-space-4) var(--tm-space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--tm-space-4);
+  flex-wrap: wrap;
+}
+
+.tm-style-clean .tm-group-trips-title {
+  font-size: var(--tm-text-xl);
+  font-weight: var(--tm-font-weight-bold);
+  color: var(--text);
+  margin: 0;
+}
+
+.tm-style-clean .tm-group-trips-main {
+  padding: var(--tm-space-6);
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: var(--tm-space-6);
+}
+
+@media (max-width: 992px) {
+  .tm-style-clean .tm-group-trips-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Create trip form */
+.tm-style-clean .tm-create-trip {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  padding: var(--tm-space-6);
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+}
+
+.tm-style-clean .tm-create-trip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--tm-space-6);
+  padding-bottom: var(--tm-space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.tm-style-clean .tm-create-trip-header h2 {
+  font-size: var(--tm-text-lg);
+  font-weight: var(--tm-font-weight-semibold);
+  color: var(--text);
+  margin: 0;
+}
+
+.tm-style-clean .tm-form-group {
+  margin-bottom: var(--tm-space-5);
+}
+
+.tm-style-clean .tm-form-label {
+  display: block;
+  font-size: var(--tm-text-sm);
+  font-weight: var(--tm-font-weight-medium);
+  color: var(--text);
+  margin-bottom: var(--tm-space-2);
+}
+
+.tm-style-clean .tm-form-control,
+.tm-style-clean .tm-select,
+.tm-style-clean .tm-textarea {
+  width: 100%;
+  padding: var(--tm-space-3) var(--tm-space-4);
+  font-size: var(--tm-text-base);
+  font-family: var(--tm-font-sans);
+  color: var(--text);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color var(--tm-transition-fast), box-shadow var(--tm-transition-fast);
+}
+
+.tm-style-clean .tm-form-control:focus,
+.tm-style-clean .tm-select:focus,
+.tm-style-clean .tm-textarea:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 15%, transparent);
+}
+
+.tm-style-clean .tm-textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.tm-style-clean .tm-form-row {
+  display: grid;
+  gap: var(--tm-space-4);
+}
+
+.tm-style-clean .tm-form-row--2 { grid-template-columns: repeat(2, 1fr); }
+.tm-style-clean .tm-form-row--3 { grid-template-columns: repeat(3, 1fr); }
+
+@media (max-width: 768px) {
+  .tm-style-clean .tm-form-row--2,
+  .tm-style-clean .tm-form-row--3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tm-style-clean .tm-date-range {
+  display: flex;
+  gap: var(--tm-space-2);
+  align-items: center;
+}
+
+.tm-style-clean .tm-date-range .tm-form-control {
+  flex: 1;
+}
+
+.tm-style-clean .tm-date-separator {
+  color: var(--text-muted);
+}
+
+.tm-style-clean .tm-member-input {
+  display: flex;
+  gap: var(--tm-space-2);
+}
+
+.tm-style-clean .tm-member-input .tm-form-control {
+  flex: 1;
+}
+
+.tm-style-clean .tm-member-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tm-space-2);
+  margin-top: var(--tm-space-3);
+  min-height: 40px;
+}
+
+.tm-style-clean .tm-member-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tm-space-1);
+  padding: var(--tm-space-1) var(--tm-space-3);
+  background: var(--info-soft);
+  color: var(--info-text);
+  border-radius: var(--radius-full);
+  font-size: var(--tm-text-sm);
+}
+
+.tm-style-clean .tm-member-chip button {
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  transition: background var(--tm-transition-fast);
+}
+
+.tm-style-clean .tm-member-chip button:hover {
+  background: var(--info-text);
+  color: var(--text-light);
+}
+
+.tm-style-clean .tm-budget-range {
+  display: flex;
+  align-items: center;
+  gap: var(--tm-space-2);
+}
+
+.tm-style-clean .tm-budget-range .tm-form-control {
+  width: 120px;
+}
+
+.tm-style-clean .tm-budget-separator {
+  color: var(--text-muted);
+}
+
+.tm-style-clean .tm-form-actions {
+  display: flex;
+  gap: var(--tm-space-3);
+  justify-content: flex-end;
+  padding-top: var(--tm-space-6);
+  border-top: 1px solid var(--border);
+  margin-top: var(--tm-space-6);
+}
+
+/* Trips list */
+.tm-style-clean .tm-trips-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tm-space-4);
+}
+
+.tm-style-clean .tm-trip-card {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: all var(--tm-transition);
+}
+
+.tm-style-clean .tm-trip-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-hover);
+}
+
+.tm-style-clean .tm-trip-header {
+  display: flex;
+  gap: var(--tm-space-4);
+  padding: var(--tm-space-5);
+}
+
+.tm-style-clean .tm-trip-media {
+  position: relative;
+  width: 160px;
+  height: 120px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--border);
+}
+
+.tm-style-clean .tm-trip-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tm-style-clean .tm-trip-status {
+  position: absolute;
+  top: var(--tm-space-2);
+  left: var(--tm-space-2);
+  padding: var(--tm-space-1) var(--tm-space-2);
+  border-radius: var(--radius-full);
+  font-size: var(--tm-text-xs);
+  font-weight: var(--tm-font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tm-style-clean .tm-trip-status--planning {
+  background: var(--warning);
+  color: var(--text);
+}
+
+.tm-style-clean .tm-trip-status--confirmed {
+  background: var(--primary);
+  color: var(--text-light);
+}
+
+.tm-style-clean .tm-trip-status--ongoing {
+  background: var(--success);
+  color: var(--text-light);
+}
+
+.tm-style-clean .tm-trip-status--completed {
+  background: var(--secondary);
+  color: var(--text-light);
+}
+
+.tm-style-clean .tm-trip-status--cancelled {
+  background: var(--error);
+  color: var(--text-light);
+}
+
+.tm-style-clean .tm-trip-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.tm-style-clean .tm-trip-title {
+  font-size: var(--tm-text-lg);
+  font-weight: var(--tm-font-weight-bold);
+  color: var(--text);
+  margin: 0 0 var(--tm-space-1);
+}
+
+.tm-style-clean .tm-trip-destination {
+  color: var(--text-secondary);
+  margin: 0 0 var(--tm-space-2);
+}
+
+.tm-style-clean .tm-trip-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tm-space-4);
+  font-size: var(--tm-text-sm);
+  color: var(--text-secondary);
+}
+
+.tm-style-clean .tm-trip-meta span {
+  display: flex;
+  align-items: center;
+  gap: var(--tm-space-1);
+}
+
+.tm-style-clean .tm-trip-meta i {
+  color: var(--primary);
+}
+
+.tm-style-clean .tm-trip-progress {
+  text-align: right;
+  padding: var(--tm-space-5) var(--tm-space-5) 0;
+}
+
+.tm-style-clean .tm-progress-bar {
+  width: 100%;
+  height: 6px;
+  background: var(--border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: var(--tm-space-2);
+}
+
+.tm-style-clean .tm-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+  border-radius: var(--radius-full);
+  transition: width var(--tm-transition-slow);
+}
+
+.tm-style-clean .tm-progress-text {
+  font-size: var(--tm-text-sm);
+  color: var(--text-secondary);
+}
+
+.tm-style-clean .tm-trip-actions {
+  display: flex;
+  gap: var(--tm-space-2);
+  padding: var(--tm-space-4) var(--tm-space-5);
+  border-top: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.tm-style-clean .tm-trip-actions .tm-btn {
+  flex: 1;
+  justify-content: center;
+}
+
+.tm-style-clean .tm-trip-details {
+  padding: var(--tm-space-5);
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.tm-style-clean .tm-trip-description {
+  color: var(--text-secondary);
+  margin: 0 0 var(--tm-space-4);
+  line-height: 1.6;
+}
+
+.tm-style-clean .tm-trip-members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tm-space-2);
+}
+
+.tm-style-clean .tm-member-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: var(--primary);
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--tm-font-weight-semibold);
+  font-size: var(--tm-text-sm);
+  border: 2px solid var(--bg);
+  margin-left: -8px;
+}
+
+.tm-style-clean .tm-member-avatar:first-child {
+  margin-left: 0;
+}
+
+.tm-style-clean .tm-member-avatar.more {
+  background: var(--text-muted);
+}
+
+/* Empty state */
+.tm-style-clean .tm-empty-state {
+  text-align: center;
+  padding: var(--tm-space-16);
+  color: var(--text-secondary);
+}
+
+.tm-style-clean .tm-empty-icon {
+  font-size: 4rem;
+  color: var(--text-muted);
+  margin-bottom: var(--tm-space-4);
+}
+
+.tm-style-clean .tm-empty-state h3 {
+  color: var(--text);
+  margin-bottom: var(--tm-space-2);
+}
+
+.tm-style-clean .tm-empty-state p {
+  margin-bottom: var(--tm-space-6);
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Trip detail modal */
+.tm-style-clean .tm-trip-detail-modal .tm-modal {
+  max-width: 700px;
+}
+
+.tm-style-clean .tm-trip-detail-header {
+  display: flex;
+  gap: var(--tm-space-4);
+  padding: var(--tm-space-5);
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+}
+
+.tm-style-clean .tm-trip-detail-media {
+  width: 120px;
+  height: 90px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--border);
+}
+
+.tm-style-clean .tm-trip-detail-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tm-style-clean .tm-trip-detail-info {
+  flex: 1;
+}
+
+.tm-style-clean .tm-trip-detail-body {
+  padding: var(--tm-space-5);
+}
+
+.tm-style-clean .tm-detail-section {
+  margin-bottom: var(--tm-space-6);
+}
+
+.tm-style-clean .tm-detail-section-title {
+  font-size: var(--tm-text-sm);
+  font-weight: var(--tm-font-weight-semibold);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--tm-space-3);
+}
+
+.tm-style-clean .tm-member-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--tm-space-3);
+}
+
+.tm-style-clean .tm-detail-member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--tm-space-2);
+  padding: var(--tm-space-3);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.tm-style-clean .tm-detail-member-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  background: var(--primary);
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--tm-font-weight-bold);
+  font-size: var(--tm-text-lg);
+}
+
+.tm-style-clean .tm-detail-member-name {
+  font-weight: var(--tm-font-weight-medium);
+  color: var(--text);
+  font-size: var(--tm-text-sm);
+}
+
+.tm-style-clean .tm-detail-member-role {
+  font-size: var(--tm-text-xs);
+  color: var(--text-secondary);
+  text-transform: capitalize;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .tm-style-clean .tm-group-trips-header {
+    padding: var(--tm-space-3) var(--tm-space-4);
+  }
+
+  .tm-style-clean .tm-group-trips-main {
+    padding: var(--tm-space-4);
+  }
+
+  .tm-style-clean .tm-create-trip {
+    position: static;
+    margin-bottom: var(--tm-space-4);
+  }
+
+  .tm-style-clean .tm-trip-header {
+    flex-direction: column;
+  }
+
+  .tm-style-clean .tm-trip-media {
+    width: 100%;
+    height: 200px;
+  }
+
+  .tm-style-clean .tm-trip-progress {
+    text-align: left;
+    padding: 0 var(--tm-space-5);
+  }
+
+  .tm-style-clean .tm-trip-actions {
+    flex-wrap: wrap;
+  }
+
+  .tm-style-clean .tm-trip-actions .tm-btn {
+    flex: 1 1 calc(50% - var(--tm-space-1));
+  }
+
+  .tm-style-clean .tm-member-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

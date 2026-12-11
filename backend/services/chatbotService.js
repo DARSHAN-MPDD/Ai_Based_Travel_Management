@@ -340,7 +340,7 @@ async function getDestinationDetails(name) {
 async function searchPackages(criteria) {
   const { destinationName, budget } = criteria;
   const params = [];
-  const conditions = ['tp.is_active = TRUE'];
+  const conditions = ['(tp.is_active = TRUE OR tp.is_active = 1 OR tp.is_active IS NULL)'];
 
   if (destinationName) {
     conditions.push(`(LOWER(d.name) LIKE ? OR LOWER(d.location) LIKE ?)`);
@@ -359,7 +359,7 @@ async function searchPackages(criteria) {
      FROM travel_packages tp
      JOIN destinations d ON tp.destination_id = d.id
      WHERE ${conditions.join(' AND ')}
-     ORDER BY tp.price_per_person ASC
+     ORDER BY tp.price_per_person IS NULL, tp.price_per_person ASC
      LIMIT 10`,
     params
   );

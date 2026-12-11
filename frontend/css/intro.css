@@ -1,5 +1,5 @@
 html {
-  background: var(--color-primary);
+  background: #05070d;
 }
 
 html.tm-intro-done .tm-intro {
@@ -11,14 +11,13 @@ html.tm-intro-done .tm-intro {
   inset: 0;
   z-index: 2000;
   overflow: hidden;
-  background: var(--color-primary);
+  background: #05070d;
   color: #fff;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   isolation: isolate;
   transition: opacity 1.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.4s ease;
 }
 
-/* Cinematic exit: scene pushes in + blurs while the whole overlay fades */
 .tm-intro.is-leaving {
   opacity: 0;
   visibility: hidden;
@@ -74,7 +73,7 @@ html.tm-intro-done .tm-intro {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(198, 139, 84, 0.12), rgba(21, 61, 50, 0.12));
+  background: linear-gradient(180deg, rgba(255, 166, 77, 0.12), rgba(27, 67, 50, 0.12));
   mix-blend-mode: soft-light;
 }
 
@@ -119,18 +118,17 @@ html.tm-intro-done .tm-intro {
   pointer-events: none;
 }
 
-/* Brand mark: compass draws + rotates in */
 .tm-intro__brand-mark {
   display: grid;
   place-items: center;
   width: clamp(56px, 7vw, 84px);
   height: clamp(56px, 7vw, 84px);
   margin-bottom: 1.6rem;
-  border: 1px solid rgba(198, 139, 84, 0.65);
+  border: 1px solid rgba(232, 196, 138, 0.65);
   border-radius: 50%;
-  background: rgba(21, 61, 50, 0.28);
-  box-shadow: 0 0 40px rgba(198, 139, 84, 0.25), inset 0 0 24px rgba(198, 139, 84, 0.12);
-  color: var(--color-accent-light);
+  background: rgba(5, 7, 13, 0.28);
+  box-shadow: 0 0 40px rgba(232, 196, 138, 0.25), inset 0 0 24px rgba(232, 196, 138, 0.12);
+  color: #e8c48a;
   backdrop-filter: blur(6px);
   opacity: 0;
   transform: scale(0.4) rotate(-90deg);
@@ -150,7 +148,6 @@ html.tm-intro-done .tm-intro {
   height: 42%;
 }
 
-/* Title: clip-reveal rise with blur */
 .tm-intro__title {
   margin: 0;
   font-family: 'Sora', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -174,9 +171,8 @@ html.tm-intro-done .tm-intro {
   filter: blur(0);
 }
 
-/* "AI" gold gradient with shimmer sweep */
 .tm-intro__title span {
-  background: linear-gradient(100deg, var(--color-accent) 0%, var(--color-accent-light) 30%, var(--color-accent) 55%, var(--color-accent-dark) 80%, var(--color-accent) 100%);
+  background: linear-gradient(100deg, #e8c48a 0%, #f7e3b8 30%, #e8c48a 55%, #c9974f 80%, #e8c48a 100%);
   background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -190,7 +186,6 @@ html.tm-intro-done .tm-intro {
   100% { background-position: -80% 0; }
 }
 
-/* Tagline: letter-spacing expands + fades up */
 .tm-intro__tagline {
   margin: 1.1rem 0 0;
   color: rgba(255, 255, 255, 0.82);
@@ -213,13 +208,12 @@ html.tm-intro-done .tm-intro {
   letter-spacing: 0.28em;
 }
 
-/* Rule expands from center */
 .tm-intro__rule {
   width: 0;
   height: 1px;
   margin-top: 1.8rem;
-  background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
-  box-shadow: 0 0 10px rgba(198, 139, 84, 0.4);
+  background: linear-gradient(90deg, transparent, #e8c48a, transparent);
+  box-shadow: 0 0 10px rgba(232, 196, 138, 0.4);
   transition: width 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.75s;
 }
 
@@ -241,8 +235,8 @@ html.tm-intro-done .tm-intro {
   display: block;
   width: 0;
   height: 100%;
-  background: linear-gradient(90deg, rgba(198, 139, 84, 0.2), var(--color-accent));
-  box-shadow: 0 0 12px rgba(198, 139, 84, 0.5);
+  background: linear-gradient(90deg, rgba(232, 196, 138, 0.2), #e8c48a);
+  box-shadow: 0 0 12px rgba(232, 196, 138, 0.5);
   transition: width 0.2s linear;
 }
 

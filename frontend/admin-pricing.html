@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Package Pricing - TravelMind AI</title>
+  <link rel="icon" href="data:,">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="/css/design-system.css" rel="stylesheet">
+  <link href="/css/components.css" rel="stylesheet">
+  <link href="/css/layout.css" rel="stylesheet">
+  <link href="/css/pages/admin-management.css" rel="stylesheet">
+</head>
+<body class="tm-style-dark tm-admin-management">
+<header class="tm-admin-header">
+  <div>
+    <h1 class="tm-admin-title">Package Pricing Management</h1>
+    <p class="text-muted" style="margin:0;font-size:var(--tm-text-sm);">Manage pricing components for all active packages.</p>
+  </div>
+  <a href="/dashboard.html" class="tm-btn tm-btn--ghost tm-btn--sm"><i class="fas fa-arrow-left me-1"></i> Back to Dashboard</a>
+</header>
+
+<main class="tm-admin-main">
+  <aside class="tm-admin-sidebar">
+    <div class="tm-admin-nav">
+      <div class="tm-nav-section">
+        <a class="tm-nav-link" href="/dashboard.html"><i class="fas fa-tachometer-alt"></i>Dashboard</a>
+        <a class="tm-nav-link active" href="/admin-pricing.html"><i class="fas fa-rupee-sign"></i>Package Pricing</a>
+        <a class="tm-nav-link" href="/packages.html"><i class="fas fa-box"></i>Packages</a>
+        <a class="tm-nav-link" href="/my-bookings.html"><i class="fas fa-ticket-alt"></i>Bookings</a>
+      </div>
+      <div class="tm-nav-section">
+        <div class="tm-nav-section-title">Account</div>
+        <a class="tm-nav-link" href="#"><i class="fas fa-user"></i>Profile</a>
+        <a class="tm-nav-link" href="#"><i class="fas fa-sign-out-alt"></i>Logout</a>
+      </div>
+    </div>
+  </aside>
+
+  <section class="tm-management-content">
+    <div class="tm-management-header">
+      <h2 class="tm-management-title">All Active Packages</h2>
+    </div>
+
+    <div class="tm-alert tm-alert--soft tm-alert--info" role="alert" style="margin-bottom:var(--tm-space-6);display:flex;align-items:center;gap:var(--tm-space-3);">
+      <i class="fas fa-info-circle" style="color:var(--tm-info);"></i>
+      <span style="color:var(--tm-text);"><strong>Pricing Disclaimer:</strong> All prices marked as <span class="tm-badge tm-badge--warning">Estimated</span> require supplier confirmation. Do not present estimates as confirmed prices.</span>
+    </div>
+
+    <div class="tm-table-card">
+      <div class="tm-table-wrapper">
+        <table class="tm-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Package Name</th>
+              <th>Destination</th>
+              <th>Category</th>
+              <th>Duration</th>
+              <th>Base Price</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="packagesTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tm-table-card" id="editCard" style="display:none;">
+      <div class="tm-management-header">
+        <h2 class="tm-management-title" id="editCardTitle">Edit Pricing</h2>
+        <button class="tm-btn tm-btn--outline tm-btn--sm" id="btnCloseEdit"><i class="fas fa-times"></i> Close</button>
+      </div>
+      <div class="tm-table-wrapper">
+        <form id="editPricingForm">
+          <input type="hidden" id="editComponentId">
+          <input type="hidden" id="editPackageId">
+
+          <div class="tm-form-row tm-form-row--2">
+            <div class="tm-form-group">
+              <label class="tm-form-label">Component</label>
+              <select class="tm-form-control tm-select" id="editExpenseCategory" disabled>
+                <option value="accommodation">Accommodation</option>
+                <option value="food">Food</option>
+                <option value="local_transport">Local Transport</option>
+                <option value="sightseeing">Sightseeing</option>
+                <option value="other_expenses">Other Expenses</option>
+                <option value="taxes">Taxes</option>
+              </select>
+            </div>
+            <div class="tm-form-group">
+              <label class="tm-form-label">Amount (₹)</label>
+              <input type="number" class="tm-form-control" id="editAmount" step="0.01" min="0">
+            </div>
+          </div>
+          <div class="tm-form-row tm-form-row--2">
+            <div class="tm-form-group">
+              <label class="tm-form-label">Status</label>
+              <select class="tm-form-control tm-select" id="editIsEstimate">
+                <option value="1">Estimated – confirmation required</option>
+                <option value="0">Verified</option>
+              </select>
+            </div>
+            <div class="tm-form-group">
+              <label class="tm-form-label">Valid From</label>
+              <input type="date" class="tm-form-control" id="editValidFrom">
+            </div>
+          </div>
+          <div class="tm-form-row tm-form-row--2">
+            <div class="tm-form-group">
+              <label class="tm-form-label">Valid To</label>
+              <input type="date" class="tm-form-control" id="editValidTo">
+            </div>
+            <div class="tm-form-group">
+              <label class="tm-form-label">Notes / Source</label>
+              <textarea class="tm-form-control" id="editNotes" rows="3" placeholder="Pricing source, verification notes..."></textarea>
+            </div>
+          </div>
+          <div class="tm-form-actions">
+            <button type="submit" class="tm-btn tm-btn--primary">Save Changes</button>
+            <button type="button" class="tm-btn tm-btn--outline tm-btn--secondary" id="btnCancelEdit">Cancel</button>
+            <button type="button" class="tm-btn tm-btn--outline text-danger" id="btnVerifyPkg"><i class="fas fa-check-circle"></i> Mark Package Verified</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/admin-pricing.js"></script>
+<script src="/js/common-nav.js"></script></body>
+</html>
+

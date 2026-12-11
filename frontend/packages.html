@@ -3,125 +3,95 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Travel Packages - TravelMind AI</title>
+  <title>Travel Packages - TravelMind AI</title>
   <link rel="icon" href="data:,">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
-  <link href="css/style.css" rel="stylesheet">
-  <link href="css/page-effects.css" rel="stylesheet">
-  <style>
-    .package-carousel { background: #1e3a5f; }
-    .package-carousel .carousel-item,
-    .package-slide-img { height: 200px; }
-    .package-slide-img { width: 100%; object-fit: cover; display: block; }
-    .package-carousel .carousel-indicators {
-      margin: 0 auto 10px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(20, 43, 74, 0.45);
-      width: fit-content;
-      left: 50%;
-      right: auto;
-      bottom: 10px;
-      transform: translateX(-50%);
-      z-index: 3;
-    }
-    .package-carousel .carousel-indicators [data-bs-target] {
-      width: 8px; height: 8px; border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.7);
-      background-color: rgba(255,255,255,0.55);
-      margin: 0 2px;
-    }
-    .package-carousel .carousel-indicators .active {
-      background-color: #FF9F43;
-      border-color: #FF9F43;
-    }
-    .package-carousel .carousel-control-prev,
-    .package-carousel .carousel-control-next { width: 12%; opacity: 0.9; }
-    .package-carousel .carousel-control-prev-icon,
-    .package-carousel .carousel-control-next-icon {
-      background-color: rgba(20, 43, 74, 0.55);
-      border-radius: 50%;
-      width: 36px; height: 36px;
-      background-size: 55% 55%;
-      padding: 9px;
-    }
-    .package-carousel .carousel-control-prev:hover,
-    .package-carousel .carousel-control-next:hover { opacity: 1; }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="/css/design-system.css" rel="stylesheet">
+  <link href="/css/components.css" rel="stylesheet">
+  <link href="/css/layout.css" rel="stylesheet">
+  <link href="/css/pages/packages.css" rel="stylesheet">
 </head>
-<body>
-  <header class="tm-header">
-    <nav class="tm-nav">
-      <div class="tm-nav-container">
-        <a class="tm-logo" href="index.html">
-          <i class="fas fa-compass me-2"></i>TravelMind AI
-        </a>
-        <button class="tm-nav-toggle" type="button" aria-label="Toggle navigation" id="tmNavToggle">
-          <span class="tm-nav-toggle-bar"></span>
-          <span class="tm-nav-toggle-bar"></span>
-          <span class="tm-nav-toggle-bar"></span>
+<body class="tm-style-clean tm-page">
+<header class="tm-header">
+  <nav class="tm-nav">
+    <div class="tm-nav-container">
+      <a class="tm-logo" href="/index.html"><i class="fas fa-compass"></i>TravelMind AI</a>
+      <button class="tm-nav-toggle" type="button" aria-label="Toggle navigation" id="tmNavToggle"><span class="tm-nav-toggle-bar"></span><span class="tm-nav-toggle-bar"></span><span class="tm-nav-toggle-bar"></span></button>
+      <ul class="tm-nav-links" id="tmNavLinks">
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/index.html">Home</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/destinations.html">Destinations</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link active" href="/packages.html">Packages</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/ai-planner.html">AI Planner</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link tm-nav-cta" href="/dashboard.html">Dashboard</a></li>
+        <li class="tm-nav-item" id="tmNavLoginItem"><a class="tm-nav-link" href="/login.html" id="navLogin">Login</a></li>
+        <li class="tm-nav-item" id="tmNavRegisterItem"><a class="tm-nav-link" href="/register.html" id="navRegister">Register</a></li>
+        <li class="tm-nav-item" id="tmNavDashboardItem" style="display:none;"><a class="tm-nav-link" href="/dashboard.html" id="navDashboard">Dashboard</a></li>
+      </ul>
+      <div class="tm-user-menu" id="tmUserMenu" style="display:none;">
+        <button class="tm-user-btn" type="button" id="tmUserBtn" aria-expanded="false" aria-label="User menu">
+          <span id="tmUserName">User</span>
+          <i class="fas fa-chevron-down ms-1"></i>
         </button>
-        <ul class="tm-nav-links" id="tmNavLinks">
-          <li class="tm-nav-item"><a class="tm-nav-link" href="index.html">Home</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="destinations.html">Destinations</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link active" href="packages.html">Packages</a></li>
-<li class="tm-nav-item"><a class="tm-nav-link" href="ai-planner.html">AI Planner</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="budget-calculator.html">Budget Calculator</a></li>
-          <li class="tm-nav-item" id="tmNavLoginItem"><a class="tm-nav-link" href="login.html" id="navLogin">Login</a></li>
-          <li class="tm-nav-item" id="tmNavRegisterItem"><a class="tm-nav-link" href="register.html" id="navRegister">Register</a></li>
-          <li class="tm-nav-item" id="tmNavDashboardItem" style="display:none;"><a class="tm-nav-link tm-nav-cta" href="dashboard.html" id="navDashboard">Dashboard</a></li>
+        <ul class="tm-user-dropdown" id="tmUserDropdown">
+          <li><a class="tm-user-dropdown-item" href="/profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
+          <li><hr class="tm-user-divider"></li>
+          <li><a class="tm-user-dropdown-item text-danger" href="#" id="tmLogoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
         </ul>
-        <div class="tm-user-menu" id="tmUserMenu" style="display:none;">
-          <button class="tm-user-btn" type="button" id="tmUserBtn" aria-expanded="false" aria-label="User menu">
-            <span id="tmUserName">User</span>
-            <i class="fas fa-chevron-down ms-1"></i>
-          </button>
-          <ul class="tm-user-dropdown" id="tmUserDropdown">
-            <li><a class="tm-user-dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
-            <li><hr class="tm-user-divider"></li>
-            <li><a class="tm-user-dropdown-item text-danger" href="#" id="tmLogoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
-          </ul>
-        </div>
       </div>
-    </nav>
-  </header>
-
-  <main class="pt-5" style="padding-top: 80px;">
-    <div class="container py-4">
-      <div class="row mb-4">
-        <div class="col">
-          <nav aria-label="breadcrumb">
-            <ol class="breadcrumb">
-              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
-              <li class="breadcrumb-item active">Packages</li>
-            </ol>
-          </nav>
-          <h1 class="fw-bold">Travel Packages</h1>
-          <p class="text-muted">Pre-built packages for every budget and travel style</p>
-        </div>
-      </div>
-
-      <div id="packagesLoading" class="text-center py-5">
-        <div class="spinner-border text-primary" role="status"></div>
-        <p class="text-muted mt-2">Loading packages...</p>
-      </div>
-
-      <div id="packagesError" class="alert alert-danger d-none" role="alert"></div>
-
-      <div class="row g-4" id="packagesList"></div>
     </div>
-  </main>
+  </nav>
+</header>
+
+<main class="tm-page-main">
+  <div class="container">
+    <div class="tm-breadcrumb mb-4">
+      <a href="/index.html">Home</a>
+      <span class="tm-breadcrumb-separator">&rsaquo;</span>
+      <span>Packages</span>
+    </div>
+
+    <div class="tm-page-header mb-6">
+      <h1>Travel Packages</h1>
+      <p class="text-muted" style="margin:0;">Pre-built packages for every budget and travel style</p>
+    </div>
+
+    <div id="pkgDestBanner" class="tm-alert tm-alert--info d-none mb-6" role="status" style="justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;"></div>
+
+    <div class="tm-filter-bar tm-search-bar mb-0">
+      <div class="tm-filter-group tm-search-group">
+        <label class="tm-filter-label" for="pkgSearch"><i class="fas fa-search"></i>Search</label>
+        <div class="tm-search-wrap">
+          <i class="fas fa-search tm-search-icon" aria-hidden="true"></i>
+          <input type="search" id="pkgSearch" class="tm-form-control tm-package-search" placeholder="Search packages by name or destination" autocomplete="off">
+        </div>
+      </div>
+      <div class="tm-result-count" id="pkgResultCount"></div>
+    </div>
+
+    <div id="packagesLoading" class="tm-loading" style="display:none;">
+      <div class="tm-spinner" style="width:32px;height:32px;border-width:4px;"></div>
+      <p>Loading packages...</p>
+    </div>
+
+    <div id="packagesError" class="tm-alert tm-alert--error d-none" role="alert"></div>
+
+    <div class="tm-grid tm-grid--4" id="packagesList"></div>
+  </div>
+</main>
 
 <footer class="tm-footer">
   <div class="tm-footer-main">
-    <a class="tm-footer-brand" href="index.html"><i class="fas fa-compass"></i> TravelMind AI</a>
+    <a class="tm-footer-brand" href="/index.html"><i class="fas fa-compass"></i> TravelMind AI</a>
     <p class="tm-footer-text">Plan smarter. Travel better. AI-powered itineraries, smart budgets and handpicked destinations for every kind of traveler.</p>
     <ul class="tm-footer-links">
-      <li><a href="destinations.html"><i class="fas fa-map-marker-alt me-2"></i>Destinations</a></li>
-      <li><a href="packages.html"><i class="fas fa-box me-2"></i>Packages</a></li>
-      <li><a href="ai-planner.html"><i class="fas fa-brain me-2"></i>AI Planner</a></li>
-      <li><a href="budget-calculator.html"><i class="fas fa-calculator me-2"></i>Budget Calculator</a></li>
+      <li><a href="/destinations.html"><i class="fas fa-map-marker-alt me-2"></i>Destinations</a></li>
+      <li><a href="/packages.html"><i class="fas fa-box me-2"></i>Packages</a></li>
+      <li><a href="/ai-planner.html"><i class="fas fa-brain me-2"></i>AI Planner</a></li>
+      <li><a href="/budget-calculator.html"><i class="fas fa-calculator me-2"></i>Budget Calculator</a></li>
     </ul>
     <div class="tm-social-links tm-footer-social">
       <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
@@ -143,242 +113,286 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/destination-images.js"></script>
-  <script>
-    const API_BASE = '/api';
+<script src="/js/auth.js"></script>
+<script src="/js/destination-images.js"></script>
+<script>
+  const API_BASE = '/api';
 
-    function escapeHtml(str) {
-      if (!str) return '';
-      return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+  function escapeHtml(str) {
+    if (!str) return '';
+    return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+  }
+
+  function formatInr(amount) {
+    return '₹' + Number(amount || 0).toLocaleString('en-IN');
+  }
+
+  function parseInclusions(inclusions) {
+    if (!inclusions) return [];
+    if (Array.isArray(inclusions)) return inclusions;
+    try {
+      const parsed = JSON.parse(inclusions);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch { return []; }
+  }
+
+  async function fetchPackageImages(packageId) {
+    try {
+      const res = await fetch(`${API_BASE}/images/package/${packageId}`);
+      const j = await res.json();
+      return j.data?.images || [];
+    } catch (e) {
+      console.warn('Failed to fetch package images for', packageId, e);
+      return [];
     }
+  }
 
-    function formatInr(amount) {
-      return '₹' + Number(amount || 0).toLocaleString('en-IN');
+  function renderPackageImage(pkg, images) {
+    let chain = [];
+    // The destination's own cover photo is always the FIRST slide, so the
+    // first image is guaranteed to actually show that destination.
+    if (pkg.destination_cover) chain.push(pkg.destination_cover);
+    if (images && images.length > 0) {
+      const sorted = [...images].sort((a, b) => {
+        if (a.is_cover && !b.is_cover) return -1;
+        if (!a.is_cover && b.is_cover) return 1;
+        return (a.display_order || 0) - (b.display_order || 0);
+      });
+      sorted.forEach(img => {
+        if (img.image_url && !chain.includes(img.image_url)) chain.push(img.image_url);
+      });
     }
-
-    function parseInclusions(inclusions) {
-      if (!inclusions) return [];
-      if (Array.isArray(inclusions)) return inclusions;
-      try {
-        const parsed = JSON.parse(inclusions);
-        return Array.isArray(parsed) ? parsed : [];
-      } catch {
-        return [];
-      }
+    if (chain.length === 1 && pkg.image_url && pkg.image_url !== pkg.destination_cover) {
+      chain.push(pkg.image_url);
     }
-
-    // Shared destination image mapping (frontend/js/destination-images.js).
-    // Kept as thin wrappers so existing call sites do not need to change.
-    const DESTINATION_IMAGES = DestinationImages.getImageChain;
-    function getKey(name) { return DestinationImages.normalize(name); }
-    function getImageChain(destinationName) { return DestinationImages.getImageChain(destinationName); }
-    function getRelatedImages(destinationName) { return DestinationImages.getGalleryImages(destinationName); }
-
-    async function fetchPackageImages(packageId) {
-      try {
-        const res = await fetch(`${API_BASE}/images/package/${packageId}`);
-        const j = await res.json();
-        return j.data?.images || [];
-      } catch (e) {
-        console.warn('Failed to fetch package images for', packageId, e);
-        return [];
-      }
+    if (!chain.length && pkg.image_url) {
+      chain.push(pkg.image_url);
     }
-
-    function renderPackageImage(pkg, images) {
-      let chain = [];
-      
-      if (images && images.length > 0) {
-        // Sort: cover image first, then by display_order
-        const sorted = [...images].sort((a, b) => {
-          if (a.is_cover && !b.is_cover) return -1;
-          if (!a.is_cover && b.is_cover) return 1;
-          return (a.display_order || 0) - (b.display_order || 0);
-        });
-        chain = sorted.map(img => img.image_url).filter(Boolean);
-      }
-      
-      // Fallback to destination images if no package images
-      if (!chain.length) {
-        const destName = pkg.destination_name || 'destination';
-        chain = getImageChain(destName).filter(Boolean);
-      }
-      
-      // Final fallback to package's own image_url
-      if (!chain.length && pkg.image_url) {
-        chain.push(pkg.image_url);
-      }
-      
-      // Ultimate fallback
-      if (!chain.length) {
-        chain.push('/images/1.1.jpg');
-      }
-
-      const cid = 'pkgCarousel' + pkg.id;
-
-      const slides = chain.map((url, i) =>
-        `<div class="carousel-item${i === 0 ? ' active' : ''}">` +
-          `<img src="${escapeHtml(url)}" class="d-block w-100 package-slide-img" alt="${escapeHtml(pkg.name)} — photo ${i + 1}" loading="lazy" onerror="this.onerror=null;this.src='${escapeHtml(chain[0])}';">` +
-        `</div>`
-      ).join('');
-
-      const dots = chain.map((_, i) =>
-        `<button type="button" data-bs-target="#${cid}" data-bs-slide-to="${i}" class="${i === 0 ? 'active' : ''}" aria-label="Go to photo ${i + 1}"></button>`
-      ).join('');
-
-      const controls = chain.length > 1 ? `
-        <button class="carousel-control-prev" type="button" data-bs-target="#${cid}" data-bs-slide="prev">
-          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Previous</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#${cid}" data-bs-slide="next">
-          <span class="carousel-control-next-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Next</span>
-        </button>` : '';
-
-      return `
-        <div id="${cid}" class="carousel slide package-carousel">
-          ${chain.length > 1 ? `<div class="carousel-indicators">${dots}</div>` : ''}
-          <div class="carousel-inner">${slides}</div>
-          ${controls}
-        </div>`;
+    if (!chain.length && DestinationImages.imageNumber(pkg.destination_name || '')) {
+      chain = DestinationImages.getImageChain(pkg.destination_name || 'destination').filter(Boolean);
     }
+    if (!chain.length) {
+      chain.push('/images/1.1.jpg');
+    }
+    const cid = 'pkgCarousel' + pkg.id;
+    const slides = chain.map((url, i) =>
+      `<div class="carousel-item${i === 0 ? ' active' : ''}">` +
+        `<img src="${escapeHtml(url)}" class="d-block w-100 tm-package-img" alt="${escapeHtml(pkg.name)} photo ${i + 1}" loading="lazy" onerror="this.onerror=null;this.src='${escapeHtml(chain[0])}';">` +
+      `</div>`
+    ).join('');
+    const dots = chain.map((_, i) =>
+      `<button type="button" data-bs-target="#${cid}" data-bs-slide-to="${i}" class="${i === 0 ? 'active' : ''}" aria-label="Go to photo ${i + 1}"></button>`
+    ).join('');
+    const controls = chain.length > 1 ? `
+      <button class="carousel-control-prev" type="button" data-bs-target="#${cid}" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#${cid}" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>` : '';
+    return `
+      <div id="${cid}" class="carousel slide tm-package-carousel">
+        ${chain.length > 1 ? `<div class="carousel-indicators">${dots}</div>` : ''}
+        <div class="carousel-inner">${slides}</div>
+        ${controls}
+      </div>`;
+  }
 
-    async function loadPackages() {
-      const loading = document.getElementById('packagesLoading');
-      const errorDiv = document.getElementById('packagesError');
-      const list = document.getElementById('packagesList');
+  // The API caps each response at 50 packages, so page through every
+  // result set until pagination.total packages have been collected.
+  async function fetchAllPackages(destId) {
+    const PAGE_SIZE = 50;
+    let all = [];
+    let page = 1;
+    let totalPages = 1;
+    while (page <= totalPages) {
+      let url = `${API_BASE}/packages?limit=${PAGE_SIZE}&page=${page}&sort=name`;
+      if (destId) url += '&destinationId=' + encodeURIComponent(destId);
+      const response = await fetch(url);
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(result.message || 'Failed to load packages');
+      }
+      const batch = result.data || [];
+      all = all.concat(batch);
+      totalPages = (result.pagination && result.pagination.totalPages) || 1;
+      const total = result.pagination && typeof result.pagination.total === 'number' ? result.pagination.total : null;
+      if (batch.length === 0 || (total !== null && all.length >= total)) break;
+      page++;
+    }
+    return all;
+  }
 
-      loading.style.display = 'block';
-      errorDiv.classList.add('d-none');
+  async function loadPackages() {
+    const loading = document.getElementById('packagesLoading');
+    const errorDiv = document.getElementById('packagesError');
+    const list = document.getElementById('packagesList');
+    const countEl = document.getElementById('pkgResultCount');
 
-      try {
-        const response = await fetch(`${API_BASE}/packages?limit=50&sort=price_asc`);
-        const result = await response.json();
+    loading.style.display = 'flex';
+    errorDiv.classList.add('d-none');
+    list.innerHTML = '';
 
-        if (!response.ok) {
-          throw new Error(result.message || 'Failed to load packages');
-        }
+    try {
+      const params = new URLSearchParams(location.search);
+      const destId = params.get('destinationId');
+      const destName = params.get('destination') || '';
+      const destBanner = document.getElementById('pkgDestBanner');
 
-        const packages = result.data || [];
+      let packages = await fetchAllPackages(destId || undefined);
+      let showingForDest = false;
+      if (destId && packages.length === 0) {
+        // No packages for that destination yet: fall back to the main packages list
+        packages = await fetchAllPackages();
+      } else if (destId) {
+        showingForDest = true;
+      }
 
-        if (packages.length === 0) {
-          list.innerHTML = `
-            <div class="col-12 text-center py-5">
-              <i class="fas fa-box fa-3x text-muted mb-3"></i>
-              <p class="text-muted">No packages available</p>
-            </div>`;
-          return;
-        }
+      if (destBanner && destId) {
+        destBanner.innerHTML = showingForDest
+          ? `<span><i class="fas fa-map-marker-alt me-2"></i>Showing packages for <strong>${escapeHtml(destName || 'this destination')}</strong></span><a href="/packages.html" class="tm-btn tm-btn--ghost tm-btn--sm">View all packages</a>`
+          : `<span><i class="fas fa-info-circle me-2"></i>No packages are available for <strong>${escapeHtml(destName || 'this destination')}</strong> yet &mdash; showing all packages.</span><a href="/destinations.html" class="tm-btn tm-btn--ghost tm-btn--sm">Browse destinations</a>`;
+        destBanner.classList.remove('d-none');
+        destBanner.style.display = 'flex';
+      }
 
-        // Fetch images for all packages in parallel
-        const packageImages = await Promise.all(
-          packages.map(pkg => fetchPackageImages(pkg.id).then(images => ({ id: pkg.id, images })))
-        );
-        const imagesMap = new Map(packageImages.map(p => [p.id, p.images]));
+      // Alphabetical order by package name
+      packages.sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), undefined, { sensitivity: 'base' }));
 
-        list.innerHTML = packages.map(pkg => {
-          const inclusions = parseInclusions(pkg.inclusions);
-          const inclusionBadges = inclusions.slice(0, 4).map(i =>
-            `<span class="badge bg-light text-dark border me-1">${escapeHtml(i)}</span>`).join('');
-          const pkgImages = imagesMap.get(pkg.id) || [];
-          return `
-          <div class="col-md-6 col-lg-4">
-            <div class="card destination-card h-100">
+      countEl.textContent = `${packages.length} ${packages.length === 1 ? 'package' : 'packages'}`;
+
+      if (packages.length === 0) {
+        list.innerHTML = `
+          <div class="col-12 tm-empty">
+            <div class="tm-empty-icon"><i class="fas fa-box"></i></div>
+            <h3>No packages available</h3>
+            <p>Check back soon for new travel packages.</p>
+          </div>`;
+        return;
+      }
+
+      const packageImages = await Promise.all(
+        packages.map(pkg => fetchPackageImages(pkg.id).then(images => ({ id: pkg.id, images })))
+      );
+      const imagesMap = new Map(packageImages.map(p => [p.id, p.images]));
+
+      list.innerHTML = packages.map(pkg => {
+        const pkgImages = imagesMap.get(pkg.id) || [];
+        return `
+          <div class="tm-package-item">
+            <div class="tm-package-card h-100">
               ${renderPackageImage(pkg, pkgImages)}
-              <div class="card-body">
-                <h5 class="card-title">${escapeHtml(pkg.name)}</h5>
-                <p class="text-muted small">
-                  <i class="fas fa-map-marker-alt me-1"></i>${escapeHtml(pkg.destination_name || 'Anywhere')}
-                  &nbsp;<i class="fas fa-clock me-1"></i>${pkg.duration_days || '-'} days
-                </p>
-                <p class="card-text small text-muted">${escapeHtml((pkg.description || '').substring(0, 120))}${(pkg.description || '').length > 120 ? '...' : ''}</p>
-                ${inclusionBadges ? `<div class="mb-2">${inclusionBadges}</div>` : ''}
-                <div class="d-flex justify-content-between align-items-center mt-3">
-                  <span class="h5 mb-0 text-primary">${formatInr(pkg.price_per_person)}<small class="text-muted fs-6">/person</small></span>
-                  <a href="payments.html?package_id=${pkg.id}" class="btn btn-primary btn-sm"><i class="fas fa-calendar-check me-1"></i>Book Now</a>
+              <div class="tm-card-body tm-package-body">
+                <h5 class="tm-card-title">${escapeHtml(pkg.name)}</h5>
+                <div class="tm-card-meta">
+                  <span><i class="fas fa-map-marker-alt"></i>${escapeHtml(pkg.destination_name || 'Anywhere')}</span>
                 </div>
-                <p class="text-muted small mt-2 mb-0"><i class="fas fa-users me-1"></i>Max ${pkg.max_travelers || '-'} travelers</p>
+                <p class="tm-card-description">${escapeHtml((pkg.description || '').substring(0, 120))}${(pkg.description || '').length > 120 ? '...' : ''}</p>
+                <a href="/package-detail.html?id=${pkg.id}" class="tm-btn tm-btn--primary w-100 tm-package-btn"><i class="fas fa-calendar-check"></i>View Details</a>
               </div>
             </div>
           </div>`;
-        }).join('');
+      }).join('');
 
-        // Initialize Bootstrap carousels for dynamically rendered package images.
-        document.querySelectorAll('.package-carousel').forEach(function (el) {
-          if (window.bootstrap && bootstrap.Carousel) {
-            bootstrap.Carousel.getOrCreateInstance(el, { interval: false, ride: false, touch: true, pause: 'hover' });
-          }
-        });
-      } catch (error) {
-        console.error('Failed to load packages:', error);
-        errorDiv.textContent = error.message || 'Failed to load packages';
-        errorDiv.classList.remove('d-none');
-      } finally {
-        loading.style.display = 'none';
-      }
+      document.querySelectorAll('.tm-package-carousel').forEach(function (el) {
+        if (window.bootstrap && bootstrap.Carousel) {
+          bootstrap.Carousel.getOrCreateInstance(el, { interval: false, ride: false, touch: true, pause: 'hover' });
+        }
+      });
+
+    } catch (error) {
+      console.error('Failed to load packages:', error);
+      errorDiv.textContent = error.message || 'Failed to load packages';
+      errorDiv.classList.remove('d-none');
+    } finally {
+      loading.style.display = 'none';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const token = localStorage.getItem('token');
+    const navLogin = document.getElementById('navLogin');
+    const navRegister = document.getElementById('navRegister');
+    const navDashboard = document.getElementById('navDashboard');
+    const tmNavLoginItem = document.getElementById('tmNavLoginItem');
+    const tmNavRegisterItem = document.getElementById('tmNavRegisterItem');
+    const tmNavDashboardItem = document.getElementById('tmNavDashboardItem');
+    const tmUserMenu = document.getElementById('tmUserMenu');
+    const tmUserBtn = document.getElementById('tmUserBtn');
+    const tmUserName = document.getElementById('tmUserName');
+    const tmUserDropdown = document.getElementById('tmUserDropdown');
+    const tmLogoutBtn = document.getElementById('tmLogoutBtn');
+
+    if (token) {
+      if (navLogin) navLogin.style.display = 'none';
+      if (navRegister) navRegister.style.display = 'none';
+      if (navDashboard) navDashboard.style.display = 'flex';
+      if (tmNavLoginItem) tmNavLoginItem.style.display = 'none';
+      if (tmNavRegisterItem) tmNavRegisterItem.style.display = 'none';
+      if (tmNavDashboardItem) tmNavDashboardItem.style.display = 'flex';
+      if (tmUserMenu) tmUserMenu.style.display = 'block';
+      const user = Auth.getCurrentUser();
+      if (user && tmUserName) tmUserName.textContent = user.name?.split(' ')[0] || 'User';
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      const token = localStorage.getItem('token');
-      const navLogin = document.getElementById('navLogin');
-      const navRegister = document.getElementById('navRegister');
-      const navDashboard = document.getElementById('navDashboard');
-      const tmNavLoginItem = document.getElementById('tmNavLoginItem');
-      const tmNavRegisterItem = document.getElementById('tmNavRegisterItem');
-      const tmNavDashboardItem = document.getElementById('tmNavDashboardItem');
-      const tmUserMenu = document.getElementById('tmUserMenu');
-      const tmUserBtn = document.getElementById('tmUserBtn');
-      const tmUserName = document.getElementById('tmUserName');
-      const tmUserDropdown = document.getElementById('tmUserDropdown');
-      const tmLogoutBtn = document.getElementById('tmLogoutBtn');
+    if (tmLogoutBtn) {
+      tmLogoutBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        Auth.logout();
+      });
+    }
 
-      if (token) {
-        if (navLogin) navLogin.style.display = 'none';
-        if (navRegister) navRegister.style.display = 'none';
-        if (navDashboard) navDashboard.style.display = 'flex';
-        if (tmNavLoginItem) tmNavLoginItem.style.display = 'none';
-        if (tmNavRegisterItem) tmNavRegisterItem.style.display = 'none';
-        if (tmNavDashboardItem) tmNavDashboardItem.style.display = 'flex';
-        if (tmUserMenu) tmUserMenu.style.display = 'block';
-        const user = Auth.getCurrentUser();
-        if (user && tmUserName) tmUserName.textContent = user.name?.split(' ')[0] || 'User';
-      }
+    if (tmUserBtn && tmUserDropdown) {
+      tmUserBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        tmUserDropdown.classList.toggle('show');
+      });
+      document.addEventListener('click', () => {
+        tmUserDropdown.classList.remove('show');
+      });
+    }
 
-      if (tmLogoutBtn) {
-        tmLogoutBtn.addEventListener('click', (e) => {
-          e.preventDefault();
-          Auth.logout();
+    const navToggle = document.getElementById('tmNavToggle');
+    const navLinks = document.getElementById('tmNavLinks');
+    if (navToggle && navLinks) {
+      navToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+      });
+      navLinks.querySelectorAll('.tm-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('open');
         });
-      }
+      });
+    }
 
-      if (tmUserBtn && tmUserDropdown) {
-        tmUserBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          tmUserDropdown.classList.toggle('show');
-        });
-        document.addEventListener('click', () => {
-          tmUserDropdown.classList.remove('show');
-        });
-      }
+    const searchInput = document.getElementById('pkgSearch');
 
-      const navToggle = document.getElementById('tmNavToggle');
-      const navLinks = document.getElementById('tmNavLinks');
-      if (navToggle && navLinks) {
-        navToggle.addEventListener('click', () => {
-          navLinks.classList.toggle('tm-nav-links-open');
-        });
-        navLinks.querySelectorAll('.tm-nav-link').forEach(link => {
-          link.addEventListener('click', () => {
-            navLinks.classList.remove('tm-nav-links-open');
-          });
-        });
-      }
+    loadPackages();
 
-      loadPackages();
-    });
-  </script>
-  <script src="js/page-effects.js"></script>
-</body>
+    function applyFilters() {
+      const q = searchInput.value.trim().toLowerCase();
+      const cards = document.querySelectorAll('#packagesList > div');
+      let count = 0;
+      cards.forEach(card => {
+        const title = card.querySelector('.tm-card-title');
+        const meta = card.querySelector('.tm-card-meta');
+        const haystack = ((title ? title.textContent : '') + ' ' + (meta ? meta.textContent : '')).trim().toLowerCase();
+        const match = !q || haystack.includes(q);
+        if (match) {
+          card.style.display = 'block';
+          count++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      document.getElementById('pkgResultCount').textContent = `${count} ${count === 1 ? 'package' : 'packages'}`;
+    }
+
+    searchInput.addEventListener('input', applyFilters);
+  });
+</script>
+<script src="/js/common-nav.js"></script></body>
 </html>
+

@@ -8,383 +8,372 @@
   <meta name="description" content="Estimate your trip cost in seconds. Get a transparent budget breakdown for stays, food, transport and activities.">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
-  <link href="css/style.css" rel="stylesheet">
-  <link href="css/budget.css" rel="stylesheet">
-  <link href="css/page-effects.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="/css/design-system.css" rel="stylesheet">
+  <link href="/css/components.css" rel="stylesheet">
+  <link href="/css/layout.css" rel="stylesheet">
 </head>
-<body>
-  <header class="tm-header">
-    <nav class="tm-nav">
-      <div class="tm-nav-container">
-        <a class="tm-logo" href="index.html">
-          <i class="fas fa-compass me-2"></i>TravelMind AI
-        </a>
-        <button class="tm-nav-toggle" type="button" aria-label="Toggle navigation" id="tmNavToggle">
-          <span class="tm-nav-toggle-bar"></span>
-          <span class="tm-nav-toggle-bar"></span>
-          <span class="tm-nav-toggle-bar"></span>
+<body class="tm-style-clean tm-budget-calculator">
+<header class="tm-header">
+  <nav class="tm-nav">
+    <div class="tm-nav-container">
+      <a class="tm-logo" href="/index.html"><i class="fas fa-compass"></i>TravelMind AI</a>
+      <button class="tm-nav-toggle" type="button" aria-label="Toggle navigation" id="tmNavToggle"><span class="tm-nav-toggle-bar"></span><span class="tm-nav-toggle-bar"></span><span class="tm-nav-toggle-bar"></span></button>
+      <ul class="tm-nav-links" id="tmNavLinks">
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/index.html">Home</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/destinations.html">Destinations</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/packages.html">Packages</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/ai-planner.html">AI Planner</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link active" href="/budget-calculator.html">Budget Calculator</a></li>
+        <li class="tm-nav-item" id="tmNavLoginItem"><a class="tm-nav-link" href="/login.html" id="navLogin">Login</a></li>
+        <li class="tm-nav-item" id="tmNavRegisterItem"><a class="tm-nav-link" href="/register.html" id="navRegister">Register</a></li>
+        <li class="tm-nav-item" id="tmNavDashboardItem" style="display:none;"><a class="tm-nav-link tm-nav-cta" href="/dashboard.html" id="navDashboard">Dashboard</a></li>
+      </ul>
+      <div class="tm-user-menu" id="tmUserMenu" style="display:none;">
+        <button class="tm-user-btn" type="button" id="tmUserBtn" aria-expanded="false" aria-label="User menu">
+          <span id="tmUserName">User</span>
+          <i class="fas fa-chevron-down ms-1"></i>
         </button>
-        <ul class="tm-nav-links" id="tmNavLinks">
-          <li class="tm-nav-item"><a class="tm-nav-link" href="index.html">Home</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="destinations.html">Destinations</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="packages.html">Packages</a></li>
-<li class="tm-nav-item"><a class="tm-nav-link" href="ai-planner.html">AI Planner</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link active" href="budget-calculator.html">Budget Calculator</a></li>
-          <li class="tm-nav-item" id="tmNavLoginItem"><a class="tm-nav-link" href="login.html" id="navLogin">Login</a></li>
-          <li class="tm-nav-item" id="tmNavRegisterItem"><a class="tm-nav-link" href="register.html" id="navRegister">Register</a></li>
-          <li class="tm-nav-item" id="tmNavDashboardItem" style="display:none;"><a class="tm-nav-link tm-nav-cta" href="dashboard.html" id="navDashboard">Dashboard</a></li>
+        <ul class="tm-user-dropdown" id="tmUserDropdown">
+          <li><a class="tm-user-dropdown-item" href="/profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
+          <li><a class="tm-user-dropdown-item" href="/my-bookings.html"><i class="fas fa-ticket-alt me-2"></i>My Bookings</a></li>
+          <li><hr class="tm-user-divider"></li>
+          <li><a class="tm-user-dropdown-item text-danger" href="#" id="tmLogoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
         </ul>
-        <div class="tm-user-menu" id="tmUserMenu" style="display:none;">
-          <button class="tm-user-btn" type="button" id="tmUserBtn" aria-expanded="false" aria-label="User menu">
-            <span id="tmUserName">User</span>
-            <i class="fas fa-chevron-down ms-1"></i>
-          </button>
-          <ul class="tm-user-dropdown" id="tmUserDropdown">
-            <li><a class="tm-user-dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
-            <li><a class="tm-user-dropdown-item" href="my-bookings.html"><i class="fas fa-ticket-alt me-2"></i>My Bookings</a></li>
-            <li><hr class="tm-user-divider"></li>
-            <li><a class="tm-user-dropdown-item text-danger" href="#" id="tmLogoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
-          </ul>
-        </div>
       </div>
-    </nav>
-  </header>
+    </div>
+  </nav>
+</header>
 
-  <main>
-    <section class="budget-hero">
-      <div class="container">
-        <span class="tm-section-eyebrow">Smart budgeting</span>
-        <h1 class="budget-hero-title">Smart Trip Budget Calculator</h1>
-        <p class="budget-hero-text">Know your trip cost before you go. Pick a destination and travel style to get a transparent, itemized estimate in seconds.</p>
+<main class="tm-page-main">
+  <div class="container">
+    <div class="tm-breadcrumb mb-4">
+      <a href="/index.html">Home</a>
+      <span class="tm-breadcrumb-separator">&rsaquo;</span>
+      <span>Budget Calculator</span>
+    </div>
+
+    <section class="tm-section--sm">
+      <div class="tm-hero tm-section--sm" style="padding:0;">
+        <div class="tm-hero-bg"></div>
+        <div class="tm-hero-overlay" style="background:linear-gradient(180deg, rgb(16 42 67 / 0.6) 0%, rgb(16 42 67 / 0.25) 100%);"></div>
+        <div class="tm-hero-content">
+          <span class="tm-hero-kicker">Smart budgeting</span>
+          <h1 class="tm-hero-title">Smart Trip Budget Calculator</h1>
+          <p class="tm-hero-subtitle">Know your trip cost before you go. Pick a destination and travel style to get a transparent, itemized estimate in seconds.</p>
+        </div>
       </div>
     </section>
 
-    <section class="budget-layout">
-      <div class="container">
-        <div class="row g-4">
-          <!-- Form -->
-          <div class="col-lg-5">
-            <div class="budget-form-card">
-              <h2 class="budget-form-title"><i class="fas fa-sliders-h text-primary me-2"></i>Trip details</h2>
-              <form id="budgetForm">
-                <div class="budget-field">
-                  <label class="budget-label" for="destinationSelect">Destination</label>
-                  <select class="budget-select" id="destinationSelect" required>
+    <section class="tm-section">
+      <div class="row g-4">
+        <!-- Form -->
+        <div class="col-lg-5">
+          <div class="tm-card">
+            <div class="tm-card-body">
+              <h2 style="font-size:var(--tm-text-2xl);margin-bottom:var(--tm-space-4);color:var(--tm-text-dark);"><i class="fas fa-sliders-h text-primary me-2"></i>Trip details</h2>
+              <form id="budgetForm" novalidate>
+                <div class="mb-4">
+                  <label class="tm-form-label" for="destinationSelect">Destination</label>
+                  <select class="tm-form-control tm-select" id="destinationSelect" required>
                     <option value="">Loading destinations...</option>
                   </select>
                 </div>
-
-                <div class="row">
+                <div class="row g-3 mb-4">
                   <div class="col-6">
-                    <div class="budget-field">
-                      <label class="budget-label" for="travelersInput">Travelers</label>
-                      <input type="number" class="budget-input" id="travelersInput" min="1" max="20" value="2" required>
-                    </div>
+                    <label class="tm-form-label" for="travelersInput">Travelers</label>
+                    <input type="number" class="tm-form-control" id="travelersInput" min="1" max="20" value="2" required>
                   </div>
                   <div class="col-6">
-                    <div class="budget-field">
-                      <label class="budget-label" for="daysInput">Days</label>
-                      <input type="number" class="budget-input" id="daysInput" min="1" max="60" value="3" required>
-                    </div>
+                    <label class="tm-form-label" for="daysInput">Days</label>
+                    <input type="number" class="tm-form-control" id="daysInput" min="1" max="60" value="3" required>
                   </div>
                 </div>
-
-                <div class="budget-field">
-                  <span class="budget-label">Travel style</span>
-                  <div class="budget-style-group">
-                    <label class="budget-style-option">
-                      <input type="radio" name="travelStyle" value="budget">
-                      <span class="budget-style-card">
-                        <i class="fas fa-piggy-bank"></i>
-                        <span class="budget-style-name">Budget</span>
-                        <span class="budget-style-hint">Save more</span>
-                      </span>
+                <div class="mb-4">
+                  <label class="tm-form-label">Travel style</label>
+                  <div class="d-flex gap-2">
+                    <label class="tm-form-control tm-select d-flex flex-column justify-content-center align-items-center" style="border:2px solid var(--tm-border);border-radius:var(--tm-radius);min-width:90px;cursor:pointer;background:var(--tm-bg-alt);color:var(--tm-text-secondary);" for="styleBudget">
+                      <input type="radio" name="travelStyle" value="budget" id="styleBudget" class="opacity-0 position-absolute w-100 h-100 cursor-pointer m-0" style="margin:0;">
+                      <i class="fas fa-piggy-bank mb-1" style="font-size:1.25rem;color:var(--tm-text-muted);"></i>
+                      <span class="budget-style-name" style="font-size:var(--tm-text-sm);font-weight:600;">Budget</span>
+                      <span class="budget-style-hint" style="font-size:var(--tm-text-xs);">Save more</span>
                     </label>
-                    <label class="budget-style-option">
-                      <input type="radio" name="travelStyle" value="comfort" checked>
-                      <span class="budget-style-card">
-                        <i class="fas fa-hotel"></i>
-                        <span class="budget-style-name">Comfort</span>
-                        <span class="budget-style-hint">Balanced</span>
-                      </span>
+                    <label class="tm-form-control tm-select d-flex flex-column justify-content-center align-items-center" style="border:2px solid var(--tm-primary);border-radius:var(--tm-radius);min-width:90px;cursor:pointer;background:var(--tm-soft-teal);color:var(--tm-secondary);" for="styleComfort">
+                      <input type="radio" name="travelStyle" value="comfort" id="styleComfort" checked class="opacity-0 position-absolute w-100 h-100 cursor-pointer m-0" style="margin:0;">
+                      <i class="fas fa-hotel mb-1" style="font-size:1.25rem;color:var(--tm-secondary);"></i>
+                      <span class="budget-style-name" style="font-size:var(--tm-text-sm);font-weight:600;">Comfort</span>
+                      <span class="budget-style-hint" style="font-size:var(--tm-text-xs);">Balanced</span>
                     </label>
-                    <label class="budget-style-option">
-                      <input type="radio" name="travelStyle" value="luxury">
-                      <span class="budget-style-card">
-                        <i class="fas fa-crown"></i>
-                        <span class="budget-style-name">Luxury</span>
-                        <span class="budget-style-hint">Premium</span>
-                      </span>
+                    <label class="tm-form-control tm-select d-flex flex-column justify-content-center align-items-center" style="border:2px solid var(--tm-border);border-radius:var(--tm-radius);min-width:90px;cursor:pointer;background:var(--tm-bg-alt);color:var(--tm-text-secondary);" for="styleLuxury">
+                      <input type="radio" name="travelStyle" value="luxury" id="styleLuxury" class="opacity-0 position-absolute w-100 h-100 cursor-pointer m-0" style="margin:0;">
+                      <i class="fas fa-crown mb-1" style="font-size:1.25rem;color:var(--tm-text-muted);"></i>
+                      <span class="budget-style-name" style="font-size:var(--tm-text-sm);font-weight:600;">Luxury</span>
+                      <span class="budget-style-hint" style="font-size:var(--tm-text-xs);">Premium</span>
                     </label>
                   </div>
                 </div>
-
-                <button type="submit" class="budget-calc-btn"><i class="fas fa-wallet me-1"></i> Calculate Budget</button>
+                <button type="submit" class="tm-btn tm-btn--primary w-auto"><i class="fas fa-wallet me-1"></i> Calculate Budget</button>
               </form>
-              <p class="budget-note" style="margin-top: 16px;"><i class="fas fa-magic"></i><span>Want a full day-by-day plan? <a href="ai-planner.html" class="text-primary fw-semibold">Open the AI Travel Planner</a>.</span></p>
+              <p class="budget-note mt-4 d-flex align-items-start gap-2" style="font-size:var(--tm-text-sm);color:var(--tm-text-secondary);"><i class="fas fa-magic mt-0.5"></i><span>Want a full day-by-day plan? <a href="/ai-planner.html" class="text-primary fw-semibold">Open the AI Travel Planner</a>.</span></p>
             </div>
           </div>
+        </div>
 
-          <!-- Results -->
-          <div class="col-lg-7">
-            <div class="budget-results-card" id="budgetResults">
-              <div class="budget-empty">
-                <i class="fas fa-calculator"></i>
-                <p class="mb-0">Select a destination and click <strong>Calculate Budget</strong> to see your estimate.</p>
+        <!-- Results -->
+        <div class="col-lg-7">
+          <div class="tm-card" id="budgetResults">
+            <div class="tm-card-body">
+              <div class="budget-empty text-center py-6">
+                <i class="fas fa-calculator" style="font-size:2.5rem;color:var(--tm-text-muted);"></i>
+                <p class="mb-0" style="color:var(--tm-text-secondary);">Select a destination and click <strong>Calculate Budget</strong> to see your estimate.</p>
               </div>
             </div>
           </div>
         </div>
       </div>
     </section>
-  </main>
+  </div>
+</main>
 
-  <footer class="tm-footer">
-    <div class="container">
-      <div class="tm-footer-main">
-        <a class="tm-footer-brand" href="index.html"><i class="fas fa-compass"></i> TravelMind AI</a>
-        <p class="tm-footer-text">Plan smarter. Travel better. AI-powered itineraries, smart budgets and handpicked destinations for every kind of traveler.</p>
-        <ul class="tm-footer-links">
-          <li><a href="destinations.html">Destinations</a></li>
-          <li><a href="packages.html">Packages</a></li>
-          <li><a href="ai-planner.html">AI Planner</a></li>
-          <li><a href="budget-calculator.html">Budget Calculator</a></li>
-        </ul>
-        <div class="tm-social-links tm-footer-social">
-          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        </div>
-      </div>
-      <hr class="tm-footer-divider">
-      <div class="tm-footer-bottom">
-        <p class="tm-footer-copy">&copy; 2026 TravelMind AI. All rights reserved.</p>
-        <p class="tm-footer-copy">Plan Smarter. Travel Better.</p>
-      </div>
+<footer class="tm-footer">
+  <div class="tm-footer-main">
+    <a class="tm-footer-brand" href="/index.html"><i class="fas fa-compass"></i> TravelMind AI</a>
+    <p class="tm-footer-text">Plan smarter. Travel better. AI-powered itineraries, smart budgets and handpicked destinations for every kind of traveler.</p>
+    <ul class="tm-footer-links">
+      <li><a href="/destinations.html"><i class="fas fa-map-marker-alt me-2"></i>Destinations</a></li>
+      <li><a href="/packages.html"><i class="fas fa-box me-2"></i>Packages</a></li>
+      <li><a href="/ai-planner.html"><i class="fas fa-brain me-2"></i>AI Planner</a></li>
+      <li><a href="/budget-calculator.html"><i class="fas fa-calculator me-2"></i>Budget Calculator</a></li>
+    </ul>
+    <div class="tm-social-links tm-footer-social">
+      <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
     </div>
-  </footer>
+  </div>
+  <hr class="tm-footer-divider">
+  <div class="tm-footer-bottom">
+    <p class="tm-footer-copy">&copy; 2026 TravelMind AI. All rights reserved.</p>
+    <p class="tm-footer-copy">Plan Smarter. Travel Better.</p>
+  </div>
+</footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/destination-images.js"></script>
-  <script>
-    function escapeHtml(str) {
-      if (!str) return '';
-      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
-    }
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/destination-images.js"></script>
+<script>
+  function escapeHtml(str) {
+    if (!str) return '';
+    return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+  }
 
-    function formatInr(amount) {
-      return '\u20B9' + Math.round(Number(amount || 0)).toLocaleString('en-IN');
-    }
+  function formatInr(amount) {
+    return '\u20B9' + Math.round(Number(amount || 0)).toLocaleString('en-IN');
+  }
 
-    // Indicative cost split across categories (of the total trip cost).
-    var BREAKDOWN = [
-      { key: 'stays', label: 'Stays', icon: 'fa-bed', share: 0.40 },
-      { key: 'food', label: 'Food & dining', icon: 'fa-utensils', share: 0.25 },
-      { key: 'transport', label: 'Local transport', icon: 'fa-van-shuttle', share: 0.15 },
-      { key: 'activities', label: 'Activities & sightseeing', icon: 'fa-ticket-alt', share: 0.15 },
-      { key: 'misc', label: 'Miscellaneous', icon: 'fa-receipt', share: 0.05 }
-    ];
+  var BREAKDOWN = [
+    { key: 'stays', label: 'Stays', icon: 'fa-bed', share: 0.40 },
+    { key: 'food', label: 'Food & dining', icon: 'fa-utensils', share: 0.25 },
+    { key: 'transport', label: 'Local transport', icon: 'fa-van-shuttle', share: 0.15 },
+    { key: 'activities', label: 'Activities & sightseeing', icon: 'fa-ticket-alt', share: 0.15 },
+    { key: 'misc', label: 'Miscellaneous', icon: 'fa-receipt', share: 0.05 }
+  ];
 
-    var STYLE_MULTIPLIER = { budget: 0.8, comfort: 1.0, luxury: 1.6 };
+  var STYLE_MULTIPLIER = { budget: 0.8, comfort: 1.0, luxury: 1.6 };
 
-    var state = {
-      destinations: [],
-      selected: null,
-      cheapestPackage: null
-    };
+  var state = {
+    destinations: [],
+    selected: null,
+    cheapestPackage: null
+  };
 
-    async function loadDestinations() {
-      const select = document.getElementById('destinationSelect');
-      try {
-        const response = await fetch(API_BASE + '/destinations?limit=50');
-        const result = await response.json();
-        if (!response.ok) throw new Error(result.message || 'Failed to load destinations');
+  async function loadDestinations() {
+    const select = document.getElementById('destinationSelect');
+    try {
+      const response = await fetch(API_BASE + '/destinations?limit=50');
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.message || 'Failed to load destinations');
 
-        state.destinations = result.data || [];
-        if (state.destinations.length === 0) {
-          select.innerHTML = '<option value="">No destinations available</option>';
-          return;
-        }
-
-        select.innerHTML = state.destinations.map(function (d) {
-          return '<option value="' + encodeURIComponent(d.id) + '">' + escapeHtml(d.name) + ' \u2014 ' + escapeHtml(d.location || d.category || '') + '</option>';
-        }).join('');
-
-        select.addEventListener('change', onDestinationChange);
-        onDestinationChange();
-      } catch (error) {
-        console.error('Failed to load destinations:', error);
-        select.innerHTML = '<option value="">Could not load destinations</option>';
-        document.getElementById('budgetResults').innerHTML =
-          '<div class="budget-empty"><i class="fas fa-triangle-exclamation"></i><p class="mb-0">Destinations could not be loaded right now. Please try again later.</p></div>';
-      }
-    }
-
-    function getSelectedDestination() {
-      const select = document.getElementById('destinationSelect');
-      const raw = select.value;
-      if (!raw) return null;
-      const id = decodeURIComponent(raw);
-      return state.destinations.find(function (d) { return String(d.id) === String(id); }) || null;
-    }
-
-    function onDestinationChange() {
-      state.selected = getSelectedDestination();
-      state.cheapestPackage = null;
-      if (state.selected) {
-        // Default the duration to the destination's recommended duration.
-        const daysInput = document.getElementById('daysInput');
-        if (state.selected.recommended_duration) {
-          daysInput.value = state.selected.recommended_duration;
-        }
-        loadReferencePackage(state.selected.id);
-      }
-      calculate();
-    }
-
-    async function loadReferencePackage(destinationId) {
-      try {
-        const response = await fetch(API_BASE + '/packages?destinationId=' + encodeURIComponent(destinationId) + '&sort=price_asc&limit=1');
-        const result = await response.json();
-        const list = (response.ok && result.data) ? result.data : [];
-        state.cheapestPackage = list.length ? list[0] : null;
-      } catch (error) {
-        state.cheapestPackage = null;
-      }
-      calculate();
-    }
-
-    function calculate() {
-      const results = document.getElementById('budgetResults');
-      const dest = state.selected || getSelectedDestination();
-
-      if (!dest) {
-        results.innerHTML =
-          '<div class="budget-empty"><i class="fas fa-calculator"></i><p class="mb-0">Select a destination and click <strong>Calculate Budget</strong> to see your estimate.</p></div>';
+      state.destinations = result.data || [];
+      if (state.destinations.length === 0) {
+        select.innerHTML = '<option value="">No destinations available</option>';
         return;
       }
 
-      const travelers = Math.max(1, parseInt(document.getElementById('travelersInput').value, 10) || 1);
-      const days = Math.max(1, parseInt(document.getElementById('daysInput').value, 10) || 1);
-      const style = (document.querySelector('input[name="travelStyle"]:checked') || {}).value || 'comfort';
-      const multiplier = STYLE_MULTIPLIER[style] || 1.0;
-
-      const baseBudget = Number(dest.estimated_budget || 0);
-      const baseDuration = Number(dest.recommended_duration || days) || days;
-      const perPersonPerDay = baseDuration > 0 ? baseBudget / baseDuration : 0;
-
-      const total = perPersonPerDay * days * travelers * multiplier;
-      const perPerson = travelers > 0 ? total / travelers : total;
-
-      const rows = BREAKDOWN.map(function (item) {
-        const amount = total * item.share;
-        return (
-          '<div class="budget-breakdown-row">' +
-            '<div class="budget-breakdown-head"><span><i class="fas ' + item.icon + ' text-primary me-1"></i>' + item.label + '</span><strong>' + formatInr(amount) + '</strong></div>' +
-            '<div class="budget-bar"><div class="budget-bar-fill" style="width:' + Math.round(item.share * 100) + '%"></div></div>' +
-          '</div>'
-        );
+      select.innerHTML = state.destinations.map(function (d) {
+        return '<option value="' + encodeURIComponent(d.id) + '">' + escapeHtml(d.name) + ' \u2014 ' + escapeHtml(d.location || d.category || '') + '</option>';
       }).join('');
 
-      var refHtml = '';
-      if (state.cheapestPackage) {
-        refHtml =
-          '<div class="budget-ref">' +
-            '<div class="budget-ref-title"><i class="fas fa-box text-primary me-1"></i>Ready-made package</div>' +
-            '<div><span class="budget-ref-price">' + formatInr(state.cheapestPackage.price_per_person) + '</span> <span class="text-muted small">/person &middot; ' + (state.cheapestPackage.duration_days || '-') + ' days</span></div>' +
-            '<p class="text-muted small mb-0 mt-1">' + escapeHtml(state.cheapestPackage.name) + '</p>' +
-            '<div class="budget-ref-actions">' +
-              '<a href="payments.html?package_id=' + encodeURIComponent(state.cheapestPackage.id) + '" class="btn btn-primary btn-sm"><i class="fas fa-calendar-check me-1"></i>Book this package</a>' +
-              '<a href="packages.html" class="btn btn-outline-primary btn-sm">All packages</a>' +
-            '</div>' +
-          '</div>';
-      } else {
-        refHtml =
-          '<div class="budget-ref">' +
-            '<div class="budget-ref-title"><i class="fas fa-box text-primary me-1"></i>Ready-made package</div>' +
-            '<p class="text-muted small mb-0">No package listed for this destination yet.</p>' +
-            '<div class="budget-ref-actions"><a href="packages.html" class="btn btn-outline-primary btn-sm">Browse packages</a></div>' +
-          '</div>';
-      }
+      select.addEventListener('change', onDestinationChange);
+      onDestinationChange();
+    } catch (error) {
+      console.error('Failed to load destinations:', error);
+      select.innerHTML = '<option value="">Could not load destinations</option>';
+      document.getElementById('budgetResults').innerHTML =
+        '<div class="budget-empty text-center py-6"><i class="fas fa-triangle-exclamation" style="font-size:2.5rem;color:var(--tm-error);"></i><p class="mb-0" style="color:var(--tm-text-secondary);">Destinations could not be loaded right now. Please try again later.</p></div>';
+    }
+  }
 
+  function getSelectedDestination() {
+    const select = document.getElementById('destinationSelect');
+    const raw = select.value;
+    if (!raw) return null;
+    const id = decodeURIComponent(raw);
+    return state.destinations.find(function (d) { return String(d.id) === String(id); }) || null;
+  }
+
+  function onDestinationChange() {
+    state.selected = getSelectedDestination();
+    state.cheapestPackage = null;
+    if (state.selected) {
+      const daysInput = document.getElementById('daysInput');
+      if (state.selected.recommended_duration) {
+        daysInput.value = state.selected.recommended_duration;
+      }
+      loadReferencePackage(state.selected.id);
+    }
+    calculate();
+  }
+
+  async function loadReferencePackage(destinationId) {
+    try {
+      const response = await fetch(API_BASE + '/packages?destinationId=' + encodeURIComponent(destinationId) + '&sort=price_asc&limit=1');
+      const result = await response.json();
+      const list = (response.ok && result.data) ? result.data : [];
+      state.cheapestPackage = list.length ? list[0] : null;
+    } catch (error) {
+      state.cheapestPackage = null;
+    }
+    calculate();
+  }
+
+  function calculate() {
+    const results = document.getElementById('budgetResults');
+    const dest = state.selected || getSelectedDestination();
+
+    if (!dest) {
       results.innerHTML =
-        '<h2 class="budget-results-title">Estimated budget</h2>' +
-        '<p class="budget-results-sub">' + escapeHtml(dest.name) + ' &middot; ' + travelers + ' traveler' + (travelers > 1 ? 's' : '') + ' &middot; ' + days + ' day' + (days > 1 ? 's' : '') + ' &middot; ' + style.charAt(0).toUpperCase() + style.slice(1) + '</p>' +
-        '<div class="budget-total">' + formatInr(total) + '</div>' +
-        '<div class="budget-total-label">Total trip estimate</div>' +
-        '<div class="budget-perperson"><i class="fas fa-user"></i>' + formatInr(perPerson) + ' per person</div>' +
-        '<div class="budget-breakdown">' + rows + '</div>' +
-        refHtml +
-        '<div class="budget-note"><i class="fas fa-info-circle"></i><span>Estimates are indicative and based on typical costs for this destination. Actual prices vary by season, availability and preferences.</span></div>';
+        '<div class="budget-empty text-center py-6"><i class="fas fa-calculator" style="font-size:2.5rem;color:var(--tm-text-muted);"></i><p class="mb-0" style="color:var(--tm-text-secondary);">Select a destination and click <strong>Calculate Budget</strong> to see your estimate.</p></div>';
+      return;
     }
 
-    function setupForm() {
-      const form = document.getElementById('budgetForm');
-      if (!form) return;
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        calculate();
-      });
-      // Recalculate live when inputs change.
-      ['travelersInput', 'daysInput'].forEach(function (id) {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener('input', calculate);
-      });
-      document.querySelectorAll('input[name="travelStyle"]').forEach(function (radio) {
-        radio.addEventListener('change', calculate);
-      });
+    const travelers = Math.max(1, parseInt(document.getElementById('travelersInput').value, 10) || 1);
+    const days = Math.max(1, parseInt(document.getElementById('daysInput').value, 10) || 1);
+    const style = (document.querySelector('input[name="travelStyle"]:checked') || {}).value || 'comfort';
+    const multiplier = STYLE_MULTIPLIER[style] || 1.0;
+
+    const baseBudget = Number(dest.estimated_budget || 0);
+    const baseDuration = Number(dest.recommended_duration || days) || days;
+    const perPersonPerDay = baseDuration > 0 ? baseBudget / baseDuration : 0;
+
+    const total = perPersonPerDay * days * travelers * multiplier;
+    const perPerson = travelers > 0 ? total / travelers : total;
+
+    const rows = BREAKDOWN.map(function (item) {
+      const amount = total * item.share;
+      return (
+        '<div class="d-flex justify-content-between align-items-center mb-2 p-3" style="background:var(--tm-bg-alt);border:1px solid var(--tm-border);border-radius:var(--tm-radius);">' +
+          '<div class="budget-breakdown-head d-flex align-items-center gap-2"><span><i class="fas ' + item.icon + ' text-primary me-1"></i>' + item.label + '</span></div>' +
+          '<div class="fw-semibold">' + formatInr(amount) + '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    var refHtml = '';
+    if (state.cheapestPackage) {
+      refHtml =
+        '<div class="mt-4 p-4" style="background:var(--tm-bg-light);border-radius:var(--tm-radius);border:1px solid var(--tm-border);">' +
+          '<div class="d-flex align-items-center gap-2 mb-3"><i class="fas fa-box text-primary"></i><h6 class="mb-0" style="font-size:var(--tm-text-base);font-weight:700;color:var(--tm-text-dark);">Ready-made package</h6></div>' +
+          '<div><span class="fw-semibold" style="font-size:var(--tm-text-xl);color:var(--tm-primary);">' + formatInr(state.cheapestPackage.price_per_person) + '</span> <span class="text-muted small">/person &middot; ' + (state.cheapestPackage.duration_days || '-') + ' days</span></div>' +
+          '<p class="text-muted small mb-2 mt-2">' + escapeHtml(state.cheapestPackage.name) + '</p>' +
+          '<div class="d-flex gap-2">' +
+            '<a href="/payments.html?package_id=' + encodeURIComponent(state.cheapestPackage.id) + '" class="tm-btn tm-btn--primary tm-btn--sm w-auto"><i class="fas fa-calendar-check me-1"></i>Book this package</a>' +
+            '<a href="/packages.html" class="tm-btn tm-btn--outline tm-btn--sm w-auto">All packages</a>' +
+          '</div>' +
+        '</div>';
+    } else {
+      refHtml =
+        '<div class="mt-4 p-4" style="background:var(--tm-bg-light);border-radius:var(--tm-radius);border:1px solid var(--tm-border);">' +
+          '<div class="d-flex align-items-center gap-2 mb-3"><i class="fas fa-box text-primary"></i><h6 class="mb-0" style="font-size:var(--tm-text-base);font-weight:700;color:var(--tm-text-dark);">Ready-made package</h6></div>' +
+          '<p class="text-muted small mb-0">No package listed for this destination yet.</p>' +
+          '<div class="mt-3"><a href="/packages.html" class="tm-btn tm-btn--outline tm-btn--sm w-auto">Browse packages</a></div>' +
+        '</div>';
     }
 
-    document.addEventListener('DOMContentLoaded', function () {
-      // Auth-aware navigation
-      const token = localStorage.getItem('token');
-      const tmNavLoginItem = document.getElementById('tmNavLoginItem');
-      const tmNavRegisterItem = document.getElementById('tmNavRegisterItem');
-      const tmNavDashboardItem = document.getElementById('tmNavDashboardItem');
-      const tmUserMenu = document.getElementById('tmUserMenu');
-      const tmUserBtn = document.getElementById('tmUserBtn');
-      const tmUserName = document.getElementById('tmUserName');
-      const tmUserDropdown = document.getElementById('tmUserDropdown');
-      const tmLogoutBtn = document.getElementById('tmLogoutBtn');
+    results.innerHTML =
+      '<div class="mb-4"><h2 class="mb-1" style="font-size:var(--tm-text-xl);font-weight:700;color:var(--tm-text-dark);">Estimated budget</h2><p class="mb-0 text-muted small">' + escapeHtml(dest.name) + ' &middot; ' + travelers + ' traveler' + (travelers > 1 ? 's' : '') + ' &middot; ' + days + ' day' + (days > 1 ? 's' : '') + ' &middot; ' + style.charAt(0).toUpperCase() + style.slice(1) + '</p></div>' +
+      '<div class="d-flex justify-content-between align-items-start mb-4 p-4" style="background:linear-gradient(135deg,var(--tm-primary-dark) 0%,var(--tm-secondary-dark) 100%);color:var(--tm-text-light);border-radius:var(--tm-radius-lg);"><div><div class="h3 fw-bold mb-1">' + formatInr(total) + '</div><div class="small opacity-90">Total trip estimate</div></div><div class="text-end"><div class="h5 mb-1"><i class="fas fa-user me-1"></i>' + formatInr(perPerson) + '</div><div class="small opacity-90">per person</div></div></div>' +
+      '<div class="mb-3"><h6 class="mb-2" style="font-size:var(--tm-text-sm);font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--tm-text-secondary);">Cost breakdown</h6>' + rows + '</div>' +
+      refHtml +
+      '<div class="mt-4 p-3" style="background:var(--tm-warning-soft);border:1px solid var(--tm-warning);border-radius:var(--tm-radius);display:flex;align-items:center;gap:var(--tm-space-2);"><i class="fas fa-info-circle" style="color:var(--tm-warning-dark);"></i><span style="font-size:var(--tm-text-sm);color:var(--tm-warning-dark);">Estimates are indicative and based on typical costs for this destination. Actual prices vary by season, availability and preferences.</span></div>';
+  }
 
-      if (token) {
-        if (tmNavLoginItem) tmNavLoginItem.style.display = 'none';
-        if (tmNavRegisterItem) tmNavRegisterItem.style.display = 'none';
-        if (tmNavDashboardItem) tmNavDashboardItem.style.display = 'flex';
-        if (tmUserMenu) tmUserMenu.style.display = 'block';
-        const user = Auth.getCurrentUser();
-        if (user && tmUserName) tmUserName.textContent = (user.name || 'User').split(' ')[0];
-      }
-
-      if (tmLogoutBtn) {
-        tmLogoutBtn.addEventListener('click', function (e) { e.preventDefault(); Auth.logout(); });
-      }
-      if (tmUserBtn && tmUserDropdown) {
-        tmUserBtn.addEventListener('click', function (e) {
-          e.stopPropagation();
-          const open = tmUserDropdown.classList.toggle('show');
-          tmUserBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        });
-        document.addEventListener('click', function () {
-          tmUserDropdown.classList.remove('show');
-          tmUserBtn.setAttribute('aria-expanded', 'false');
-        });
-      }
-
-      const navToggle = document.getElementById('tmNavToggle');
-      const navLinks = document.getElementById('tmNavLinks');
-      if (navToggle && navLinks) {
-        navToggle.addEventListener('click', function () { navLinks.classList.toggle('tm-nav-links-open'); });
-        navLinks.querySelectorAll('.tm-nav-link').forEach(function (link) {
-          link.addEventListener('click', function () { navLinks.classList.remove('tm-nav-links-open'); });
-        });
-      }
-
-      setupForm();
-      loadDestinations();
+  function setupForm() {
+    const form = document.getElementById('budgetForm');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      calculate();
     });
-  </script>
-  <script src="js/page-effects.js"></script>
-</body>
+    ['travelersInput', 'daysInput'].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', calculate);
+    });
+    document.querySelectorAll('input[name="travelStyle"]').forEach(function (radio) {
+      radio.addEventListener('change', calculate);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const token = localStorage.getItem('token');
+    const tmNavLoginItem = document.getElementById('tmNavLoginItem');
+    const tmNavRegisterItem = document.getElementById('tmNavRegisterItem');
+    const tmNavDashboardItem = document.getElementById('tmNavDashboardItem');
+    const tmUserMenu = document.getElementById('tmUserMenu');
+    const tmUserBtn = document.getElementById('tmUserBtn');
+    const tmUserName = document.getElementById('tmUserName');
+    const tmUserDropdown = document.getElementById('tmUserDropdown');
+    const tmLogoutBtn = document.getElementById('tmLogoutBtn');
+
+    if (token) {
+      if (tmNavLoginItem) tmNavLoginItem.style.display = 'none';
+      if (tmNavRegisterItem) tmNavRegisterItem.style.display = 'none';
+      if (tmNavDashboardItem) tmNavDashboardItem.style.display = 'flex';
+      if (tmUserMenu) tmUserMenu.style.display = 'block';
+      const user = Auth.getCurrentUser();
+      if (user && tmUserName) tmUserName.textContent = (user.name || 'User').split(' ')[0];
+    }
+
+    if (tmLogoutBtn) {
+      tmLogoutBtn.addEventListener('click', function (e) { e.preventDefault(); Auth.logout(); });
+    }
+    if (tmUserBtn && tmUserDropdown) {
+      tmUserBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const open = tmUserDropdown.classList.toggle('show');
+        tmUserBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.addEventListener('click', function () {
+        tmUserDropdown.classList.remove('show');
+        tmUserBtn.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    const navToggle = document.getElementById('tmNavToggle');
+    const navLinks = document.getElementById('tmNavLinks');
+    if (navToggle && navLinks) {
+      navToggle.addEventListener('click', function () { navLinks.classList.toggle('open'); });
+      navLinks.querySelectorAll('.tm-nav-link').forEach(function (link) {
+        link.addEventListener('click', function () { navLinks.classList.remove('open'); });
+      });
+    }
+
+    setupForm();
+    loadDestinations();
+  });
+</script>
+<script src="/js/common-nav.js"></script></body>
 </html>
+

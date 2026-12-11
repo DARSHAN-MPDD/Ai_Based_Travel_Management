@@ -3,321 +3,441 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Profile - TravelMind AI</title>
+  <title>My Profile - TravelMind AI</title>
   <link rel="icon" href="data:,">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
-  <link href="css/style.css" rel="stylesheet">
-  <link href="css/profile.css" rel="stylesheet">
-  <link href="css/page-effects.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="/css/design-system.css" rel="stylesheet">
+  <link href="/css/components.css" rel="stylesheet">
+  <link href="/css/layout.css" rel="stylesheet">
+  <link href="/css/pages/profile.css" rel="stylesheet">
 </head>
-<body>
-  <header class="tm-header">
-    <nav class="tm-nav">
-      <div class="tm-nav-container">
-        <a class="tm-logo" href="index.html">
-          <i class="fas fa-compass me-2"></i>TravelMind AI
-        </a>
-        <button class="tm-nav-toggle" type="button" aria-label="Toggle navigation" id="tmNavToggle">
-          <span class="tm-nav-toggle-bar"></span>
-          <span class="tm-nav-toggle-bar"></span>
-          <span class="tm-nav-toggle-bar"></span>
-        </button>
-        <ul class="tm-nav-links" id="tmNavLinks">
-          <li class="tm-nav-item"><a class="tm-nav-link" href="index.html">Home</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="destinations.html">Destinations</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="packages.html">Packages</a></li>
-<li class="tm-nav-item"><a class="tm-nav-link" href="ai-planner.html">AI Planner</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="budget-calculator.html">Budget Calculator</a></li>
-          <li class="tm-nav-item" id="tmNavLoginItem" style="display:none;"><a class="tm-nav-link" href="login.html" id="navLogin">Login</a></li>
-          <li class="tm-nav-item" id="tmNavRegisterItem" style="display:none;"><a class="tm-nav-link" href="register.html" id="navRegister">Register</a></li>
-          <li class="tm-nav-item" id="tmNavDashboardItem" style="display:none;"><a class="tm-nav-link tm-nav-cta" href="dashboard.html" id="navDashboard">Dashboard</a></li>
-        </ul>
-        <div class="tm-user-menu" id="tmUserMenu" style="display:none;">
-          <button class="tm-user-btn" type="button" id="tmUserBtn" aria-expanded="false" aria-label="User menu">
-            <span id="tmUserName">User</span>
-            <i class="fas fa-chevron-down ms-1"></i>
-          </button>
-          <ul class="tm-user-dropdown" id="tmUserDropdown">
-            <li><a class="tm-user-dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
-            <li><hr class="tm-user-divider"></li>
-            <li><a class="tm-user-dropdown-item text-danger" href="#" id="tmLogoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
-          </ul>
+<body class="tm-style-clean tm-profile">
+<header class="tm-profile-header">
+  <h1 class="tm-profile-title">Your Profile</h1>
+  <a href="/dashboard.html" class="tm-btn tm-btn--ghost tm-btn--sm"><i class="fas fa-arrow-left me-1"></i> Back to Dashboard</a>
+</header>
+
+<main class="tm-profile-main">
+  <div class="container" style="width: 100%; max-width: none; padding: 0;">
+    <!-- Profile Sidebar -->
+    <aside class="tm-profile-sidebar">
+      <div class="tm-profile-card">
+        <div class="tm-profile-avatar" id="profileAvatar">T</div>
+        <h2 class="tm-profile-name" id="profileHeroName">Traveler</h2>
+        <p class="tm-profile-email" id="profileEmail">user@example.com</p>
+        <p class="tm-profile-member-since" id="profileMemberSince">Joined -</p>
+      </div>
+      <div class="tm-profile-stats">
+        <div class="tm-stat">
+          <span class="tm-stat-value" id="statTrips">0</span>
+          <span class="tm-stat-label">Trips</span>
+        </div>
+        <div class="tm-stat">
+          <span class="tm-stat-value" id="statBookings">0</span>
+          <span class="tm-stat-label">Bookings</span>
+        </div>
+        <div class="tm-stat">
+          <span class="tm-stat-value" id="statWishlist">0</span>
+          <span class="tm-stat-label">Wishlist</span>
         </div>
       </div>
-    </nav>
-  </header>
+      <nav class="tm-profile-nav">
+        <a href="#" class="tm-profile-nav-link active" data-panel="profile"><i class="fas fa-user"></i>Profile</a>
+        <a href="#" class="tm-profile-nav-link" data-panel="preferences"><i class="fas fa-sliders-h"></i>Preferences</a>
+        <a href="#" class="tm-profile-nav-link" data-panel="security"><i class="fas fa-shield-alt"></i>Security</a>
+        <a href="#" class="tm-profile-nav-link" data-panel="activity"><i class="fas fa-history"></i>Activity Log</a>
+        <a href="#" class="tm-profile-nav-link danger" data-panel="danger"><i class="fas fa-trash-alt"></i>Danger Zone</a>
+      </nav>
+    </aside>
 
-  <main class="profile-page" style="padding-top: 80px;">
-    <section class="profile-hero">
-      <div class="profile-hero-overlay"></div>
-      <div class="container">
-        <nav aria-label="breadcrumb">
-          <ol class="breadcrumb profile-breadcrumb">
-            <li class="breadcrumb-item"><a href="dashboard.html">Dashboard</a></li>
-            <li class="breadcrumb-item active">Profile</li>
-          </ol>
-        </nav>
-        <div class="profile-hero-text">
-          <h2>Your Journey, Your Story</h2>
-          <p>Manage your traveler identity and keep your details up to date for smarter trip planning.</p>
+    <!-- Profile Content -->
+    <section class="tm-profile-content">
+      <div id="profileLoading" class="tm-loading text-center py-6">
+        <div class="tm-spinner" style="width:32px;height:32px;border-width:4px;"></div>
+        <p class="mt-3 text-muted">Loading your profile...</p>
+      </div>
+
+      <div id="profileError" class="tm-alert tm-alert--error" role="alert" style="display: none;"></div>
+
+      <!-- Profile Panel -->
+      <div class="tm-profile-panel active" id="panel-profile">
+        <div class="tm-panel-header">
+          <h2 class="tm-panel-title"><i class="fas fa-user"></i> Profile</h2>
+          <p class="tm-panel-description">Manage your personal information and account settings.</p>
+        </div>
+        <form id="profileForm" novalidate>
+          <div class="tm-form-section">
+            <h3 class="tm-form-section-title"><i class="fas fa-user"></i> Personal Information</h3>
+            <div class="tm-avatar-upload">
+              <div class="tm-avatar-preview" id="avatarPreview">
+                <img id="avatarImg" src="" alt="Profile" style="display:none;">
+                <span id="avatarInitial">T</span>
+              </div>
+              <div class="tm-avatar-actions">
+                <label class="tm-btn tm-btn--outline">
+                  <i class="fas fa-camera me-2"></i>Change Photo
+                  <input type="file" id="avatarInput" accept="image/*" style="display:none;">
+                </label>
+                <button type="button" class="tm-btn tm-btn--ghost" id="removeAvatarBtn">Remove</button>
+              </div>
+            </div>
+            <div class="tm-form-row tm-form-row--2">
+              <div class="tm-form-group">
+                <label class="tm-form-label" for="name">Full Name</label>
+                <input type="text" class="tm-form-control" id="name" name="name" required placeholder="Enter your full name">
+              </div>
+              <div class="tm-form-group">
+                <label class="tm-form-label" for="email">Email</label>
+                <input type="email" class="tm-form-control" id="email" name="email" required placeholder="Enter your email">
+              </div>
+            </div>
+            <div class="tm-form-group">
+              <label class="tm-form-label" for="phone">Phone</label>
+              <input type="tel" class="tm-form-control" id="phone" name="phone" placeholder="Enter your phone number">
+            </div>
+          </div>
+
+          <div class="tm-panel-actions">
+            <button type="button" class="tm-btn tm-btn--outline" data-panel-switch="preferences">Cancel</button>
+            <button type="submit" class="tm-btn tm-btn--primary" id="saveProfileBtn">
+              <span class="btn-text"><i class="fas fa-save me-1"></i> Save Changes</span>
+              <span class="tm-spinner d-none" style="width:16px;height:16px;border-width:2px;" id="saveProfileSpinner" role="status"></span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Preferences Panel -->
+      <div class="tm-profile-panel" id="panel-preferences">
+        <div class="tm-panel-header">
+          <h2 class="tm-panel-title"><i class="fas fa-sliders-h"></i> Travel Preferences</h2>
+          <p class="tm-panel-description">Customize your travel preferences for personalized recommendations.</p>
+        </div>
+        <form id="preferencesForm" novalidate>
+          <div class="tm-form-section">
+            <h3 class="tm-form-section-title"><i class="fas fa-tags"></i> Travel Interests</h3>
+            <div class="tm-interests-grid" id="interestsGrid"></div>
+          </div>
+
+          <div class="tm-form-section">
+            <h3 class="tm-form-section-title"><i class="fas fa-bell"></i> Notification Preferences</h3>
+            <div class="tm-preference-item">
+              <div class="tm-preference-info">
+                <h4 class="tm-preference-title">Booking Confirmations</h4>
+                <p class="tm-preference-description">Receive email/SMS when a booking is confirmed</p>
+              </div>
+              <label class="tm-toggle-switch">
+                <input type="checkbox" name="notify_booking" id="notifyBooking" checked>
+                <span class="tm-toggle-slider"></span>
+              </label>
+            </div>
+            <div class="tm-preference-item">
+              <div class="tm-preference-info">
+                <h4 class="tm-preference-title">Payment Receipts</h4>
+                <p class="tm-preference-description">Get receipts for all payments made</p>
+              </div>
+              <label class="tm-toggle-switch">
+                <input type="checkbox" name="notify_payment" id="notifyPayment" checked>
+                <span class="tm-toggle-slider"></span>
+              </label>
+            </div>
+            <div class="tm-preference-item">
+              <div class="tm-preference-info">
+                <h4 class="tm-preference-title">Trip Reminders</h4>
+                <p class="tm-preference-description">Get reminders before your trips start</p>
+              </div>
+              <label class="tm-toggle-switch">
+                <input type="checkbox" name="notify_reminders" id="notifyReminders" checked>
+                <span class="tm-toggle-slider"></span>
+              </label>
+            </div>
+            <div class="tm-preference-item">
+              <div class="tm-preference-info">
+                <h4 class="tm-preference-title">Promotional Offers</h4>
+                <p class="tm-preference-description">Receive special deals and travel offers</p>
+              </div>
+              <label class="tm-toggle-switch">
+                <input type="checkbox" name="notify_promo" id="notifyPromo" checked>
+                <span class="tm-toggle-slider"></span>
+              </label>
+            </div>
+            <div class="tm-preference-item">
+              <div class="tm-preference-info">
+                <h4 class="tm-preference-title">AI Recommendations</h4>
+                <p class="tm-preference-description">Get personalized trip suggestions via email</p>
+              </div>
+              <label class="tm-toggle-switch">
+                <input type="checkbox" name="notify_ai" id="notifyAI" checked>
+                <span class="tm-toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="tm-panel-actions">
+            <button type="button" class="tm-btn tm-btn--outline" data-panel-switch="security">Cancel</button>
+            <button type="submit" class="tm-btn tm-btn--primary">Save Preferences</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Security Panel -->
+      <div class="tm-profile-panel" id="panel-security">
+        <div class="tm-panel-header">
+          <h2 class="tm-panel-title"><i class="fas fa-shield-alt"></i> Security</h2>
+          <p class="tm-panel-description">Manage your account security settings.</p>
+        </div>
+        <form id="securityForm" novalidate>
+          <div class="tm-form-section">
+            <h3 class="tm-form-section-title"><i class="fas fa-lock"></i> Password</h3>
+            <div class="tm-form-row tm-form-row--2">
+              <div class="tm-form-group">
+                <label class="tm-form-label" for="currentPassword">Current Password</label>
+                <input type="password" class="tm-form-control" id="currentPassword" name="currentPassword" placeholder="Enter current password">
+              </div>
+              <div class="tm-form-group">
+                <label class="tm-form-label" for="newPassword">New Password</label>
+                <input type="password" class="tm-form-control" id="newPassword" name="newPassword" placeholder="Enter new password (min 6 chars)">
+                <div class="tm-password-strength" id="passwordStrength"></div>
+                <div class="tm-password-hint">Use at least 6 characters with a mix of letters, numbers, and symbols.</div>
+              </div>
+            </div>
+            <div class="tm-form-group">
+              <label class="tm-form-label" for="confirmPassword">Confirm New Password</label>
+              <input type="password" class="tm-form-control" id="confirmPassword" name="confirmPassword" placeholder="Confirm new password">
+            </div>
+          </div>
+
+          <div class="tm-form-section">
+            <h3 class="tm-form-section-title"><i class="fas fa-user-shield"></i> Two-Factor Authentication</h3>
+            <div class="tm-security-item">
+              <div class="tm-security-info">
+                <h4 class="tm-security-title">2FA Status</h4>
+                <p class="tm-security-description">Add an extra layer of security to your account</p>
+              </div>
+              <div class="tm-security-status disabled" id="twoFactorStatus">
+                <i class="fas fa-times"></i>Disabled
+              </div>
+            </div>
+            <button type="button" class="tm-btn tm-btn--outline" id="enable2FABtn"><i class="fas fa-shield-alt me-2"></i>Enable 2FA</button>
+          </div>
+
+          <div class="tm-form-section">
+            <h3 class="tm-form-section-title"><i class="fas fa-devices"></i> Active Sessions</h3>
+            <div class="tm-security-item">
+              <div class="tm-security-info">
+                <h4 class="tm-security-title">Current Session</h4>
+                <p class="tm-security-description">This device • Active now</p>
+              </div>
+              <div class="tm-security-status enabled">
+                <i class="fas fa-check"></i>Active
+              </div>
+            </div>
+            <button type="button" class="tm-btn tm-btn--ghost" id="revokeSessionsBtn"><i class="fas fa-sign-out-alt me-2"></i>Revoke All Other Sessions</button>
+          </div>
+
+          <div class="tm-panel-actions">
+            <button type="button" class="tm-btn tm-btn--outline" data-panel-switch="activity">Cancel</button>
+            <button type="submit" class="tm-btn tm-btn--primary">Save Security Settings</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Activity Log Panel -->
+      <div class="tm-profile-panel" id="panel-activity">
+        <div class="tm-panel-header">
+          <h2 class="tm-panel-title"><i class="fas fa-history"></i> Activity Log</h2>
+          <p class="tm-panel-description">View your recent account activity.</p>
+        </div>
+        <div class="tm-activity-list" id="activityList">
+          <div class="text-center py-4">
+            <i class="fas fa-spinner fa-spin fa-2x text-muted mb-2"></i>
+            <p class="text-muted">Loading activity...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Danger Zone Panel -->
+      <div class="tm-profile-panel" id="panel-danger">
+        <div class="tm-panel-header">
+          <h2 class="tm-panel-title"><i class="fas fa-exclamation-triangle"></i> Danger Zone</h2>
+          <p class="tm-panel-description">These actions are irreversible. Please proceed with caution.</p>
+        </div>
+        <div class="tm-form-section">
+          <div class="tm-danger-zone">
+            <h4 class="tm-danger-title"><i class="fas fa-download"></i> Download Your Data</h4>
+            <p class="tm-danger-description">Request a copy of all your personal data stored on our platform.</p>
+            <button type="button" class="tm-btn tm-btn--outline" id="downloadDataBtn"><i class="fas fa-download me-2"></i>Download My Data</button>
+          </div>
+        </div>
+        <div class="tm-form-section">
+          <div class="tm-danger-zone">
+            <h4 class="tm-danger-title"><i class="fas fa-trash-alt"></i> Delete Your Account</h4>
+            <p class="tm-danger-description">Permanently delete your account and all associated data. This action cannot be undone.</p>
+            <div class="tm-danger-actions">
+              <button type="button" class="tm-btn tm-btn--ghost" id="deleteAccountBtn"><i class="fas fa-trash me-2"></i>Delete My Account</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
+  </div>
+</main>
 
-    <div class="container">
-      <div class="profile-header-card">
-        <div class="profile-avatar-wrap">
-          <img id="profileAvatar" class="profile-avatar" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&q=80" alt="Profile photo">
-          <span class="profile-avatar-status"><i class="fas fa-check"></i></span>
-        </div>
-        <div class="profile-header-info">
-          <p class="profile-eyebrow">Traveler Profile</p>
-          <h1 id="profileHeroName">Traveler</h1>
-          <p class="profile-tagline">Every great journey begins with a single step.</p>
-          <div class="profile-badges">
-            <span class="profile-badge profile-badge-role"><i class="fas fa-shield-alt"></i><span id="profileRole">USER</span></span>
-            <span class="profile-badge profile-badge-since"><i class="fas fa-calendar-plus"></i><span id="profileMemberSince">-</span></span>
-          </div>
-        </div>
-      </div>
+<footer class="tm-footer">
+  <div class="tm-footer-main">
+    <a class="tm-footer-brand" href="/index.html"><i class="fas fa-compass"></i> TravelMind AI</a>
+    <p class="tm-footer-text">Plan smarter. Travel better. AI-powered itineraries, smart budgets and handpicked destinations for every kind of traveler.</p>
+    <ul class="tm-footer-links">
+      <li><a href="/destinations.html"><i class="fas fa-map-marker-alt me-2"></i>Destinations</a></li>
+      <li><a href="/packages.html"><i class="fas fa-box me-2"></i>Packages</a></li>
+      <li><a href="/ai-planner.html"><i class="fas fa-brain me-2"></i>AI Planner</a></li>
+      <li><a href="/budget-calculator.html"><i class="fas fa-calculator me-2"></i>Budget Calculator</a></li>
+    </ul>
+    <div class="tm-social-links tm-footer-social">
+      <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
     </div>
-
-    <div class="container profile-body">
-      <div id="profileLoading" class="profile-loading-card text-center py-5">
-        <div class="spinner-border text-primary" role="status"></div>
-        <p class="text-muted mt-3 mb-0">Loading your profile...</p>
-      </div>
-
-      <div id="profileError" class="alert alert-danger d-none" role="alert"></div>
-
-      <div class="row g-4" id="profileContent" style="display:none;">
-        <div class="col-lg-4">
-          <div class="profile-card">
-            <div class="profile-card-header">
-              <i class="fas fa-address-book"></i>
-              <h5>Contact Information</h5>
-            </div>
-            <div class="contact-list">
-              <div class="contact-item">
-                <span class="contact-icon"><i class="fas fa-envelope"></i></span>
-                <div>
-                  <span class="contact-label">Email Address</span>
-                  <span class="contact-value" id="profileEmail">-</span>
-                </div>
-              </div>
-              <div class="contact-item">
-                <span class="contact-icon"><i class="fas fa-phone"></i></span>
-                <div>
-                  <span class="contact-label">Phone Number</span>
-                  <span class="contact-value" id="profilePhone">-</span>
-                </div>
-              </div>
-              <div class="contact-item">
-                <span class="contact-icon"><i class="fas fa-user-shield"></i></span>
-                <div>
-                  <span class="contact-label">Account Role</span>
-                  <span class="contact-value" id="profileRoleRow">-</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-8">
-          <div class="profile-card">
-            <div class="profile-card-header">
-              <i class="fas fa-id-card"></i>
-              <h5>Account Details</h5>
-            </div>
-            <div class="detail-grid">
-              <div class="detail-item">
-                <div class="detail-label"><i class="fas fa-hashtag"></i>User ID</div>
-                <div class="detail-value" id="profileId">-</div>
-              </div>
-              <div class="detail-item">
-                <div class="detail-label"><i class="fas fa-user"></i>Full Name</div>
-                <div class="detail-value" id="profileNameRow">-</div>
-              </div>
-              <div class="detail-item">
-                <div class="detail-label"><i class="fas fa-envelope"></i>Email</div>
-                <div class="detail-value" id="profileEmailRow">-</div>
-              </div>
-              <div class="detail-item">
-                <div class="detail-label"><i class="fas fa-phone"></i>Phone</div>
-                <div class="detail-value" id="profilePhoneRow">-</div>
-              </div>
-              <div class="detail-item">
-                <div class="detail-label"><i class="fas fa-shield-alt"></i>Role</div>
-                <div class="detail-value" id="profileRoleBadge">-</div>
-              </div>
-              <div class="detail-item">
-                <div class="detail-label"><i class="fas fa-calendar-plus"></i>Member Since</div>
-                <div class="detail-value" id="profileJoined">-</div>
-              </div>
-            </div>
-            <div class="profile-actions">
-              <a href="dashboard.html" class="btn btn-outline-primary"><i class="fas fa-arrow-left me-1"></i>Back to Dashboard</a>
-              <a href="my-bookings.html" class="btn btn-primary"><i class="fas fa-suitcase me-1"></i>My Bookings</a>
-              <a href="packages.html" class="btn btn-outline-secondary"><i class="fas fa-compass me-1"></i>Explore Packages</a>
-            </div>
-          </div>
-        </div>
-      </div>
+    <div class="tm-footer-contact-row">
+      <span><i class="fas fa-envelope"></i> support@travelmind.ai</span>
+      <span><i class="fas fa-phone"></i> +91 80 1234 5678</span>
+      <span><i class="fas fa-map-marker-alt"></i> Bangalore, India</span>
     </div>
-  </main>
+  </div>
+  <hr class="tm-footer-divider">
+  <div class="tm-footer-bottom">
+    <p class="tm-footer-copy">&copy; 2026 TravelMind AI. All rights reserved.</p>
+    <p class="tm-footer-copy">Plan Smarter. Travel Better.</p>
+  </div>
+</footer>
 
-  <footer class="tm-footer">
-    <div class="tm-footer-main">
-      <a class="tm-footer-brand" href="index.html"><i class="fas fa-compass"></i> TravelMind AI</a>
-      <p class="tm-footer-text">Plan smarter. Travel better. AI-powered itineraries, smart budgets and handpicked destinations for every kind of traveler.</p>
-      <ul class="tm-footer-links">
-        <li><a href="destinations.html"><i class="fas fa-map-marker-alt me-2"></i>Destinations</a></li>
-        <li><a href="packages.html"><i class="fas fa-box me-2"></i>Packages</a></li>
-        <li><a href="ai-planner.html"><i class="fas fa-brain me-2"></i>AI Planner</a></li>
-        <li><a href="budget-calculator.html"><i class="fas fa-calculator me-2"></i>Budget Calculator</a></li>
-      </ul>
-      <div class="tm-social-links tm-footer-social">
-        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-      </div>
-      <div class="tm-footer-contact-row">
-        <span><i class="fas fa-envelope"></i> support@travelmind.ai</span>
-        <span><i class="fas fa-phone"></i> +91 80 1234 5678</span>
-        <span><i class="fas fa-map-marker-alt"></i> Bangalore, India</span>
-      </div>
-    </div>
-    <hr class="tm-footer-divider">
-    <div class="tm-footer-bottom">
-      <p class="tm-footer-copy">&copy; 2026 TravelMind AI. All rights reserved.</p>
-      <p class="tm-footer-copy">Plan Smarter. Travel Better.</p>
-    </div>
-  </footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/auth.js"></script>
+<script>
+  function escapeHtml(str) {
+    if (!str) return '';
+    return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+  }
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/auth.js"></script>
-  <script>
-    function escapeHtml(str) {
-      if (!str) return '';
-      return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+  function formatMemberSince(value) {
+    if (!value) return '-';
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return '-';
+    return date.toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' });
+  }
+
+  async function loadProfile() {
+    const loading = document.getElementById('profileLoading');
+    const errorDiv = document.getElementById('profileError');
+    const content = document.getElementById('profileContent');
+
+    try {
+      const result = await Auth.apiRequest('/auth/me');
+      const user = result.data?.user || Auth.getCurrentUser();
+
+      if (!user) {
+        throw new Error('Profile not found');
+      }
+
+      const name = user.name || 'Traveler';
+      const email = user.email || 'Not provided';
+      const phone = user.phone || 'Not provided';
+      const role = (user.role || 'user').toUpperCase();
+      const joined = formatMemberSince(user.created_at);
+
+      document.getElementById('profileHeroName').textContent = name;
+      document.getElementById('profileRole').textContent = role;
+      document.getElementById('profileMemberSince').textContent = user.created_at ? `Joined ${joined}` : 'New traveler';
+
+      document.getElementById('profileNameRow').textContent = name;
+      document.getElementById('profileEmail').textContent = email;
+      document.getElementById('profilePhone').textContent = phone;
+      document.getElementById('profileEmailRow').textContent = email;
+      document.getElementById('profilePhoneRow').textContent = phone;
+      document.getElementById('profileRoleRow').textContent = role;
+      document.getElementById('profileRoleBadge').textContent = role;
+      document.getElementById('profileId').textContent = user.id || '-';
+      document.getElementById('profileJoined').textContent = joined;
+
+      document.getElementById('profileAvatar').src = 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&q=80';
+
+      content.style.display = 'flex';
+    } catch (error) {
+      console.error('Failed to load profile:', error);
+      errorDiv.textContent = error.message || 'Failed to load profile';
+      errorDiv.classList.remove('d-none');
+    } finally {
+      loading.style.display = 'none';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const token = localStorage.getItem('token');
+    const navLogin = document.getElementById('navLogin');
+    const navRegister = document.getElementById('navRegister');
+    const navDashboard = document.getElementById('navDashboard');
+    const tmNavLoginItem = document.getElementById('tmNavLoginItem');
+    const tmNavRegisterItem = document.getElementById('tmNavRegisterItem');
+    const tmNavDashboardItem = document.getElementById('tmNavDashboardItem');
+    const tmUserMenu = document.getElementById('tmUserMenu');
+    const tmUserBtn = document.getElementById('tmUserBtn');
+    const tmUserName = document.getElementById('tmUserName');
+    const tmUserDropdown = document.getElementById('tmUserDropdown');
+    const tmLogoutBtn = document.getElementById('tmLogoutBtn');
+
+    if (token) {
+      if (navLogin) navLogin.style.display = 'none';
+      if (navRegister) navRegister.style.display = 'none';
+      if (navDashboard) navDashboard.style.display = 'flex';
+      if (tmNavLoginItem) tmNavLoginItem.style.display = 'none';
+      if (tmNavRegisterItem) tmNavRegisterItem.style.display = 'none';
+      if (tmNavDashboardItem) tmNavDashboardItem.style.display = 'flex';
+      if (tmUserMenu) tmUserMenu.style.display = 'block';
+      const user = Auth.getCurrentUser();
+      if (user && tmUserName) tmUserName.textContent = user.name?.split(' ')[0] || 'User';
+    } else {
+      if (tmUserMenu) tmUserMenu.style.display = 'none';
     }
 
-    function formatMemberSince(value) {
-      if (!value) return '-';
-      const date = new Date(value);
-      if (Number.isNaN(date.getTime())) return '-';
-      return date.toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' });
+    if (tmLogoutBtn) {
+      tmLogoutBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        Auth.logout();
+      });
     }
 
-    async function loadProfile() {
-      const loading = document.getElementById('profileLoading');
-      const errorDiv = document.getElementById('profileError');
-      const content = document.getElementById('profileContent');
-
-      try {
-        const result = await Auth.apiRequest('/auth/me');
-        const user = result.data?.user || Auth.getCurrentUser();
-
-        if (!user) {
-          throw new Error('Profile not found');
-        }
-
-        const name = user.name || 'Traveler';
-        const email = user.email || 'Not provided';
-        const phone = user.phone || 'Not provided';
-        const role = (user.role || 'user').toUpperCase();
-        const joined = formatMemberSince(user.created_at);
-
-        document.getElementById('profileHeroName').textContent = name;
-        document.getElementById('profileRole').textContent = role;
-        document.getElementById('profileMemberSince').textContent = user.created_at ? `Joined ${joined}` : 'New traveler';
-
-        document.getElementById('profileNameRow').textContent = name;
-        document.getElementById('profileEmail').textContent = email;
-        document.getElementById('profilePhone').textContent = phone;
-        document.getElementById('profileEmailRow').textContent = email;
-        document.getElementById('profilePhoneRow').textContent = phone;
-        document.getElementById('profileRoleRow').textContent = role;
-        document.getElementById('profileRoleBadge').textContent = role;
-        document.getElementById('profileId').textContent = user.id || '-';
-        document.getElementById('profileJoined').textContent = joined;
-
-        document.getElementById('profileAvatar').src = 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&q=80';
-
-        content.style.display = 'flex';
-      } catch (error) {
-        console.error('Failed to load profile:', error);
-        errorDiv.textContent = error.message || 'Failed to load profile';
-        errorDiv.classList.remove('d-none');
-      } finally {
-        loading.style.display = 'none';
-      }
+    if (tmUserBtn && tmUserDropdown) {
+      tmUserBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        tmUserDropdown.classList.toggle('show');
+      });
+      document.addEventListener('click', () => {
+        tmUserDropdown.classList.remove('show');
+      });
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      const token = localStorage.getItem('token');
-      const navLogin = document.getElementById('navLogin');
-      const navRegister = document.getElementById('navRegister');
-      const navDashboard = document.getElementById('navDashboard');
-      const tmNavLoginItem = document.getElementById('tmNavLoginItem');
-      const tmNavRegisterItem = document.getElementById('tmNavRegisterItem');
-      const tmNavDashboardItem = document.getElementById('tmNavDashboardItem');
-      const tmUserMenu = document.getElementById('tmUserMenu');
-      const tmUserBtn = document.getElementById('tmUserBtn');
-      const tmUserName = document.getElementById('tmUserName');
-      const tmUserDropdown = document.getElementById('tmUserDropdown');
-      const tmLogoutBtn = document.getElementById('tmLogoutBtn');
-
-      if (token) {
-        if (navLogin) navLogin.style.display = 'none';
-        if (navRegister) navRegister.style.display = 'none';
-        if (navDashboard) navDashboard.style.display = 'flex';
-        if (tmNavLoginItem) tmNavLoginItem.style.display = 'none';
-        if (tmNavRegisterItem) tmNavRegisterItem.style.display = 'none';
-        if (tmNavDashboardItem) tmNavDashboardItem.style.display = 'flex';
-        if (tmUserMenu) tmUserMenu.style.display = 'block';
-        const user = Auth.getCurrentUser();
-        if (user && tmUserName) tmUserName.textContent = user.name?.split(' ')[0] || 'User';
-      } else {
-        if (tmUserMenu) tmUserMenu.style.display = 'none';
-      }
-
-      if (tmLogoutBtn) {
-        tmLogoutBtn.addEventListener('click', (e) => {
-          e.preventDefault();
-          Auth.logout();
+    const navToggle = document.getElementById('tmNavToggle');
+    const navLinks = document.getElementById('tmNavLinks');
+    if (navToggle && navLinks) {
+      navToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+      });
+      navLinks.querySelectorAll('.tm-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('open');
         });
-      }
+      });
+    }
 
-      if (tmUserBtn && tmUserDropdown) {
-        tmUserBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          tmUserDropdown.classList.toggle('show');
-        });
-        document.addEventListener('click', () => {
-          tmUserDropdown.classList.remove('show');
-        });
-      }
-
-      const navToggle = document.getElementById('tmNavToggle');
-      const navLinks = document.getElementById('tmNavLinks');
-      if (navToggle && navLinks) {
-        navToggle.addEventListener('click', () => {
-          navLinks.classList.toggle('tm-nav-links-open');
-        });
-        navLinks.querySelectorAll('.tm-nav-link').forEach(link => {
-          link.addEventListener('click', () => {
-            navLinks.classList.remove('tm-nav-links-open');
-          });
-        });
-      }
-
-      if (!Auth.requireAuth()) return;
-      loadProfile();
-    });
-  </script>
-  <script src="js/page-effects.js"></script>
-</body>
+    if (!Auth.requireAuth()) return;
+    loadProfile();
+  });
+</script>
+<script src="/js/common-nav.js"></script></body>
 </html>
+

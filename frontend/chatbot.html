@@ -3,169 +3,103 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Travel Assistant - TravelMind AI</title>
+  <title>AI Travel Assistant - TravelMind AI</title>
   <link rel="icon" href="data:,">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
-  <link href="css/style.css" rel="stylesheet">
-  <link href="css/reviews.css" rel="stylesheet">
-  <link href="css/chatbot.css" rel="stylesheet">
-  <link href="css/page-effects.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="/css/design-system.css" rel="stylesheet">
+  <link href="/css/components.css" rel="stylesheet">
+  <link href="/css/layout.css" rel="stylesheet">
+  <link href="/css/pages/chatbot.css" rel="stylesheet">
 </head>
-<body>
-  <header class="tm-header">
-    <nav class="tm-nav">
-      <div class="tm-nav-container">
-        <a class="tm-logo" href="index.html">
-          <i class="fas fa-compass me-2"></i>TravelMind AI
-        </a>
-        <button class="tm-nav-toggle" type="button" aria-label="Toggle navigation" id="tmNavToggle">
-          <span class="tm-nav-toggle-bar"></span>
-          <span class="tm-nav-toggle-bar"></span>
-          <span class="tm-nav-toggle-bar"></span>
-        </button>
-        <ul class="tm-nav-links" id="tmNavLinks">
-          <li class="tm-nav-item"><a class="tm-nav-link" href="index.html">Home</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="destinations.html">Destinations</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="packages.html">Packages</a></li>
+<body class="tm-style-dark tm-chatbot">
+<header class="tm-chatbot-header">
+  <div class="tm-chatbot-title">
+    <div class="tm-chatbot-avatar"><i class="fas fa-robot"></i></div>
+    <h1>AI Travel Assistant</h1>
+    <span class="tm-chatbot-status">Online</span>
+  </div>
+  <button id="clearChatBtn" class="tm-btn tm-btn--ghost tm-btn--sm"><i class="fas fa-trash me-1"></i>Clear Chat</button>
+</header>
 
-<li class="tm-nav-item"><a class="tm-nav-link" href="ai-planner.html">AI Planner</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="budget-calculator.html">Budget Calculator</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="payments.html">Book Now</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link active" href="chatbot.html">AI Assistant</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="my-bookings.html">My Bookings</a></li>
-          <li class="tm-nav-item" id="tmNavLoginItem"><a class="tm-nav-link" href="login.html" id="navLogin">Login</a></li>
-          <li class="tm-nav-item" id="tmNavRegisterItem"><a class="tm-nav-link" href="register.html" id="navRegister">Register</a></li>
-        </ul>
-        <div class="tm-user-menu" id="tmUserMenu" style="display:none;">
-          <button class="tm-user-btn" type="button" id="tmUserBtn" aria-expanded="false" aria-label="User menu">
-            <span id="tmUserName">User</span>
-            <i class="fas fa-chevron-down ms-1"></i>
-          </button>
-          <ul class="tm-user-dropdown" id="tmUserDropdown">
-            <li><a class="tm-user-dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
-            <li><hr class="tm-user-divider"></li>
-            <li><a class="tm-user-dropdown-item text-danger" href="#" id="tmLogoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-  </header>
-
-  <main class="pt-5">
-    <div class="container py-4">
-      <div class="row justify-content-center">
-        <div class="col-12 col-lg-8 col-xl-7">
-          <div class="d-flex justify-content-between align-items-center mb-4">
-            <h1 class="fw-bold mb-0">
-              <i class="fas fa-robot text-primary me-2"></i>AI Travel Assistant
-            </h1>
-            <button id="clearChatBtn" class="btn btn-outline-secondary btn-sm">
-              <i class="fas fa-trash me-1"></i>Clear Chat
-            </button>
-          </div>
-
-          <div id="chatContainer" class="chat-container mb-4">
-            <div id="messagesContainer" class="messages-container">
-              <div class="message bot-message">
-                <div class="message-content">
-                  Hi! I'm your AI Travel Assistant. I can help you find destinations, plan itineraries, check bookings, and more. How can I assist you today?
-                </div>
-                <div class="message-time small text-muted mt-1">
-                  Just now
-                </div>
-              </div>
-            </div>
-
-            <div id="typingIndicator" class="typing-indicator" style="display:none;">
-              <span class="dot"></span>
-              <span class="dot"></span>
-              <span class="dot"></span>
-            </div>
-
-            <div id="suggestionsContainer" class="suggestions-container">
-              <div class="suggestion-chip" onclick="sendSuggestedMessage('Recommend a trip within 10000 rs')">
-                <i class="fas fa-coins me-1"></i>Recommend a trip within ₹10000
-              </div>
-              <div class="suggestion-chip" onclick="sendSuggestedMessage('What are the best destinations for nature lovers?')">
-                <i class="fas fa-tree me-1"></i>Best destinations for nature lovers
-              </div>
-              <div class="suggestion-chip" onclick="sendSuggestedMessage('Show available travel packages')">
-                <i class="fas fa-box me-1"></i>Show available travel packages
-              </div>
-              <div class="suggestion-chip" onclick="sendSuggestedMessage('Help me plan a three-day itinerary')">
-                <i class="fas fa-calendar-days me-1"></i>Plan a 3-day itinerary
-              </div>
-              <div class="suggestion-chip" onclick="sendSuggestedMessage('How can I check my bookings?')">
-                <i class="fas fa-ticket me-1"></i>Check my bookings
-              </div>
-            </div>
-          </div>
-
-          <div id="errorAlert" class="alert alert-danger d-none" role="alert">
-            <i class="fas fa-exclamation-circle me-2"></i>
-            <span id="errorMessage">Something went wrong. Please try again.</span>
-          </div>
-
-          <form id="chatForm" class="chat-form">
-            <div class="input-group">
-              <textarea
-                id="messageInput"
-                class="form-control"
-                placeholder="Type your message... (Enter to send, Shift+Enter for new line)"
-                rows="1"
-                maxlength="2000"
-                autocomplete="off"
-              ></textarea>
-              <button type="submit" class="btn btn-primary" id="sendButton">
-                <span class="btn-text">
-                  <i class="fas fa-paper-plane"></i> Send
-                </span>
-                <span class="spinner-border spinner-border-sm d-none" role="status" id="sendSpinner"></span>
-              </button>
-            </div>
-            <div class="form-text small text-muted mt-1">
-              <span id="charCount">0</span>/2000 characters
-            </div>
-          </form>
+<main class="tm-chatbot-main">
+  <div class="tm-chat-messages" id="chatContainer">
+    <div id="messagesContainer">
+      <div class="tm-message tm-message--bot">
+        <div class="tm-message-avatar"><i class="fas fa-robot"></i></div>
+        <div class="tm-message-bubble">
+          <p class="tm-message-text">Hi! I'm your AI Travel Assistant. I can help you find destinations, plan itineraries, check bookings, and more. How can I assist you today?</p>
+          <span class="tm-message-time">Just now</span>
         </div>
       </div>
     </div>
-  </main>
 
-  <footer class="tm-footer">
-    <div class="tm-footer-main">
-      <a class="tm-footer-brand" href="index.html"><i class="fas fa-compass"></i> TravelMind AI</a>
-      <p class="tm-footer-text">Plan smarter. Travel better. AI-powered itineraries, smart budgets and handpicked destinations for every kind of traveler.</p>
-      <ul class="tm-footer-links">
-        <li><a href="destinations.html"><i class="fas fa-map-marker-alt me-2"></i>Destinations</a></li>
-        <li><a href="packages.html"><i class="fas fa-box me-2"></i>Packages</a></li>
-        <li><a href="ai-planner.html"><i class="fas fa-brain me-2"></i>AI Planner</a></li>
-        <li><a href="budget-calculator.html"><i class="fas fa-calculator me-2"></i>Budget Calculator</a></li>
-      </ul>
-      <div class="tm-social-links tm-footer-social">
-        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-      </div>
-      <div class="tm-footer-contact-row">
-        <span><i class="fas fa-envelope"></i> support@travelmind.ai</span>
-        <span><i class="fas fa-phone"></i> +91 80 1234 5678</span>
-        <span><i class="fas fa-map-marker-alt"></i> Bangalore, India</span>
-      </div>
+    <div id="typingIndicator" class="tm-typing-indicator d-none">
+      <span class="tm-typing-dots"><span></span><span></span><span></span></span>
+      <span>AI is typing...</span>
     </div>
-    <hr class="tm-footer-divider">
-    <div class="tm-footer-bottom">
-      <p class="tm-footer-copy">&copy; 2026 TravelMind AI. All rights reserved.</p>
-      <p class="tm-footer-copy">Plan Smarter. Travel Better.</p>
-    </div>
-  </footer>
+  </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/destination-images.js"></script>
-  <script src="js/chatbot.js"></script>
-  <script src="js/page-effects.js"></script>
-</body>
+  <div class="tm-chat-suggestions" id="suggestionsContainer">
+    <button type="button" class="tm-suggestion-chip" onclick="sendSuggestedMessage('Recommend a trip within 10000 rs')"><i class="fas fa-coins me-1"></i>Recommend a trip within ₹10000</button>
+    <button type="button" class="tm-suggestion-chip" onclick="sendSuggestedMessage('What are the best destinations for nature lovers?')"><i class="fas fa-tree me-1"></i>Best destinations for nature lovers</button>
+    <button type="button" class="tm-suggestion-chip" onclick="sendSuggestedMessage('Show available travel packages')"><i class="fas fa-box me-1"></i>Show available travel packages</button>
+    <button type="button" class="tm-suggestion-chip" onclick="sendSuggestedMessage('Help me plan a three-day itinerary')"><i class="fas fa-calendar-days me-1"></i>Plan a 3-day itinerary</button>
+    <button type="button" class="tm-suggestion-chip" onclick="sendSuggestedMessage('How can I check my bookings?')"><i class="fas fa-ticket me-1"></i>Check my bookings</button>
+  </div>
+
+  <div id="errorAlert" class="tm-alert tm-alert--error d-none" role="alert" style="padding:var(--tm-space-3) var(--tm-space-4);margin:0;border-top:1px solid var(--border);">
+    <i class="fas fa-exclamation-circle me-2"></i>
+    <span id="errorMessage">Something went wrong. Please try again.</span>
+  </div>
+
+  <div class="tm-chat-input-area">
+    <form id="chatForm" class="tm-chat-input-wrapper" novalidate>
+      <textarea id="messageInput" class="tm-chat-input" placeholder="Type your message... (Enter to send, Shift+Enter for new line)" rows="1" maxlength="2000" autocomplete="off"></textarea>
+      <button type="submit" class="tm-chat-send" id="sendButton" aria-label="Send message">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </form>
+    <div class="form-text small text-muted" style="text-align: right; margin-top: var(--tm-space-1);"><span id="charCount">0</span>/2000 characters</div>
+  </div>
+</main>
+
+<footer class="tm-footer">
+  <div class="tm-footer-main">
+    <a class="tm-footer-brand" href="/index.html"><i class="fas fa-compass"></i> TravelMind AI</a>
+    <p class="tm-footer-text">Plan smarter. Travel better. AI-powered itineraries, smart budgets and handpicked destinations for every kind of traveler.</p>
+    <ul class="tm-footer-links">
+      <li><a href="/destinations.html"><i class="fas fa-map-marker-alt me-2"></i>Destinations</a></li>
+      <li><a href="/packages.html"><i class="fas fa-box me-2"></i>Packages</a></li>
+      <li><a href="/ai-planner.html"><i class="fas fa-brain me-2"></i>AI Planner</a></li>
+      <li><a href="/budget-calculator.html"><i class="fas fa-calculator me-2"></i>Budget Calculator</a></li>
+    </ul>
+    <div class="tm-social-links tm-footer-social">
+      <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+    <div class="tm-footer-contact-row">
+      <span><i class="fas fa-envelope"></i> support@travelmind.ai</span>
+      <span><i class="fas fa-phone"></i> +91 80 1234 5678</span>
+      <span><i class="fas fa-map-marker-alt"></i> Bangalore, India</span>
+    </div>
+  </div>
+  <hr class="tm-footer-divider">
+  <div class="tm-footer-bottom">
+    <p class="tm-footer-copy">&copy; 2026 TravelMind AI. All rights reserved.</p>
+    <p class="tm-footer-copy">Plan Smarter. Travel Better.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/destination-images.js"></script>
+<script src="/js/chatbot.js"></script>
+<script src="/js/common-nav.js"></script></body>
 </html>
+

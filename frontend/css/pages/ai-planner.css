@@ -1,0 +1,386 @@
+/*
+ * TravelMind AI - AI Planner Page Styles (Clean Light Style)
+ */
+
+.tm-style-clean .tm-planner {
+  min-height: 100vh;
+}
+
+.tm-style-clean .tm-planner-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--tm-z-sticky);
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+  padding: var(--tm-space-4) var(--tm-space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--tm-space-4);
+  flex-wrap: wrap;
+}
+
+.tm-style-clean .tm-planner-title {
+  font-size: var(--tm-text-xl);
+  font-weight: var(--tm-font-weight-bold);
+  color: var(--text);
+  margin: 0;
+}
+
+.tm-style-clean .tm-planner-main {
+  padding: var(--tm-space-6);
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: var(--tm-space-6);
+  min-height: calc(100vh - 80px);
+}
+
+@media (max-width: 1200px) {
+  .tm-style-clean .tm-planner-main {
+    grid-template-columns: 340px 1fr;
+  }
+}
+
+@media (max-width: 992px) {
+  .tm-style-clean .tm-planner-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sidebar / Form */
+.tm-style-clean .tm-planner-form {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: var(--tm-space-6);
+  box-shadow: var(--shadow-sm);
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+}
+
+.tm-style-clean .tm-form-section {
+  margin-bottom: var(--tm-space-6);
+  padding-bottom: var(--tm-space-6);
+  border-bottom: 1px solid var(--border);
+}
+
+.tm-style-clean .tm-form-section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.tm-style-clean .tm-form-section-title {
+  font-size: var(--tm-text-sm);
+  font-weight: var(--tm-font-weight-semibold);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--tm-space-4);
+}
+
+.tm-style-clean .tm-form-group {
+  margin-bottom: var(--tm-space-4);
+}
+
+.tm-style-clean .tm-form-label {
+  display: block;
+  font-size: var(--tm-text-sm);
+  font-weight: var(--tm-font-weight-medium);
+  color: var(--text);
+  margin-bottom: var(--tm-space-2);
+}
+
+.tm-style-clean .tm-form-control,
+.tm-style-clean .tm-select {
+  width: 100%;
+  padding: var(--tm-space-3) var(--tm-space-4);
+  font-size: var(--tm-text-base);
+  font-family: var(--tm-font-sans);
+  color: var(--text);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color var(--tm-transition-fast), box-shadow var(--tm-transition-fast);
+}
+
+.tm-style-clean .tm-form-control:focus,
+.tm-style-clean .tm-select:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 15%, transparent);
+}
+
+.tm-style-clean .tm-form-control::placeholder {
+  color: var(--text-muted);
+}
+
+.tm-style-clean .tm-date-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--tm-space-3);
+}
+
+.tm-style-clean .tm-budget-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--tm-space-3);
+}
+
+.tm-style-clean .tm-interests-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--tm-space-2);
+}
+
+.tm-style-clean .tm-interest-item {
+  display: flex;
+  align-items: center;
+  gap: var(--tm-space-2);
+  padding: var(--tm-space-2) var(--tm-space-3);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all var(--tm-transition-fast);
+}
+
+.tm-style-clean .tm-interest-item:hover {
+  border-color: var(--primary);
+  background: var(--info-soft);
+}
+
+.tm-style-clean .tm-interest-item input {
+  accent-color: var(--primary);
+}
+
+.tm-style-clean .tm-interest-item label {
+  font-size: var(--tm-text-sm);
+  color: var(--text);
+  cursor: pointer;
+  margin: 0;
+}
+
+.tm-style-clean .tm-btn-generate {
+  width: 100%;
+  padding: var(--tm-space-4);
+  font-size: var(--tm-text-base);
+  font-weight: var(--tm-font-weight-semibold);
+  margin-top: var(--tm-space-2);
+}
+
+/* Itinerary preview */
+.tm-style-clean .tm-itinerary-preview {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.tm-style-clean .tm-itinerary-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--tm-space-4) var(--tm-space-6);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.tm-style-clean .tm-itinerary-header h2 {
+  font-size: var(--tm-text-lg);
+  font-weight: var(--tm-font-weight-semibold);
+  color: var(--text);
+  margin: 0;
+}
+
+.tm-style-clean .tm-itinerary-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--tm-space-6);
+}
+
+.tm-style-clean .tm-itinerary-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 400px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.tm-style-clean .tm-empty-icon {
+  font-size: 4rem;
+  color: var(--text-muted);
+  margin-bottom: var(--tm-space-4);
+}
+
+.tm-style-clean .tm-itinerary-empty h3 {
+  color: var(--text);
+  margin-bottom: var(--tm-space-2);
+}
+
+.tm-style-clean .tm-itinerary-empty p {
+  margin-bottom: var(--tm-space-6);
+  max-width: 300px;
+}
+
+.tm-style-clean .tm-day {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--tm-space-4);
+  overflow: hidden;
+}
+
+.tm-style-clean .tm-day:last-child {
+  margin-bottom: 0;
+}
+
+.tm-style-clean .tm-day-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--tm-space-4) var(--tm-space-5);
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+}
+
+.tm-style-clean .tm-day-title {
+  font-size: var(--tm-text-base);
+  font-weight: var(--tm-font-weight-semibold);
+  color: var(--text);
+  margin: 0;
+}
+
+.tm-style-clean .tm-day-date {
+  font-size: var(--tm-text-sm);
+  color: var(--text-secondary);
+}
+
+.tm-style-clean .tm-day-activities {
+  padding: var(--tm-space-4) var(--tm-space-5);
+}
+
+.tm-style-clean .tm-activity {
+  display: flex;
+  gap: var(--tm-space-3);
+  padding: var(--tm-space-3) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.tm-style-clean .tm-activity:last-child {
+  border-bottom: none;
+}
+
+.tm-style-clean .tm-activity-time {
+  font-size: var(--tm-text-sm);
+  font-weight: var(--tm-font-weight-semibold);
+  color: var(--primary);
+  min-width: 80px;
+  padding-top: 2px;
+}
+
+.tm-style-clean .tm-activity-info {
+  flex: 1;
+}
+
+.tm-style-clean .tm-activity-title {
+  font-size: var(--tm-text-sm);
+  font-weight: var(--tm-font-weight-medium);
+  color: var(--text);
+  margin: 0 0 var(--tm-space-1);
+}
+
+.tm-style-clean .tm-activity-location {
+  font-size: var(--tm-text-xs);
+  color: var(--text-secondary);
+}
+
+.tm-style-clean .tm-activity-type {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tm-space-1);
+  padding: var(--tm-space-1) var(--tm-space-2);
+  background: var(--info-soft);
+  color: var(--info-text);
+  border-radius: var(--radius-full);
+  font-size: var(--tm-text-xs);
+  font-weight: var(--tm-font-weight-medium);
+}
+
+.tm-style-clean .tm-itinerary-actions {
+  display: flex;
+  gap: var(--tm-space-3);
+  padding: var(--tm-space-4) var(--tm-space-6);
+  border-top: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.tm-style-clean .tm-itinerary-actions .tm-btn {
+  flex: 1;
+  justify-content: center;
+}
+
+/* Loading state */
+.tm-style-clean .tm-itinerary-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--tm-space-12);
+  text-align: center;
+}
+
+.tm-style-clean .tm-spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: tm-spin 1s linear infinite;
+  margin-bottom: var(--tm-space-4);
+}
+
+.tm-style-clean .tm-itinerary-loading p {
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+@keyframes tm-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .tm-style-clean .tm-planner-header {
+    padding: var(--tm-space-3) var(--tm-space-4);
+  }
+
+  .tm-style-clean .tm-planner-main {
+    padding: var(--tm-space-4);
+  }
+
+  .tm-style-clean .tm-planner-form {
+    position: static;
+    padding: var(--tm-space-4);
+  }
+
+  .tm-style-clean .tm-date-row,
+  .tm-style-clean .tm-budget-row {
+    grid-template-columns: 1fr;
+  }
+
+  .tm-style-clean .tm-interests-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tm-style-clean .tm-itinerary-actions {
+    flex-direction: column;
+  }
+}

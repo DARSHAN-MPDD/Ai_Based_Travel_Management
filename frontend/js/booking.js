@@ -38,30 +38,45 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   document.getElementById('travel_date').min = new Date().toISOString().split('T')[0];
+  document.getElementById('return_date').min = new Date().toISOString().split('T')[0];
 
   const today = new Date().toISOString().split('T')[0];
   document.getElementById('travel_date').value = today;
 
-  await loadPackages();
-  setupFormHandlers();
+  // Parse URL params
+  const urlParams = new URLSearchParams(window.location.search);
+  const presetPackageId = urlParams.get('package_id');
+  const presetDepartureCity = urlParams.get('departure_city');
+  const presetDepartureState = urlParams.get('departure_state');
+  const presetTransportMode = urlParams.get('transport_mode');
+  const presetTravelers = urlParams.get('travelers');
+  const presetTravelDate = urlParams.get('travel_date');
+  const presetReturnDate = urlParams.get('return_date');
+
+  if (presetTravelDate) document.getElementById('travel_date').value = presetTravelDate;
+  if (presetReturnDate) document.getElementById('return_date').value = presetReturnDate;
+  if (presetTravelers) document.getElementById('travelers').value = presetTravelers;
+
+  await loadPackages(presetPackageId);
+  setupFormHandlers(presetDepartureCity, presetDepartureState, presetTransportMode);
 });
 
 let selectedPackage = null;
+let pricingBreakdown = null;
 
-// Render a package thumbnail using the shared destination image mapping.
-// Falls back to the DB image_url, then to a stable stock photo on error.
-function renderPackageImage(pkg) {
-  const destName = pkg.destination_name || 'destination';
-  const chain = DestinationImages ? DestinationImages.getImageChain(destName) : [];
-  const primary = pkg.image_url || (chain.length ? chain[0] : 'https://images.unsplash.com/photo-1526525108745-5f7e7a9c1f7e?w=300&q=80');
-  const fallbacks = chain.filter(url => url !== primary);
-  const fb1 = fallbacks[0] || 'https://images.unsplash.com/photo-1526525108745-5f7e7a9c1f7e?w=300&q=80';
-  const fb2 = fallbacks[1] || fb1;
-
-  return `<img src="${primary}" alt="${escapeHtml(pkg.name)}" class="img-fluid rounded mt-2" style="max-height: 100px; object-fit: cover;" onerror="this.onerror=null;this.src='${fb1}';this.onerror=function(){this.src='${fb2}';}">`;
+function escapeHtml(text) {
+  if (text === null || text === undefined) return '';
+  const div = document.createElement('div');
+  div.textContent = String(text);
+  return div.innerHTML;
 }
 
-async function loadPackages() {
+function formatCurrency(amount) {
+  if (amount === null || amount === undefined) return '₹0';
+  return '₹' + Number(amount).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+}
+
+async function loadPackages(presetId = null) {
   const loading = document.getElementById('packagesLoading');
   const errorDiv = document.getElementById('packagesError');
   const list = document.getElementById('packagesList');
@@ -78,8 +93,7 @@ async function loadPackages() {
         <div class="text-center py-4">
           <i class="fas fa-box fa-3x text-muted mb-3"></i>
           <p class="text-muted">No packages available</p>
-        </div>
-      `;
+        </div>`;
       return;
     }
 
@@ -94,7 +108,6 @@ async function loadPackages() {
           <span><i class="fas fa-clock me-1"></i>${pkg.duration_days} days</span>
           <span><i class="fas fa-users me-1"></i>Max ${pkg.max_travelers}</span>
         </div>
-        ${renderPackageImage(pkg)}
       </div>
     `).join('');
 
@@ -114,6 +127,14 @@ async function loadPackages() {
         updateSubmitButton();
       });
     });
+
+    // Auto-select preset package
+    if (presetId) {
+      const presetOption = document.querySelector(`[data-package-id="${presetId}"]`);
+      if (presetOption) {
+        presetOption.click();
+      }
+    }
   } catch (error) {
     console.error('Failed to load packages:', error);
     errorDiv.textContent = error.message || 'Failed to load packages';
@@ -123,12 +144,102 @@ async function loadPackages() {
   }
 }
 
-function setupFormHandlers() {
+async function fetchPricing(packageId, departureCity, departureState, travelers, transportMode, travelDate) {
+  try {
+    const params = new URLSearchParams();
+    params.append('departure_city', departureCity || '');
+    params.append('departure_state', departureState || '');
+    params.append('travelers', travelers);
+    if (transportMode) params.append('transport_mode', transportMode);
+    if (travelDate) params.append('travel_date', travelDate);
+
+    const res = await Auth.apiRequest(`/pricing/packages/${packageId}?${params.toString()}`);
+    if (res.success) {
+      pricingBreakdown = res.data.breakdown;
+      return res.data.breakdown;
+    }
+    return null;
+  } catch (e) {
+    console.warn('Pricing fetch failed:', e);
+    return null;
+  }
+}
+
+function setupFormHandlers(presetDepartureCity, presetDepartureState, presetTransportMode) {
   const form = document.getElementById('bookForm');
   const errorAlert = document.getElementById('errorAlert');
 
-  document.getElementById('travelers').addEventListener('change', updateSummary);
-  document.getElementById('travelers').addEventListener('input', updateSummary);
+  // Add departure fields to form DOM
+  const bookingDetails = document.querySelector('.row.g-3');
+  if (bookingDetails && !document.getElementById('departure_city')) {
+    const departureHtml = `
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Departure City <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" id="departure_city" value="${escapeHtml(presetDepartureCity || '')}" placeholder="e.g. Bengaluru" required>
+        <div class="form-text">City you are travelling from</div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Departure State <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" id="departure_state" value="${escapeHtml(presetDepartureState || '')}" placeholder="e.g. Karnataka" required>
+        <div class="form-text">State of departure city</div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Transport Mode</label>
+        <select class="form-select" id="transport_mode">
+          <option value="">Select mode</option>
+          <option value="train">Train</option>
+          <option value="bus">Bus</option>
+          <option value="flight">Flight</option>
+          <option value="private_car">Private Car</option>
+          <option value="self_drive">Self-Drive</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Return Date</label>
+        <input type="date" class="form-control" id="return_date">
+        <div class="form-text">Optional return date</div>
+      </div>
+    `;
+    bookingDetails.insertAdjacentHTML('afterend', departureHtml);
+  }
+
+  if (presetTransportMode) {
+    const sel = document.getElementById('transport_mode');
+    if (sel) sel.value = presetTransportMode;
+  }
+
+  document.getElementById('travelers').addEventListener('change', handleTravelersChange);
+  document.getElementById('travelers').addEventListener('input', handleTravelersChange);
+  document.getElementById('departure_city')?.addEventListener('change', handleDepartureChange);
+  document.getElementById('departure_state')?.addEventListener('change', handleDepartureChange);
+  document.getElementById('transport_mode')?.addEventListener('change', handleTransportChange);
+  document.getElementById('travel_date')?.addEventListener('change', handleDateChange);
+  document.getElementById('return_date')?.addEventListener('change', handleDateChange);
+
+  async function handleTravelersChange() { await refreshPricing(); updateSummary(); }
+  async function handleDepartureChange() { await refreshPricing(); updateSummary(); }
+  async function handleTransportChange() { await refreshPricing(); updateSummary(); }
+  async function handleDateChange() { await refreshPricing(); updateSummary(); }
+
+  async function refreshPricing() {
+    if (!selectedPackage) return;
+    const departureCity = document.getElementById('departure_city').value.trim();
+    const departureState = document.getElementById('departure_state').value.trim();
+    const travelers = document.getElementById('travelers').value;
+    const transportMode = document.getElementById('transport_mode').value;
+    const travelDate = document.getElementById('travel_date').value;
+
+    if (!departureCity || !departureState) {
+      pricingBreakdown = null;
+      updateSummary();
+      return;
+    }
+
+    const b = await fetchPricing(selectedPackage.id, departureCity, departureState, travelers, transportMode, travelDate);
+    if (b) {
+      updateSummaryWithBreakdown(b);
+    }
+  }
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -143,6 +254,10 @@ function setupFormHandlers() {
     const travelDate = document.getElementById('travel_date').value;
     const travelers = parseInt(document.getElementById('travelers').value);
     const specialRequests = document.getElementById('special_requests').value.trim();
+    const departureCity = document.getElementById('departure_city').value.trim();
+    const departureState = document.getElementById('departure_state').value.trim();
+    const transportMode = document.getElementById('transport_mode').value;
+    const returnDate = document.getElementById('return_date').value;
 
     if (!travelDate) {
       errorAlert.textContent = 'Please select a travel date';
@@ -153,6 +268,12 @@ function setupFormHandlers() {
     const today = new Date().toISOString().split('T')[0];
     if (travelDate < today) {
       errorAlert.textContent = 'Travel date must be in the future';
+      errorAlert.classList.remove('d-none');
+      return;
+    }
+
+    if (!departureCity || !departureState) {
+      errorAlert.textContent = 'Departure city and state are required';
       errorAlert.classList.remove('d-none');
       return;
     }
@@ -177,7 +298,11 @@ function setupFormHandlers() {
       const payload = {
         package_id: selectedPackage.id,
         travel_date: travelDate,
-        travelers: travelers
+        travelers: travelers,
+        departure_city: departureCity,
+        departure_state: departureState,
+        transport_mode: transportMode || null,
+        return_date: returnDate || null
       };
 
       if (specialRequests) {
@@ -190,7 +315,7 @@ function setupFormHandlers() {
       });
 
       if (response.success && response.data) {
-        displayBookingResult(response.data);
+        displayBookingResult(response.data, pricingBreakdown);
       } else {
         errorAlert.textContent = response.message || 'Failed to create booking';
         errorAlert.classList.remove('d-none');
@@ -207,11 +332,47 @@ function setupFormHandlers() {
 
 function updateSummary() {
   const summary = document.getElementById('selectedPackage');
+  if (!selectedPackage) return;
 
-  if (selectedPackage) {
-    const travelers = parseInt(document.getElementById('travelers').value) || 1;
+  const travelers = parseInt(document.getElementById('travelers').value) || 1;
+
+  if (pricingBreakdown) {
+    summary.innerHTML = `
+      <div class="d-flex justify-content-between mb-2">
+        <span class="text-muted">Package:</span>
+        <strong>${escapeHtml(selectedPackage.name)}</strong>
+      </div>
+      <div class="d-flex justify-content-between mb-2">
+        <span class="text-muted">Destination:</span>
+        <strong>${escapeHtml(selectedPackage.destination)}</strong>
+      </div>
+      <div class="d-flex justify-content-between mb-2">
+        <span class="text-muted">Departure:</span>
+        <strong>${document.getElementById('departure_city').value || '-'}</strong>
+      </div>
+      <div class="d-flex justify-content-between mb-2">
+        <span class="text-muted">Travelers:</span>
+        <strong>${travelers}</strong>
+      </div>
+      <div class="d-flex justify-content-between mb-2">
+        <span class="text-muted">Transport:</span>
+        <strong>${document.getElementById('transport_mode').value || '-'}</strong>
+      </div>
+      <hr>
+      <div class="d-flex justify-content-between mb-1">
+        <span class="text-muted small">Estimated per person:</span>
+        <strong class="small">${formatCurrency(pricingBreakdown.total_per_person)}</strong>
+      </div>
+      <div class="d-flex justify-content-between">
+        <span class="fw-bold">Estimated Total:</span>
+        <strong class="text-primary fs-5">${formatCurrency(pricingBreakdown.total_booking)}</strong>
+      </div>
+      <div class="form-text small text-warning">
+        <i class="fas fa-exclamation-triangle me-1"></i> Price is an estimate. Final amount confirmed on booking.
+      </div>
+    `;
+  } else {
     const total = selectedPackage.price * travelers;
-
     summary.innerHTML = `
       <div class="d-flex justify-content-between mb-2">
         <span class="text-muted">Package:</span>
@@ -230,16 +391,26 @@ function updateSummary() {
         <span class="fw-bold">Total:</span>
         <strong class="text-primary fs-5">${formatCurrency(total)}</strong>
       </div>
+      <div class="form-text small text-muted">
+        Select departure city to see detailed price breakdown.
+      </div>
     `;
   }
 }
 
-function updateSubmitButton() {
-  const submitBtn = document.getElementById('submitBtn');
-  submitBtn.disabled = !selectedPackage;
+function updateSummaryWithBreakdown(b) {
+  pricingBreakdown = b;
+  updateSummary();
 }
 
-function displayBookingResult(booking) {
+function updateSubmitButton() {
+  const submitBtn = document.getElementById('submitBtn');
+  const hasPackage = !!selectedPackage;
+  const hasDeparture = !!document.getElementById('departure_city')?.value && !!document.getElementById('departure_state')?.value;
+  submitBtn.disabled = !hasPackage || !hasDeparture;
+}
+
+function displayBookingResult(booking, breakdown) {
   document.getElementById('resultBookingId').textContent = booking.booking_id;
   document.getElementById('resultPackage').textContent = booking.package_name;
   document.getElementById('resultDestination').textContent = booking.destination_name;
@@ -251,16 +422,4 @@ function displayBookingResult(booking) {
   document.getElementById('errorAlert').classList.add('d-none');
 
   document.getElementById('bookingResult').scrollIntoView({ behavior: 'smooth' });
-}
-
-function escapeHtml(text) {
-  if (text === null || text === undefined) return '';
-  const div = document.createElement('div');
-  div.textContent = String(text);
-  return div.innerHTML;
-}
-
-function formatCurrency(amount) {
-  if (amount === null || amount === undefined) return '₹0';
-  return '₹' + Number(amount).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
 }

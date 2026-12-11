@@ -95,6 +95,7 @@ const getPackages = async (req, res) => {
              tp.max_travelers, tp.is_active, tp.created_at, tp.updated_at, tp.category,
              d.name AS destination_name, d.location AS destination_location,
              d.category AS destination_category, d.image_url AS destination_image,
+             COALESCE(d.cover_image, d.image_url, (SELECT di.image_path FROM destination_images di WHERE di.destination_id = d.id ORDER BY di.is_cover DESC, di.display_order ASC LIMIT 1)) AS destination_cover,
              d.slug AS destination_slug, s.slug AS state_slug, s.name AS state_name
       FROM travel_packages tp
       JOIN destinations d ON tp.destination_id = d.id
@@ -147,6 +148,7 @@ const getPackageById = async (req, res) => {
               d.name AS destination_name, d.location AS destination_location,
               d.category AS destination_category, d.description AS destination_description,
               d.image_url AS destination_image, d.slug AS destination_slug,
+              COALESCE(d.cover_image, d.image_url, (SELECT di.image_path FROM destination_images di WHERE di.destination_id = d.id ORDER BY di.is_cover DESC, di.display_order ASC LIMIT 1)) AS destination_cover,
               s.slug AS state_slug, s.name AS state_name
        FROM travel_packages tp
        JOIN destinations d ON tp.destination_id = d.id

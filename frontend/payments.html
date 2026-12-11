@@ -3,311 +3,264 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Payment - TravelMind AI</title>
+  <title>Payment - TravelMind AI</title>
   <link rel="icon" href="data:,">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
-  <link href="css/style.css" rel="stylesheet">
-  <link href="css/payment.css" rel="stylesheet">
-  <link href="css/page-effects.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="/css/design-system.css" rel="stylesheet">
+  <link href="/css/components.css" rel="stylesheet">
+  <link href="/css/layout.css" rel="stylesheet">
+  <link href="/css/pages/payment.css" rel="stylesheet">
 </head>
-<body>
-  <header class="tm-header">
-    <nav class="tm-nav">
-      <div class="tm-nav-container">
-        <a class="tm-logo" href="index.html">
-          <i class="fas fa-compass me-2"></i>TravelMind AI
-        </a>
-        <button class="tm-nav-toggle" type="button" aria-label="Toggle navigation" id="tmNavToggle">
-          <span class="tm-nav-toggle-bar"></span>
-          <span class="tm-nav-toggle-bar"></span>
-          <span class="tm-nav-toggle-bar"></span>
-        </button>
-        <ul class="tm-nav-links" id="tmNavLinks">
-          <li class="tm-nav-item"><a class="tm-nav-link" href="index.html">Home</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="destinations.html">Destinations</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="packages.html">Packages</a></li>
-<li class="tm-nav-item"><a class="tm-nav-link" href="ai-planner.html">AI Planner</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="budget-calculator.html">Budget Calculator</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link active" href="payments.html">Book Now</a></li>
-          <li class="tm-nav-item" id="tmNavLoginItem"><a class="tm-nav-link" href="login.html" id="navLogin">Login</a></li>
-          <li class="tm-nav-item" id="tmNavRegisterItem"><a class="tm-nav-link" href="register.html" id="navRegister">Register</a></li>
-          <li class="tm-nav-item" id="tmNavDashboardItem" style="display:none;"><a class="tm-nav-link tm-nav-cta" href="dashboard.html" id="navDashboard">Dashboard</a></li>
-        </ul>
-        <div class="tm-user-menu" id="tmUserMenu" style="display:none;">
-          <button class="tm-user-btn" type="button" id="tmUserBtn" aria-expanded="false" aria-label="User menu">
-            <span id="tmUserName">User</span>
-            <i class="fas fa-chevron-down ms-1"></i>
+<body class="tm-style-clean tm-payment">
+<header class="tm-payment-header">
+  <h1 class="tm-payment-title">Complete Your Payment</h1>
+  <a href="/booking.html" class="tm-btn tm-btn--ghost tm-btn--sm"><i class="fas fa-arrow-left me-1"></i> Back to Booking</a>
+</header>
+
+<main class="tm-payment-main">
+  <div class="container" style="width: 100%; max-width: none; padding: 0;">
+    <div id="paymentResult" style="display: none;">
+      <div class="tm-payment-form" style="max-width: 700px; margin: 0 auto;">
+        <div class="tm-card-body text-center py-6">
+          <div class="mb-4" style="font-size:3rem;color:var(--success);"><i class="fas fa-check"></i></div>
+          <h2 class="fw-bold mb-1">Payment Successful</h2>
+          <p class="text-muted mb-4">Your booking has been confirmed</p>
+
+          <div class="row g-3 mb-4 justify-content-center">
+            <div class="col-6 col-md-2">
+              <div class="tm-summary-card">
+                <div class="tm-summary-header"><span class="label">Booking ID</span><span class="value" id="paymentBookingId">-</span></div>
+              </div>
+            </div>
+            <div class="col-6 col-md-2">
+              <div class="tm-summary-card">
+                <div class="tm-summary-header"><span class="label">Amount Paid</span><span class="value" id="paymentAmount">-</span></div>
+              </div>
+            </div>
+            <div class="col-6 col-md-2">
+              <div class="tm-summary-card">
+                <div class="tm-summary-header"><span class="label">Method</span><span class="value" id="paymentMethodLabel">-</span></div>
+              </div>
+            </div>
+            <div class="col-6 col-md-2">
+              <div class="tm-summary-card">
+                <div class="tm-summary-header"><span class="label">Transaction</span><span class="value" id="paymentTxnId">-</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-center gap-2 flex-wrap">
+            <a href="/my-bookings.html" class="tm-btn tm-btn--primary"><i class="fas fa-ticket-alt me-2"></i>View My Bookings</a>
+            <a href="/packages.html" class="tm-btn tm-btn--outline"><i class="fas fa-box me-2"></i>Book Another Trip</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="paymentFormWrap">
+      <form id="paymentForm" novalidate>
+        <div class="tm-payment-title-section">
+          <h2>Payment Method</h2>
+          <p>Choose your preferred payment method to complete the booking.</p>
+        </div>
+
+        <div class="tm-payment-methods">
+          <label class="tm-section-label">Select Payment Method</label>
+          <div class="tm-payment-options">
+            <label class="tm-payment-option tm-payment-option--card">
+              <input type="radio" name="payment_method" value="card" checked>
+              <div class="tm-payment-icon"><i class="fas fa-credit-card"></i></div>
+              <div class="tm-payment-info">
+                <p class="tm-payment-name">Credit / Debit Card</p>
+                <p class="tm-payment-description">Visa, Mastercard, RuPay, Amex</p>
+              </div>
+            </label>
+            <label class="tm-payment-option tm-payment-option--upi">
+              <input type="radio" name="payment_method" value="upi">
+              <div class="tm-payment-icon"><i class="fas fa-qrcode"></i></div>
+              <div class="tm-payment-info">
+                <p class="tm-payment-name">UPI</p>
+                <p class="tm-payment-description">Google Pay, PhonePe, Paytm, BHIM</p>
+              </div>
+            </label>
+            <label class="tm-payment-option tm-payment-option--wallet">
+              <input type="radio" name="payment_method" value="wallet">
+              <div class="tm-payment-icon"><i class="fas fa-wallet"></i></div>
+              <div class="tm-payment-info">
+                <p class="tm-payment-name">Digital Wallet</p>
+                <p class="tm-payment-description">Paytm, Amazon Pay, MobiKwik</p>
+              </div>
+            </label>
+            <label class="tm-payment-option tm-payment-option--netbanking">
+              <input type="radio" name="payment_method" value="netbanking">
+              <div class="tm-payment-icon"><i class="fas fa-university"></i></div>
+              <div class="tm-payment-info">
+                <p class="tm-payment-name">Net Banking</p>
+                <p class="tm-payment-description">All major banks supported</p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Card Form -->
+        <div class="tm-card-form active" id="cardForm">
+          <div class="tm-form-group">
+            <label class="tm-form-label" for="card_number">Card Number</label>
+            <div class="tm-card-number-wrapper">
+              <input type="text" class="tm-form-control" id="card_number" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456">
+              <span class="tm-card-brand"><i class="fas fa-credit-card"></i></span>
+            </div>
+          </div>
+          <div class="tm-form-row tm-form-row--2 tm-card-expiry-cvv">
+            <div class="tm-form-group">
+              <label class="tm-form-label" for="card_expiry">Expiry</label>
+              <input type="text" class="tm-form-control" id="card_expiry" maxlength="5" placeholder="MM/YY">
+            </div>
+            <div class="tm-form-group">
+              <label class="tm-form-label" for="card_cvv">CVV</label>
+              <input type="password" class="tm-form-control" id="card_cvv" inputmode="numeric" maxlength="4" placeholder="CVV">
+            </div>
+          </div>
+        </div>
+
+        <!-- UPI Form -->
+        <div class="tm-upi-form" id="upiForm">
+          <div class="tm-form-group tm-upi-input-wrapper">
+            <label class="tm-form-label" for="upi_id">UPI ID</label>
+            <input type="text" class="tm-form-control" id="upi_id" maxlength="100" placeholder="yourname@bank">
+          </div>
+          <div class="tm-form-group">
+            <label class="tm-form-label">Quick UPI Apps</label>
+            <div class="tm-upi-apps">
+              <button type="button" class="tm-upi-app" data-upi="gpay@upi"><i class="fab fa-google-pay me-1"></i>Google Pay</button>
+              <button type="button" class="tm-upi-app" data-upi="phonepe@upi"><i class="fas fa-phone me-1"></i>PhonePe</button>
+              <button type="button" class="tm-upi-app" data-upi="paytm@upi"><i class="fas fa-wallet me-1"></i>Paytm</button>
+              <button type="button" class="tm-upi-app" data-upi="bhim@upi"><i class="fas fa-university me-1"></i>BHIM</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wallet Form -->
+        <div class="tm-wallet-form" id="walletForm">
+          <div class="tm-wallet-options">
+            <label class="tm-wallet-option">
+              <input type="radio" name="wallet_provider" value="paytm" checked>
+              <div class="tm-wallet-icon"><i class="fas fa-wallet"></i></div>
+              <div class="tm-wallet-info">
+                <p class="tm-wallet-name">Paytm Wallet</p>
+                <p class="tm-wallet-balance">Balance: ₹2,500.00</p>
+              </div>
+            </label>
+            <label class="tm-wallet-option">
+              <input type="radio" name="wallet_provider" value="amazon_pay">
+              <div class="tm-wallet-icon"><i class="fab fa-amazon"></i></div>
+              <div class="tm-wallet-info">
+                <p class="tm-wallet-name">Amazon Pay</p>
+                <p class="tm-wallet-balance">Balance: ₹1,200.00</p>
+              </div>
+            </label>
+            <label class="tm-wallet-option">
+              <input type="radio" name="wallet_provider" value="mobikwik">
+              <div class="tm-wallet-icon"><i class="fas fa-mobile-alt"></i></div>
+              <div class="tm-wallet-info">
+                <p class="tm-wallet-name">MobiKwik</p>
+                <p class="tm-wallet-balance">Balance: ₹850.00</p>
+              </div>
+            </label>
+            <label class="tm-wallet-option">
+              <input type="radio" name="wallet_provider" value="freecharge">
+              <div class="tm-wallet-icon"><i class="fas fa-bolt"></i></div>
+              <div class="tm-wallet-info">
+                <p class="tm-wallet-name">Freecharge</p>
+                <p class="tm-wallet-balance">Balance: ₹600.00</p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Net Banking Form -->
+        <div class="tm-card-form" id="netbankingForm">
+          <div class="tm-form-group">
+            <label class="tm-form-label" for="bank_name">Select Bank</label>
+            <select class="tm-form-control tm-select" id="bank_name">
+              <option value="">Choose your bank</option>
+              <option>State Bank of India</option>
+              <option>HDFC Bank</option>
+              <option>ICICI Bank</option>
+              <option>Axis Bank</option>
+              <option>Kotak Mahindra Bank</option>
+              <option>Punjab National Bank</option>
+              <option>Bank of Baroda</option>
+              <option>Canara Bank</option>
+              <option>Other Bank</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tm-security-notice">
+          <i class="fas fa-lock tm-security-icon"></i>
+          <p class="tm-security-text">Your payment information is encrypted and secure. This is a demo checkout.</p>
+        </div>
+
+        <div id="paymentError" class="tm-alert tm-alert--error d-none" role="alert"></div>
+
+        <div class="tm-form-actions">
+          <button type="button" class="tm-btn tm-btn--secondary" id="backToBookingBtn"><i class="fas fa-arrow-left me-1"></i>Back to Booking</button>
+          <button type="submit" class="tm-btn tm-btn--primary" id="payBtn">
+            <i class="fas fa-lock me-2"></i>Pay Now
           </button>
-          <ul class="tm-user-dropdown" id="tmUserDropdown">
-            <li><a class="tm-user-dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
-            <li><hr class="tm-user-divider"></li>
-            <li><a class="tm-user-dropdown-item text-danger" href="#" id="tmLogoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
-          </ul>
         </div>
-      </div>
-    </nav>
-  </header>
-
-  <main class="pt-5" style="padding-top: 80px;">
-    <div class="container py-4">
-      <div class="row mb-4">
-        <div class="col">
-          <nav aria-label="breadcrumb">
-            <ol class="breadcrumb">
-              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
-              <li class="breadcrumb-item active">Payment</li>
-            </ol>
-          </nav>
-          <h1 class="fw-bold">Complete Your Payment</h1>
-          <p class="text-muted">Review your booking and choose a payment method</p>
-        </div>
-      </div>
-
-      <div id="paymentResult" style="display: none;">
-        <div class="card payment-card shadow-sm">
-          <div class="card-body payment-success">
-            <div class="success-icon"><i class="fas fa-check"></i></div>
-            <h2 class="fw-bold mb-1">Payment Successful</h2>
-            <p class="text-muted mb-4">Your booking has been confirmed</p>
-
-            <div class="row g-3 mb-4">
-              <div class="col-6 col-md-3">
-                <div class="summary-card">
-                  <div class="summary-value" id="paymentBookingId">-</div>
-                  <div class="summary-label">Booking ID</div>
-                </div>
-              </div>
-              <div class="col-6 col-md-3">
-                <div class="summary-card">
-                  <div class="summary-value" id="paymentAmount">-</div>
-                  <div class="summary-label">Amount Paid</div>
-                </div>
-              </div>
-              <div class="col-6 col-md-3">
-                <div class="summary-card">
-                  <div class="summary-value" id="paymentMethodLabel">-</div>
-                  <div class="summary-label">Method</div>
-                </div>
-              </div>
-              <div class="col-6 col-md-3">
-                <div class="summary-card">
-                  <div class="summary-value" id="paymentTxnId">-</div>
-                  <div class="summary-label">Transaction</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="d-flex justify-content-center gap-2 flex-wrap">
-              <a href="my-bookings.html" class="btn btn-primary"><i class="fas fa-ticket-alt me-2"></i>View My Bookings</a>
-              <a href="packages.html" class="btn btn-outline-secondary"><i class="fas fa-box me-2"></i>Book Another Trip</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div id="paymentFormWrap">
-        <form id="paymentForm" novalidate>
-          <div class="row g-4">
-            <div class="col-lg-7">
-              <div class="card payment-card shadow-sm mb-4">
-                <div class="card-header">
-                  <h5 class="mb-0"><i class="fas fa-box me-2 text-primary"></i>Booking Details</h5>
-                </div>
-                <div class="card-body">
-                  <div class="mb-3">
-                    <label for="packageSelect" class="form-label fw-semibold">Package <span class="text-danger">*</span></label>
-                    <select class="form-select" id="packageSelect" required>
-                      <option value="">Loading packages...</option>
-                    </select>
-                    <div class="form-text">Select the travel package you want to book</div>
-                  </div>
-                  <div class="row g-3">
-                    <div class="col-md-6">
-                      <label for="travel_date" class="form-label fw-semibold">Travel Date <span class="text-danger">*</span></label>
-                      <input type="date" class="form-control" id="travel_date" required>
-                    </div>
-                    <div class="col-md-6">
-                      <label for="travelers" class="form-label fw-semibold">Travelers <span class="text-danger">*</span></label>
-                      <input type="number" class="form-control" id="travelers" min="1" max="20" value="2" required>
-                      <div class="form-text">1-20 people</div>
-                    </div>
-                  </div>
-                  <div class="mt-3">
-                    <label for="special_requests" class="form-label fw-semibold">Special Requests</label>
-                    <textarea class="form-control" id="special_requests" rows="2" maxlength="1000" placeholder="Any special requirements or preferences..."></textarea>
-                  </div>
-                </div>
-              </div>
-
-              <div class="card payment-card shadow-sm mb-4">
-                <div class="card-header">
-                  <h5 class="mb-0"><i class="fas fa-credit-card me-2 text-primary"></i>Payment Method</h5>
-                </div>
-                <div class="card-body">
-                  <div class="payment-methods">
-                    <label class="payment-option">
-                      <input type="radio" name="payment_method" value="card" checked>
-                      <span class="payment-option-body">
-                        <span class="payment-option-logo"><img src="https://img.icons8.com/color/48/visa.png" alt="Card" onerror="this.style.display='none';"></span>
-                        <span>
-                          <span class="payment-option-name">Credit / Debit Card</span>
-                          <span class="payment-option-desc">Visa, Mastercard, RuPay</span>
-                        </span>
-                      </span>
-                    </label>
-                    <label class="payment-option">
-                      <input type="radio" name="payment_method" value="upi">
-                      <span class="payment-option-body">
-                        <span class="payment-option-logo"><img src="https://img.icons8.com/color/48/google-pay.png" alt="UPI" onerror="this.style.display='none';"></span>
-                        <span>
-                          <span class="payment-option-name">UPI</span>
-                          <span class="payment-option-desc">Google Pay, PhonePe, Paytm</span>
-                        </span>
-                      </span>
-                    </label>
-                    <label class="payment-option">
-                      <input type="radio" name="payment_method" value="netbanking">
-                      <span class="payment-option-body">
-                        <span class="payment-option-logo"><img src="https://img.icons8.com/color/48/bank-building.png" alt="Net Banking" onerror="this.style.display='none';"></span>
-                        <span>
-                          <span class="payment-option-name">Net Banking</span>
-                          <span class="payment-option-desc">All major banks supported</span>
-                        </span>
-                      </span>
-                    </label>
-                  </div>
-                </div>
-              </div>
-
-              <div class="card payment-card shadow-sm">
-                <div class="card-header">
-                  <h5 class="mb-0"><i class="fas fa-user me-2 text-primary"></i>Payment Details</h5>
-                </div>
-                <div class="card-body">
-                  <div class="row g-3">
-                    <div class="col-md-6">
-                      <label for="payer_name" class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
-                      <input type="text" class="form-control" id="payer_name" maxlength="100" placeholder="Name on the payment" required>
-                    </div>
-                    <div class="col-md-6">
-                      <label for="payer_phone" class="form-label fw-semibold">Phone Number <span class="text-danger">*</span></label>
-                      <input type="tel" class="form-control" id="payer_phone" maxlength="15" placeholder="10-digit mobile number" required>
-                    </div>
-                    <div class="col-md-6">
-                      <label for="payer_email" class="form-label fw-semibold">Email</label>
-                      <input type="email" class="form-control" id="payer_email" maxlength="150" placeholder="you@example.com">
-                    </div>
-                    <div class="col-md-6">
-                      <label for="payer_address" class="form-label fw-semibold">Address</label>
-                      <input type="text" class="form-control" id="payer_address" maxlength="500" placeholder="Billing address">
-                    </div>
-                  </div>
-
-                  <div class="method-fields mt-3" id="cardFields">
-                    <div class="row g-3">
-                      <div class="col-md-6">
-                        <label for="card_number" class="form-label fw-semibold">Card Number</label>
-                        <input type="text" class="form-control" id="card_number" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456">
-                      </div>
-                      <div class="col-md-3">
-                        <label for="card_expiry" class="form-label fw-semibold">Expiry</label>
-                        <input type="text" class="form-control" id="card_expiry" maxlength="5" placeholder="MM/YY">
-                      </div>
-                      <div class="col-md-3">
-                        <label for="card_cvv" class="form-label fw-semibold">CVV</label>
-                        <input type="password" class="form-control" id="card_cvv" inputmode="numeric" maxlength="4" placeholder="CVV">
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="method-fields mt-3" id="upiFields" style="display:none;">
-                    <label for="upi_id" class="form-label fw-semibold">UPI ID</label>
-                    <input type="text" class="form-control" id="upi_id" maxlength="100" placeholder="yourname@bank">
-                  </div>
-
-                  <div class="method-fields mt-3" id="netbankingFields" style="display:none;">
-                    <label for="bank_name" class="form-label fw-semibold">Select Bank</label>
-                    <select class="form-select" id="bank_name">
-                      <option value="">Choose your bank</option>
-                      <option>State Bank of India</option>
-                      <option>HDFC Bank</option>
-                      <option>ICICI Bank</option>
-                      <option>Axis Bank</option>
-                      <option>Kotak Mahindra Bank</option>
-                      <option>Punjab National Bank</option>
-                      <option>Bank of Baroda</option>
-                      <option>Canara Bank</option>
-                      <option>Other Bank</option>
-                    </select>
-                  </div>
-
-                  <div class="secure-note mt-3">
-                    <i class="fas fa-lock me-2"></i>
-                    <span>Your payment information is encrypted and secure. This is a demo checkout.</span>
-                  </div>
-                </div>
-              </div>
-
-              <div id="paymentError" class="alert alert-danger d-none mt-3"></div>
-
-              <div class="d-flex justify-content-end mt-3">
-                <button type="submit" class="btn btn-primary btn-lg" id="payBtn">
-                  <i class="fas fa-lock me-2"></i>Pay Now
-                </button>
-              </div>
-            </div>
-
-            <div class="col-lg-5">
-              <div class="card payment-card shadow-sm sticky-top" style="top: 96px;">
-                <div class="card-header">
-                  <h5 class="mb-0"><i class="fas fa-receipt me-2 text-primary"></i>Order Summary</h5>
-                </div>
-                <div class="card-body">
-                  <div id="orderSummary">
-                    <p class="text-muted mb-0">Select a package to see the estimate</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </form>
-      </div>
+      </form>
     </div>
-  </main>
 
-  <footer class="tm-footer">
-    <div class="tm-footer-main">
-      <a class="tm-footer-brand" href="index.html"><i class="fas fa-compass"></i> TravelMind AI</a>
-      <p class="tm-footer-text">Plan smarter. Travel better. AI-powered itineraries, smart budgets and handpicked destinations for every kind of traveler.</p>
-      <ul class="tm-footer-links">
-        <li><a href="destinations.html"><i class="fas fa-map-marker-alt me-2"></i>Destinations</a></li>
-        <li><a href="packages.html"><i class="fas fa-box me-2"></i>Packages</a></li>
-        <li><a href="ai-planner.html"><i class="fas fa-brain me-2"></i>AI Planner</a></li>
-        <li><a href="budget-calculator.html"><i class="fas fa-calculator me-2"></i>Budget Calculator</a></li>
-      </ul>
-      <div class="tm-social-links tm-footer-social">
-        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    <!-- Order Summary Sidebar -->
+    <aside class="tm-order-summary">
+      <div class="tm-order-header">
+        <h3>Order Summary</h3>
       </div>
-      <div class="tm-footer-contact-row">
-        <span><i class="fas fa-envelope"></i> support@travelmind.ai</span>
-        <span><i class="fas fa-phone"></i> +91 80 1234 5678</span>
-        <span><i class="fas fa-map-marker-alt"></i> Bangalore, India</span>
+      <div class="tm-order-body" id="orderSummary">
+        <p class="text-muted mb-0">Select a package to see the estimate</p>
       </div>
-    </div>
-    <hr class="tm-footer-divider">
-    <div class="tm-footer-bottom">
-      <p class="tm-footer-copy">&copy; 2026 TravelMind AI. All rights reserved.</p>
-      <p class="tm-footer-copy">Plan Smarter. Travel Better.</p>
-    </div>
-  </footer>
+    </aside>
+  </div>
+</main>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/payments.js"></script>
-  <script src="js/page-effects.js"></script>
-</body>
+<footer class="tm-footer">
+  <div class="tm-footer-main">
+    <a class="tm-footer-brand" href="/index.html"><i class="fas fa-compass"></i> TravelMind AI</a>
+    <p class="tm-footer-text">Plan smarter. Travel better. AI-powered itineraries, smart budgets and handpicked destinations for every kind of traveler.</p>
+    <ul class="tm-footer-links">
+      <li><a href="/destinations.html"><i class="fas fa-map-marker-alt me-2"></i>Destinations</a></li>
+      <li><a href="/packages.html"><i class="fas fa-box me-2"></i>Packages</a></li>
+      <li><a href="/ai-planner.html"><i class="fas fa-brain me-2"></i>AI Planner</a></li>
+      <li><a href="/budget-calculator.html"><i class="fas fa-calculator me-2"></i>Budget Calculator</a></li>
+    </ul>
+    <div class="tm-social-links tm-footer-social">
+      <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+    <div class="tm-footer-contact-row">
+      <span><i class="fas fa-envelope"></i> support@travelmind.ai</span>
+      <span><i class="fas fa-phone"></i> +91 80 1234 5678</span>
+      <span><i class="fas fa-map-marker-alt"></i> Bangalore, India</span>
+    </div>
+  </div>
+  <hr class="tm-footer-divider">
+  <div class="tm-footer-bottom">
+    <p class="tm-footer-copy">&copy; 2026 TravelMind AI. All rights reserved.</p>
+    <p class="tm-footer-copy">Plan Smarter. Travel Better.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/payments.js"></script>
+<script src="/js/common-nav.js"></script></body>
 </html>
+

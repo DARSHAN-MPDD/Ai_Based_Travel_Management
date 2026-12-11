@@ -3,127 +3,158 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Group Trips - TravelMind AI</title>
+  <title>Group Trips - TravelMind AI</title>
   <link rel="icon" href="data:,">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
-  <link href="css/style.css" rel="stylesheet">
-  <link href="css/page-effects.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="/css/design-system.css" rel="stylesheet">
+  <link href="/css/components.css" rel="stylesheet">
+  <link href="/css/layout.css" rel="stylesheet">
+  <link href="/css/pages/group-trips.css" rel="stylesheet">
 </head>
-<body>
-  <header class="tm-header">
-    <nav class="tm-nav">
-      <div class="tm-nav-container">
-        <a class="tm-logo" href="index.html"><i class="fas fa-compass me-2"></i>TravelMind AI</a>
-        <button class="tm-nav-toggle" type="button" aria-label="Toggle navigation" id="tmNavToggle">
-          <span class="tm-nav-toggle-bar"></span>
-          <span class="tm-nav-toggle-bar"></span>
-          <span class="tm-nav-toggle-bar"></span>
-        </button>
-        <ul class="tm-nav-links" id="tmNavLinks">
-          <li class="tm-nav-item"><a class="tm-nav-link" href="dashboard.html">Dashboard</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="destinations.html">Destinations</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="packages.html">Packages</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="budget-calculator.html">Budget Calculator</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link active" href="group-trips.html">Group Trips</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="profile.html">Profile</a></li>
-        </ul>
-      </div>
-    </nav>
-  </header>
-  <main style="padding-top: 80px;">
-    <div class="container py-4">
-      <div class="row mb-4">
-        <div class="col"><h1 class="fw-bold">Group Trips</h1><p class="text-muted">Plan together and split costs</p></div>
-        <div class="col-auto"><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createModal"><i class="fas fa-plus me-1"></i>New Group Trip</button></div>
-      </div>
-      <div id="list"></div>
+<body class="tm-style-clean tm-group-trips">
+<header class="tm-group-trips-header">
+  <div>
+    <h1 class="tm-group-trips-title">Group Trips</h1>
+    <p class="text-muted" style="margin:0;font-size:var(--tm-text-sm);">Plan together and split costs</p>
+  </div>
+  <button class="tm-btn tm-btn--primary" data-bs-toggle="modal" data-bs-target="#createGroupModal"><i class="fas fa-plus me-1"></i>New Group Trip</button>
+</header>
+
+<main class="tm-group-trips-main">
+  <aside class="tm-create-trip">
+    <div class="tm-create-trip-header">
+      <h2 class="tm-create-trip-title">Create Group Trip</h2>
     </div>
-  </main>
-  <div class="modal fade" id="createModal" tabindex="-1">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header"><h5 class="modal-title">Create Group Trip</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
-        <div class="modal-body">
-          <input id="gname" class="form-control mb-2" placeholder="Trip name">
-          <input id="gtravelers" type="number" class="form-control mb-2" placeholder="Travelers" value="2">
-          <input id="gdate" type="date" class="form-control mb-2">
-          <input id="gtotal" type="number" class="form-control mb-2" placeholder="Total amount">
-        </div>
-        <div class="modal-footer"><button class="btn btn-primary" id="createBtn">Create</button></div>
+    <div class="tm-create-trip-form">
+      <div class="tm-form-group">
+        <label class="tm-form-label" for="gname">Trip Name</label>
+        <input type="text" class="tm-form-control" id="gname" placeholder="Trip name">
       </div>
+      <div class="tm-form-row tm-form-row--2">
+        <div class="tm-form-group">
+          <label class="tm-form-label" for="gtravelers">Travelers</label>
+          <input type="number" class="tm-form-control" id="gtravelers" placeholder="Travelers" value="2">
+        </div>
+        <div class="tm-form-group">
+          <label class="tm-form-label" for="gdate">Travel Date</label>
+          <input type="date" class="tm-form-control" id="gdate">
+        </div>
+      </div>
+      <div class="tm-form-group">
+        <label class="tm-form-label" for="gtotal">Total Amount</label>
+        <input type="number" class="tm-form-control" id="gtotal" placeholder="Total amount">
+      </div>
+      <div class="tm-form-actions">
+        <button class="tm-btn tm-btn--ghost" data-bs-dismiss="modal">Cancel</button>
+        <button class="tm-btn tm-btn--primary" id="createBtn">Create Trip</button>
+      </div>
+    </div>
+  </aside>
+
+  <section class="tm-trips-list">
+    <div id="list"></div>
+  </section>
+</main>
+
+<div class="tm-modal-overlay" id="createGroupModal" role="dialog" aria-modal="true" aria-label="Create group trip">
+  <div class="tm-modal" style="max-width:520px;">
+    <div class="tm-modal-header">
+      <h5 class="tm-modal-title">Create Group Trip</h5>
+      <button class="tm-modal-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="tm-modal-body">
+      <div class="tm-form-group">
+        <label class="tm-form-label" for="gname">Trip Name</label>
+        <input type="text" class="tm-form-control" id="gname" placeholder="Trip name">
+      </div>
+      <div class="tm-form-row tm-form-row--2">
+        <div class="tm-form-group">
+          <label class="tm-form-label" for="gtravelers">Travelers</label>
+          <input type="number" class="tm-form-control" id="gtravelers" placeholder="Travelers" value="2">
+        </div>
+        <div class="tm-form-group">
+          <label class="tm-form-label" for="gdate">Travel Date</label>
+          <input type="date" class="tm-form-control" id="gdate">
+        </div>
+      </div>
+      <div class="tm-form-group">
+        <label class="tm-form-label" for="gtotal">Total Amount</label>
+        <input type="number" class="tm-form-control" id="gtotal" placeholder="Total amount">
+      </div>
+    </div>
+    <div class="tm-modal-footer">
+      <button class="tm-btn tm-btn--ghost" data-bs-dismiss="modal">Cancel</button>
+      <button class="tm-btn tm-btn--primary" id="createBtn">Create Trip</button>
     </div>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/page-effects.js"></script>
-  <script>
-    (function () {
-      var navToggle = document.getElementById('tmNavToggle');
-      var navLinks = document.getElementById('tmNavLinks');
-      if (navToggle && navLinks) {
-        navToggle.addEventListener('click', function () {
-          navLinks.classList.toggle('tm-nav-links-open');
-        });
-        navLinks.querySelectorAll('.tm-nav-link').forEach(function (link) {
-          link.addEventListener('click', function () {
-            navLinks.classList.remove('tm-nav-links-open');
-          });
-        });
-      }
-    })();
+</div>
 
-    async function load() {
-      const el = document.getElementById('list');
-      try {
-        const r = await apiRequest('/group-trips');
-        if (!r.success || !r.data.length) { el.innerHTML = '<p class="text-muted">No group trips yet.</p>'; return; }
-        el.innerHTML = r.data.map(t => `<div class="card mb-3"><div class="card-body"><h5>${t.name}</h5><p class="mb-1">Travelers: ${t.travelers} | Total: ${t.total_amount} | Status: ${t.status}</p><button class="btn btn-sm btn-outline-danger" onclick="del(${t.id})">Delete</button></div></div>`).join('');
-      } catch (err) {
-        el.innerHTML = '<div class="alert alert-danger">Could not load group trips. Please try again later.</div>';
-      }
+<footer class="tm-footer">
+  <div class="tm-footer-main">
+    <a class="tm-footer-brand" href="/index.html"><i class="fas fa-compass"></i> TravelMind AI</a>
+    <p class="tm-footer-text">Plan smarter. Travel better. AI-powered itineraries, smart budgets and handpicked destinations for every kind of traveler.</p>
+    <ul class="tm-footer-links">
+      <li><a href="/destinations.html"><i class="fas fa-map-marker-alt me-2"></i>Destinations</a></li>
+      <li><a href="/packages.html"><i class="fas fa-box me-2"></i>Packages</a></li>
+      <li><a href="/ai-planner.html"><i class="fas fa-brain me-2"></i>AI Planner</a></li>
+      <li><a href="/budget-calculator.html"><i class="fas fa-calculator me-2"></i>Budget Calculator</a></li>
+    </ul>
+    <div class="tm-social-links tm-footer-social">
+      <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+    <div class="tm-footer-contact-row">
+      <span><i class="fas fa-envelope"></i> support@travelmind.ai</span>
+      <span><i class="fas fa-phone"></i> +91 80 1234 5678</span>
+      <span><i class="fas fa-map-marker-alt"></i> Bangalore, India</span>
+    </div>
+  </div>
+  <hr class="tm-footer-divider">
+  <div class="tm-footer-bottom">
+    <p class="tm-footer-copy">&copy; 2026 TravelMind AI. All rights reserved.</p>
+    <p class="tm-footer-copy">Plan Smarter. Travel Better.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/auth.js"></script>
+<script>
+  async function load() {
+    const el = document.getElementById('list');
+    try {
+      const r = await apiRequest('/group-trips');
+      if (!r.success || !r.data.length) { el.innerHTML = '<div class="tm-empty-state"><div class="tm-empty-icon"><i class="fas fa-users"></i></div><h3>No group trips yet</h3><p>Create your first group trip to plan together.</p></div>'; return; }
+      el.innerHTML = r.data.map(t => `<article class="tm-trip-card"><div class="tm-trip-header"><div class="tm-trip-media" style="background:var(--border);"><i class="fas fa-users" style="font-size:2.5rem;color:var(--text-muted);"></i></div><div class="tm-trip-info"><h3 class="tm-trip-title">${escapeHtml(t.name)}</h3><p class="tm-trip-destination">Group trip • ${t.travelers} travelers</p><div class="tm-trip-meta"><span><i class="fas fa-rupee-sign me-1"></i>${t.total_amount}</span><span><i class="fas fa-tag me-1"></i>${t.status}</span></div></div><div class="tm-trip-progress"><div class="tm-progress-bar"><div class="tm-progress-fill" style="width:65%"></div></div><div class="tm-progress-text">65% complete</div></div></div><div class="tm-trip-actions"><button class="tm-btn tm-btn--outline" onclick="viewTrip(${t.id})"><i class="fas fa-eye me-1"></i>View</button><button class="tm-btn tm-btn--ghost text-danger" onclick="del(${t.id})"><i class="fas fa-trash me-1"></i>Delete</button></div></article>`).join('');
+    } catch (err) {
+      el.innerHTML = '<div class="tm-alert tm-alert--error" role="alert">Could not load group trips. Please try again later.</div>';
     }
-    document.getElementById('createBtn').addEventListener('click', async () => {
-      const body = { name: document.getElementById('gname').value, travelers: +document.getElementById('gtravelers').value, travel_date: document.getElementById('gdate').value, total_amount: +document.getElementById('gtotal').value };
-      try {
-        await apiRequest('/group-trips', { method: 'POST', body: JSON.stringify(body) });
-        bootstrap.Modal.getInstance(document.getElementById('createModal')).hide();
-        load();
-      } catch (err) {
-        alert((err && err.message) || 'Could not create the group trip.');
-      }
-    });
-    async function del(id){ try { await apiRequest('/group-trips/'+id, { method: 'DELETE' }); load(); } catch (err) { alert((err && err.message) || 'Could not delete the group trip.'); } }
-    load();
-  </script>
+  }
+  document.getElementById('createBtn').addEventListener('click', async () => {
+    const body = { name: document.getElementById('gname').value, travelers: +document.getElementById('gtravelers').value, travel_date: document.getElementById('gdate').value, total_amount: +document.getElementById('gtotal').value };
+    try {
+      await apiRequest('/group-trips', { method: 'POST', body: JSON.stringify(body) });
+      bootstrap.Modal.getInstance(document.getElementById('createGroupModal')).hide();
+      load();
+    } catch (err) {
+      alert((err && err.message) || 'Could not create the group trip.');
+    }
+  });
+  async function del(id){ try { await apiRequest('/group-trips/'+id, { method: 'DELETE' }); load(); } catch (err) { alert((err && err.message) || 'Could not delete the group trip.'); } }
+  load();
 
-  <footer class="tm-footer">
-    <div class="tm-footer-main">
-      <a class="tm-footer-brand" href="index.html"><i class="fas fa-compass"></i> TravelMind AI</a>
-      <p class="tm-footer-text">Plan smarter. Travel better. AI-powered itineraries, smart budgets and handpicked destinations for every kind of traveler.</p>
-      <ul class="tm-footer-links">
-        <li><a href="destinations.html"><i class="fas fa-map-marker-alt me-2"></i>Destinations</a></li>
-        <li><a href="packages.html"><i class="fas fa-box me-2"></i>Packages</a></li>
-        <li><a href="ai-planner.html"><i class="fas fa-brain me-2"></i>AI Planner</a></li>
-        <li><a href="budget-calculator.html"><i class="fas fa-calculator me-2"></i>Budget Calculator</a></li>
-      </ul>
-      <div class="tm-social-links tm-footer-social">
-        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-      </div>
-      <div class="tm-footer-contact-row">
-        <span><i class="fas fa-envelope"></i> support@travelmind.ai</span>
-        <span><i class="fas fa-phone"></i> +91 80 1234 5678</span>
-        <span><i class="fas fa-map-marker-alt"></i> Bangalore, India</span>
-      </div>
-    </div>
-    <hr class="tm-footer-divider">
-    <div class="tm-footer-bottom">
-      <p class="tm-footer-copy">&copy; 2026 TravelMind AI. All rights reserved.</p>
-      <p class="tm-footer-copy">Plan Smarter. Travel Better.</p>
-    </div>
-  </footer>
-</body>
+  function escapeHtml(text) {
+    if (text === null || text === undefined) return '';
+    const div = document.createElement('div');
+    div.textContent = String(text);
+    return div.innerHTML;
+  }
+</script>
+<script src="/js/common-nav.js"></script></body>
 </html>
+

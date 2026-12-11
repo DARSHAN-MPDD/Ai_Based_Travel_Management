@@ -3,6 +3,7 @@ const router = express.Router();
 const c = require('../controllers/stateDestinationController');
 
 router.get('/', c.getStates);
+router.get('/destinations/all', c.getAllDestinations);
 router.get('/:slug', c.getState);
 router.get('/:slug/destinations', c.getStateDestinations);
 router.get('/destination/:slug', c.getDestinationBySlug);

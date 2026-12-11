@@ -17,6 +17,7 @@ const paymentControllerRoutes = require('./routes/paymentControllerRoutes');
 const reviewRoutes = require('./routes/reviewRoutes');
 const chatbotRoutes = require('./routes/chatbotRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const pricingRoutes = require('./routes/pricingRoutes');
 const wishlistRoutes = require('./routes/wishlistRoutes');
 const groupTripRoutes = require('./routes/groupTripRoutes');
 
@@ -163,6 +164,7 @@ app.use('/api/payments', paymentControllerRoutes);
 app.use('/api/reviews', reviewRoutes);
 app.use('/api/chatbot', chatbotRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/pricing', pricingRoutes);
 app.use('/api/wishlist', wishlistRoutes);
 app.use('/api/group-trips', groupTripRoutes);
 
@@ -187,6 +189,14 @@ app.get('/state/:slug', (req, res) => {
 
 app.get('/destination/:slug', (req, res) => {
   res.sendFile(path.join(__dirname, '../frontend/destination.html'));
+});
+
+app.get('/package', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/package-detail.html'));
+});
+
+app.get('/admin-pricing', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/admin-pricing.html'));
 });
 
 app.get('/payment', (req, res) => {

@@ -1,280 +1,413 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Destination &mdash; TravelMind AI</title>
-<link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/destination-theme.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destination &mdash; TravelMind AI</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link href="/css/design-system.css" rel="stylesheet">
+  <link href="/css/components.css" rel="stylesheet">
+  <link href="/css/layout.css" rel="stylesheet">
+  <link href="/css/pages/destination-detail.css" rel="stylesheet">
 </head>
-<body class="dt-page">
-<header class="dt-nav">
-  <div class="dt-nav-inner">
-    <a class="dt-logo" href="/index.html"><span class="dt-logo-mark">TM</span>TravelMind AI</a>
-    <nav aria-label="Primary">
-      <ul class="dt-nav-links">
-        <li><a class="dt-nav-link" href="/index.html">Home</a></li>
-        <li><a class="dt-nav-link" href="/destinations">Destinations</a></li>
-        <li><a class="dt-nav-link" href="/packages">Packages</a></li>
-        <li><a class="dt-nav-link" href="/ai-planner.html">AI Planner</a></li>
-        <li><a class="dt-nav-link dt-nav-cta" href="/destinations">Explore</a></li>
+<body class="tm-style-editorial tm-page">
+<header class="tm-header">
+  <nav class="tm-nav">
+    <div class="tm-nav-container">
+      <a class="tm-logo" href="/index.html"><i class="fas fa-compass"></i>TravelMind AI</a>
+      <button class="tm-nav-toggle" type="button" aria-label="Toggle navigation" id="tmNavToggle"><span class="tm-nav-toggle-bar"></span><span class="tm-nav-toggle-bar"></span><span class="tm-nav-toggle-bar"></span></button>
+      <ul class="tm-nav-links" id="tmNavLinks">
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/index.html">Home</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/destinations.html">Destinations</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/packages.html">Packages</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/ai-planner.html">AI Planner</a></li>
+        <li class="tm-nav-item tm-nav-dropdown">
+          <a class="tm-nav-link" href="#">More <i class="fas fa-chevron-down ml-1" style="font-size:0.7rem;"></i></a>
+          <ul class="tm-nav-dropdown-menu">
+            <li><a class="tm-nav-dropdown-item" href="/budget-calculator.html">Budget Calculator</a></li>
+            <li><a class="tm-nav-dropdown-item" href="/dashboard.html">Dashboard</a></li>
+            <li><a class="tm-nav-dropdown-item" href="/profile.html">Profile</a></li>
+          </ul>
+        </li>
       </ul>
-    </nav>
-  </div>
+      <div class="tm-user-menu" id="tmUserMenu" style="display:none;">
+        <button class="tm-user-btn" type="button" id="tmUserBtn" aria-expanded="false" aria-label="User menu">
+          <span id="tmUserName">User</span>
+          <i class="fas fa-chevron-down ms-1"></i>
+        </button>
+        <ul class="tm-user-dropdown" id="tmUserDropdown">
+          <li><a class="tm-user-dropdown-item" href="/profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
+          <li><hr class="tm-user-divider"></li>
+          <li><a class="tm-user-dropdown-item text-danger" href="#" id="tmLogoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 </header>
 
-<section class="dt-hero dt-detail-hero" id="hero">
-  <div class="dt-hero-inner">
-    <span class="dt-hero-kicker">Destination</span>
-    <h1 class="dt-hero-title" id="name"></h1>
-    <p class="dt-hero-sub" id="state"></p>
-  </div>
-</section>
-
-<main>
-  <div class="dt-container container">
-    <p class="dt-lead" id="short"></p>
-
-    <div class="dt-gallery" id="gallery" aria-label="Destination photo gallery"></div>
-
-    <div class="dt-detail-block">
-      <h2>About</h2>
-      <p id="detail"></p>
+<main class="tm-page-main">
+  <section class="tm-hero tm-section--sm" style="padding:var(--tm-space-10) 0;">
+    <div class="tm-hero-bg" id="destHeroBg"></div>
+    <div class="tm-hero-overlay" style="background:linear-gradient(180deg, rgb(16 42 67 / 0.6) 0%, rgb(16 42 67 / 0.25) 100%);"></div>
+    <div class="tm-hero-content">
+      <span class="tm-hero-kicker" id="destTypeLabel">Destination</span>
+      <h1 class="tm-hero-title" id="destName"></h1>
+      <p class="tm-hero-subtitle" id="destLocation"></p>
     </div>
+  </section>
 
-    <div class="dt-info-grid">
-      <div class="dt-info-card">
-        <span class="dt-info-label">Location</span>
-        <span class="dt-info-value" id="district"></span>
+  <div class="container tm-section">
+    <p class="lead tm-lead" id="destShortDesc"></p>
+
+    <div class="tm-gallery" id="destGallery" aria-label="Destination photo gallery"></div>
+
+    <div class="tm-section tm-section--sm">
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="tm-card">
+            <div class="tm-card-body">
+              <h3 style="font-size:var(--tm-text-2xl);margin-bottom:var(--tm-space-4);">About</h3>
+              <p id="destDetail"></p>
+            </div>
+          </div>
+
+          <div class="tm-card mt-6">
+            <div class="tm-card-body">
+              <h3 style="font-size:var(--tm-text-xl);margin-bottom:var(--tm-space-4);">How to Reach</h3>
+              <p id="destHow"></p>
+            </div>
+          </div>
+
+          <div class="tm-card mt-6">
+            <div class="tm-card-body">
+              <h3 style="font-size:var(--tm-text-xl);margin-bottom:var(--tm-space-4);">Culture &amp; Food</h3>
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <p><strong>Local Culture:</strong></p>
+                  <p id="destCulture"></p>
+                </div>
+                <div class="col-md-6">
+                  <p><strong>Famous Food:</strong></p>
+                  <p id="destFood"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tm-card mt-6">
+            <div class="tm-card-body">
+              <h3 style="font-size:var(--tm-text-xl);margin-bottom:var(--tm-space-4);">Travel Tips</h3>
+              <p id="destTips"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="tm-card sticky-top" style="top:80px;">
+            <div class="tm-card-body">
+              <h5 style="font-size:var(--tm-text-lg);margin-bottom:var(--tm-space-4);">Destination Information</h5>
+              <div class="row g-3 mb-5">
+                <div class="col-6">
+                  <div class="text-muted small">Location</div>
+                  <div id="destDistrict"></div>
+                </div>
+                <div class="col-6">
+                  <div class="text-muted small">Best Time to Visit</div>
+                  <div id="destBestTime"></div>
+                </div>
+              </div>
+              <div class="tm-grid tm-grid--2 mb-5">
+                <a href="/packages.html" id="destPackagesBtn" class="tm-btn tm-btn--outline w-100"><i class="fas fa-box me-2"></i>Available Packages</a>
+                <a href="/ai-planner.html" class="tm-btn tm-btn--primary w-100"><i class="fas fa-magic me-2"></i>Plan Trip with AI</a>
+              </div>
+              <div class="tm-divider"></div>
+              <a href="/destinations.html" class="tm-btn tm-btn--ghost w-100"><i class="fas fa-arrow-left me-2"></i>Back to Destinations</a>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="dt-info-card">
-        <span class="dt-info-label">Best time to visit</span>
-        <span class="dt-info-value" id="best"></span>
-      </div>
     </div>
-
-    <div class="dt-detail-block">
-      <h2>How to reach</h2>
-      <p id="how"></p>
-    </div>
-
-    <div class="dt-detail-block">
-      <h2>Culture &amp; Food</h2>
-      <p id="culture"></p>
-      <p id="food"></p>
-    </div>
-
-    <div class="dt-detail-block">
-      <h2>Travel tips</h2>
-      <p id="tips"></p>
-    </div>
-
-    <a class="dt-btn dt-btn-secondary dt-back" id="backLink" href="/destinations">&larr; Back</a>
-  </div>
+  </section>
 </main>
 
-<footer class="dt-footer">
-  <div class="dt-footer-inner">
-    <div class="dt-footer-top">
-      <div class="dt-footer-brand">
-        <a class="dt-logo" href="/index.html"><span class="dt-logo-mark">TM</span>TravelMind AI</a>
-        <p class="dt-footer-tag">Plan smarter. Travel better. Discover the beauty of India with curated destinations and intelligent planning.</p>
-      </div>
-      <div class="dt-footer-col">
-        <h4>Quick Links</h4>
-        <ul class="dt-footer-links">
-          <li><a href="/destinations">Destinations</a></li>
-          <li><a href="/packages">Packages</a></li>
-          <li><a href="/ai-planner.html">AI Planner</a></li>
-        </ul>
-      </div>
-      <div class="dt-footer-col">
-        <h4>Explore</h4>
-        <ul class="dt-footer-links">
-          <li><a href="/index.html">Home</a></li>
-          <li><a href="/budget-calculator.html">Budget Calculator</a></li>
-          <li><a href="/dashboard.html">Dashboard</a></li>
-        </ul>
-      </div>
+<footer class="tm-footer">
+  <div class="tm-footer-main">
+    <a class="tm-footer-brand" href="/index.html"><i class="fas fa-compass"></i> TravelMind AI</a>
+    <p class="tm-footer-text">Plan smarter. Travel better. AI-powered itineraries, smart budgets and handpicked destinations for every kind of traveler.</p>
+    <ul class="tm-footer-links">
+      <li><a href="/destinations.html"><i class="fas fa-map-marker-alt me-2"></i>Destinations</a></li>
+      <li><a href="/packages.html"><i class="fas fa-box me-2"></i>Packages</a></li>
+      <li><a href="/ai-planner.html"><i class="fas fa-brain me-2"></i>AI Planner</a></li>
+    </ul>
+    <div class="tm-social-links tm-footer-social">
+      <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
     </div>
-    <div class="dt-footer-bottom">&copy; 2026 TravelMind AI. All rights reserved.</div>
+    <div class="tm-footer-contact-row">
+      <span><i class="fas fa-envelope"></i> support@travelmind.ai</span>
+      <span><i class="fas fa-phone"></i> +91 80 1234 5678</span>
+      <span><i class="fas fa-map-marker-alt"></i> Bangalore, India</span>
+    </div>
+  </div>
+  <hr class="tm-footer-divider">
+  <div class="tm-footer-bottom">
+    <p class="tm-footer-copy">&copy; 2026 TravelMind AI. All rights reserved.</p>
+    <p class="tm-footer-copy">Plan Smarter. Travel Better.</p>
   </div>
 </footer>
 
-<div class="dt-lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox">
-  <button class="dt-lightbox-close" id="lightboxClose" aria-label="Close lightbox">&times;</button>
-  <button class="dt-lightbox-prev" id="lightboxPrev" aria-label="Previous image">&lsaquo;</button>
-  <button class="dt-lightbox-next" id="lightboxNext" aria-label="Next image">&rsaquo;</button>
-  <div class="dt-lightbox-content">
-    <img id="lightboxImg" src="" alt="">
-    <div class="dt-lightbox-caption" id="lightboxCaption"></div>
+<div class="tm-modal-overlay" id="destLightbox" role="dialog" aria-modal="true" aria-label="Image lightbox">
+  <div class="tm-modal" style="max-width:90vw;max-height:90vh;">
+    <div class="tm-modal-header">
+      <h5 class="tm-modal-title" id="lightboxCaption"></h5>
+      <button class="tm-modal-close" id="lightboxClose" aria-label="Close lightbox">&times;</button>
+    </div>
+    <div class="tm-modal-body" style="display:flex;flex-direction:column;align-items:center;gap:var(--tm-space-4);padding:var(--tm-space-4);">
+      <div style="width:100%;max-height:70vh;overflow:hidden;position:relative;background:var(--tm-border);border-radius:var(--tm-radius-lg);">
+        <img id="lightboxImg" src="" alt="" style="width:100%;height:100%;object-fit:contain;display:block;">
+      </div>
+      <div class="tm-stats" style="margin:0;">
+        <div class="tm-stat-item"><span class="tm-stat-value" id="lightboxCounter"></span></div>
+      </div>
+      <div style="display:flex;gap:var(--tm-space-3);">
+        <button class="tm-btn tm-btn--ghost" id="lightboxPrev" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
+        <button class="tm-btn tm-btn--primary" id="lightboxNext" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
   </div>
-  <div class="dt-lightbox-counter" id="lightboxCounter"></div>
 </div>
 
 <script>
-const slug = location.pathname.split('/').pop();
-let galleryImages = [];
-let currentLightboxIndex = 0;
-let destinationData = null;
+  const slug = location.pathname.split('/').filter(Boolean).pop() || '';
+  let galleryImages = [];
+  let currentLightboxIndex = 0;
+  let destinationData = null;
 
-function escapeHtml(str) {
-  if (!str) return '';
-  return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
-}
-
-async function loadDestination() {
-  try {
-    const res = await fetch('/api/states/destination/' + slug);
-    const j = await res.json();
-    const d = j.data;
-    destinationData = d;
-
-    document.getElementById('name').textContent = d.name;
-    document.getElementById('state').textContent = d.state_name || d.state || '';
-    const back = document.getElementById('backLink');
-    if (back && d.state_slug) { back.href = '/state/' + d.state_slug; back.textContent = '\u2190 Back to ' + (d.state_name || 'State'); }
-    document.getElementById('short').textContent = d.short_description || '';
-    document.getElementById('detail').textContent = d.detailed_description || '';
-    document.getElementById('district').textContent = d.district || '';
-    document.getElementById('best').textContent = d.best_time_to_visit || d.best_time || '';
-    document.getElementById('how').textContent = d.how_to_reach || '';
-    document.getElementById('culture').textContent = d.local_culture || '';
-    document.getElementById('food').textContent = d.famous_food || '';
-    document.getElementById('tips').textContent = d.travel_tips || '';
-
-    // Load gallery images from database
-    await loadGallery(d.id);
-  } catch (e) {
-    console.error('Failed to load destination:', e);
+  function escapeHtml(str) {
+    if (!str) return '';
+    return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
   }
-}
 
-async function loadGallery(destinationId) {
-  const galleryEl = document.getElementById('gallery');
-  try {
-    const res = await fetch('/api/images/destination/' + destinationId);
-    const j = await res.json();
-    const images = j.data?.images || [];
+  function cleanCaptionText(txt) {
+    if (!txt) return '';
+    return String(txt).replace(/\.(jpe?g|png|webp)$/i, '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
+  }
 
-    if (images.length === 0) {
-      // Fallback to cover image if no gallery images
-      if (destinationData?.cover_image) {
-        galleryImages = [{
-          url: destinationData.cover_image,
-          caption: destinationData.name,
-          alt_text: destinationData.name,
-          attribution_text: ''
-        }];
+  // Point "Available Packages" at this destination's packages when any exist;
+  // otherwise leave it pointing at the main packages page.
+  async function loadDestinationPackages(d) {
+    const btn = document.getElementById('destPackagesBtn');
+    if (!btn || !d || !d.id) return;
+    try {
+      const res = await fetch('/api/packages?destinationId=' + d.id + '&limit=1');
+      const j = await res.json();
+      const total = (j.pagination && j.pagination.total) || (j.data ? j.data.length : 0);
+      if (total > 0) {
+        btn.href = '/packages.html?destinationId=' + d.id + '&destination=' + encodeURIComponent(d.name || '');
+        btn.innerHTML = '<i class="fas fa-box me-2"></i>Available Packages (' + total + ')';
       }
-    } else {
-      galleryImages = images.map(img => ({
-        url: img.image_url,
-        thumbnail: img.thumbnail_url || img.image_url,
-        caption: img.caption || '',
-        alt_text: img.alt_text || destinationData.name,
-        attribution_text: img.attribution_text || '',
-        is_cover: img.is_cover
-      }));
-    }
+    } catch (e) { /* keep the default link to the main packages page */ }
+  }
 
-    renderGallery();
-    setupLightbox();
-  } catch (e) {
-    console.error('Failed to load gallery:', e);
-    // Fallback to cover image
-    if (destinationData?.cover_image) {
-      galleryImages = [{
-        url: destinationData.cover_image,
-        caption: destinationData.name,
-        alt_text: destinationData.name,
-        attribution_text: ''
-      }];
+  async function loadDestination() {
+    try {
+      const res = await fetch('/api/states/destination/' + slug);
+      const j = await res.json();
+      const d = j.data;
+      if (!d) {
+        document.getElementById('destName').textContent = 'Destination Not Found';
+        document.getElementById('destShortDesc').textContent = 'This destination could not be found. Please go back and try another one.';
+        return;
+      }
+      destinationData = d;
+
+      document.getElementById('destName').textContent = d.name;
+      document.getElementById('destLocation').textContent = d.state_name || d.state || '';
+      document.getElementById('destTypeLabel').textContent = ((d.state_type || d.type) === 'union territory' ? 'Union Territory' : 'State') + ' \u00b7 Destination';
+      document.getElementById('destShortDesc').textContent = d.short_description || '';
+      document.getElementById('destDetail').textContent = d.detailed_description || '';
+      document.getElementById('destDistrict').textContent = d.district || '';
+      document.getElementById('destBestTime').textContent = d.best_time_to_visit || d.best_time || '';
+      document.getElementById('destHow').textContent = d.how_to_reach || '';
+      document.getElementById('destCulture').textContent = d.local_culture || '';
+      document.getElementById('destFood').textContent = d.famous_food || '';
+      document.getElementById('destTips').textContent = d.travel_tips || '';
+
+      const hero = document.getElementById('destHeroBg');
+      const probe = new Image();
+      const stateImg = '/images/states/' + (d.state_slug || slug) + '.jpg';
+      probe.onload = () => { hero.style.backgroundImage = 'url("' + stateImg + '")'; hero.style.backgroundSize='cover'; hero.style.backgroundPosition='center'; };
+      probe.onerror = () => { if (d.cover_image) { hero.style.backgroundImage = 'url("' + d.cover_image + '")'; hero.style.backgroundSize='cover'; hero.style.backgroundPosition='center'; } };
+      probe.src = stateImg;
+
+      loadDestinationPackages(d);
+      await loadGallery(d.id);
+    } catch (e) {
+      console.error('Failed to load destination:', e);
+    }
+  }
+
+  async function loadGallery(destinationId) {
+    const galleryEl = document.getElementById('destGallery');
+    try {
+      const res = await fetch('/api/images/destination/' + destinationId);
+      const j = await res.json();
+      const images = j.data?.images || [];
+      if (images.length === 0) {
+        if (destinationData?.cover_image) {
+          galleryImages = [{ url: destinationData.cover_image, caption: destinationData.name, alt_text: destinationData.name, attribution_text: '' }];
+        }
+      } else {
+        galleryImages = images.map(img => ({
+          url: img.image_url,
+          thumbnail: img.thumbnail_url || img.image_url,
+          caption: cleanCaptionText(img.caption),
+          alt_text: cleanCaptionText(img.alt_text) || destinationData.name,
+          attribution_text: (img.attribution_text || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(),
+          is_cover: img.is_cover
+        }));
+      }
       renderGallery();
       setupLightbox();
+    } catch (e) {
+      console.error('Failed to load gallery:', e);
+      if (destinationData?.cover_image) {
+        galleryImages = [{ url: destinationData.cover_image, caption: destinationData.name, alt_text: destinationData.name, attribution_text: '' }];
+        renderGallery();
+        setupLightbox();
+      }
     }
   }
-}
 
-function renderGallery() {
-  const galleryEl = document.getElementById('gallery');
-  if (!galleryImages.length) return;
+  function renderGallery() {
+    const galleryEl = document.getElementById('destGallery');
+    if (!galleryImages.length) return;
+    const sorted = [...galleryImages].sort((a, b) => (b.is_cover ? 1 : 0) - (a.is_cover ? 1 : 0));
+    galleryEl.innerHTML = sorted.map((img, i) => `
+      <div class="tm-gallery-item" data-index="${i}" role="button" tabindex="0" aria-label="${escapeHtml(img.caption || img.alt_text || 'Image')}">
+        <img src="${escapeHtml(img.thumbnail)}" alt="${escapeHtml(img.alt_text)}" loading="lazy" onerror="this.onerror=null;this.src='/images/1.1.jpg';">
+        ${img.caption ? `<div class="tm-gallery-caption">${escapeHtml(img.caption)}</div>` : ''}
+      </div>
+    `).join('');
+    galleryEl.querySelectorAll('.tm-gallery-item').forEach((el, i) => {
+      el.addEventListener('click', () => openLightbox(i));
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter') openLightbox(i); });
+    });
+  }
 
-  // Sort: cover image first
-  const sorted = [...galleryImages].sort((a, b) => (b.is_cover ? 1 : 0) - (a.is_cover ? 1 : 0));
+  function setupLightbox() {
+    const lightbox = document.getElementById('destLightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxCounter = document.getElementById('lightboxCounter');
+    const closeBtn = document.getElementById('lightboxClose');
+    const prevBtn = document.getElementById('lightboxPrev');
+    const nextBtn = document.getElementById('lightboxNext');
 
-  galleryEl.innerHTML = sorted.map((img, i) => `
-    <figure class="dt-gallery-item" data-index="${i}">
-      <img src="${escapeHtml(img.thumbnail)}" alt="${escapeHtml(img.alt_text)}" loading="lazy" data-full="${escapeHtml(img.url)}" data-caption="${escapeHtml(img.caption)}" data-attribution="${escapeHtml(img.attribution_text)}">
-      ${img.caption ? `<figcaption class="dt-gallery-caption">${escapeHtml(img.caption)}</figcaption>` : ''}
-      ${img.attribution_text ? `<div class="dt-gallery-attribution">${escapeHtml(img.attribution_text)}</div>` : ''}
-    </figure>
-  `).join('');
+    function updateLightbox(index) {
+      const img = galleryImages[index];
+      if (!img) return;
+      lightboxImg.src = img.url;
+      lightboxImg.alt = img.alt_text;
+      const attr = img.attribution_text ? ' \u00b7 Photo: ' + (img.attribution_text.length > 110 ? img.attribution_text.substring(0, 110) + '\u2026' : img.attribution_text) : '';
+      lightboxCaption.textContent = (img.caption || (destinationData && destinationData.name) || 'Photo') + attr;
+      lightboxCounter.textContent = (index + 1) + ' / ' + galleryImages.length;
+      currentLightboxIndex = index;
+    }
 
-  // Click to open lightbox
-  galleryEl.querySelectorAll('.dt-gallery-item img').forEach((imgEl, i) => {
-    imgEl.addEventListener('click', () => openLightbox(i));
+    function openLightbox(index) {
+      updateLightbox(index);
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function nextImage() { updateLightbox((currentLightboxIndex + 1) % galleryImages.length); }
+    function prevImage() { updateLightbox((currentLightboxIndex - 1 + galleryImages.length) % galleryImages.length); }
+
+    closeBtn.addEventListener('click', closeLightbox);
+    prevBtn.addEventListener('click', prevImage);
+    nextBtn.addEventListener('click', nextImage);
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') prevImage();
+      if (e.key === 'ArrowRight') nextImage();
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // Load destination info first so any nav/auth error can never block it
+    loadDestination();
+    const token = localStorage.getItem('token');
+    const navLogin = document.getElementById('navLogin');
+    const navRegister = document.getElementById('navRegister');
+    const navDashboard = document.getElementById('navDashboard');
+    const tmNavLoginItem = document.getElementById('tmNavLoginItem');
+    const tmNavRegisterItem = document.getElementById('tmNavRegisterItem');
+    const tmNavDashboardItem = document.getElementById('tmNavDashboardItem');
+    const tmUserMenu = document.getElementById('tmUserMenu');
+    const tmUserBtn = document.getElementById('tmUserBtn');
+    const tmUserName = document.getElementById('tmUserName');
+    const tmUserDropdown = document.getElementById('tmUserDropdown');
+    const tmLogoutBtn = document.getElementById('tmLogoutBtn');
+
+    if (token) {
+      if (navLogin) navLogin.style.display = 'none';
+      if (navRegister) navRegister.style.display = 'none';
+      if (navDashboard) navDashboard.style.display = 'flex';
+      if (tmNavLoginItem) tmNavLoginItem.style.display = 'none';
+      if (tmNavRegisterItem) tmNavRegisterItem.style.display = 'none';
+      if (tmNavDashboardItem) tmNavDashboardItem.style.display = 'flex';
+      if (tmUserMenu) tmUserMenu.style.display = 'block';
+      const user = window.Auth ? Auth.getCurrentUser() : null;
+      if (user && tmUserName) tmUserName.textContent = user.name?.split(' ')[0] || 'User';
+    }
+
+    if (tmLogoutBtn) {
+      tmLogoutBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (window.Auth) { Auth.logout(); } else { localStorage.removeItem('token'); localStorage.removeItem('user'); window.location.href = '/login.html'; }
+      });
+    }
+
+    if (tmUserBtn && tmUserDropdown) {
+      tmUserBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        tmUserDropdown.classList.toggle('show');
+      });
+      document.addEventListener('click', () => {
+        tmUserDropdown.classList.remove('show');
+      });
+    }
+
+    const navToggle = document.getElementById('tmNavToggle');
+    const navLinks = document.getElementById('tmNavLinks');
+    if (navToggle && navLinks) {
+      navToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+      });
+      navLinks.querySelectorAll('.tm-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('open');
+        });
+      });
+    }
   });
-}
-
-function setupLightbox() {
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightboxImg');
-  const lightboxCaption = document.getElementById('lightboxCaption');
-  const lightboxCounter = document.getElementById('lightboxCounter');
-  const closeBtn = document.getElementById('lightboxClose');
-  const prevBtn = document.getElementById('lightboxPrev');
-  const nextBtn = document.getElementById('lightboxNext');
-
-  function updateLightbox(index) {
-    const img = galleryImages[index];
-    if (!img) return;
-    lightboxImg.src = img.url;
-    lightboxImg.alt = img.alt_text;
-    lightboxCaption.innerHTML = img.caption ? `${escapeHtml(img.caption)}${img.attribution_text ? ' — ' + escapeHtml(img.attribution_text) : ''}` : (img.attribution_text ? escapeHtml(img.attribution_text) : '');
-    lightboxCounter.textContent = `${index + 1} / ${galleryImages.length}`;
-    currentLightboxIndex = index;
-  }
-
-  function openLightbox(index) {
-    updateLightbox(index);
-    lightbox.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeLightbox() {
-    lightbox.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  function nextImage() {
-    const next = (currentLightboxIndex + 1) % galleryImages.length;
-    updateLightbox(next);
-  }
-
-  function prevImage() {
-    const prev = (currentLightboxIndex - 1 + galleryImages.length) % galleryImages.length;
-    updateLightbox(prev);
-  }
-
-  closeBtn.addEventListener('click', closeLightbox);
-  prevBtn.addEventListener('click', prevImage);
-  nextBtn.addEventListener('click', nextImage);
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeLightbox();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (!lightbox.classList.contains('open')) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') prevImage();
-    if (e.key === 'ArrowRight') nextImage();
-  });
-}
-
-loadDestination();
-</script></body>
+</script>
+<script src="/js/auth.js"></script>
+<script src="/js/common-nav.js"></script></body>
 </html>
+

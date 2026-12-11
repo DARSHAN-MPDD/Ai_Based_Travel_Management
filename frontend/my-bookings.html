@@ -3,130 +3,90 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Bookings - TravelMind AI</title>
+  <title>My Bookings - TravelMind AI</title>
   <link rel="icon" href="data:,">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
-  <link href="css/style.css" rel="stylesheet">
-  <link href="css/booking.css" rel="stylesheet">
-  <link href="css/page-effects.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="/css/design-system.css" rel="stylesheet">
+  <link href="/css/components.css" rel="stylesheet">
+  <link href="/css/layout.css" rel="stylesheet">
+  <link href="/css/pages/my-bookings.css" rel="stylesheet">
 </head>
-<body>
-  <header class="tm-header">
-    <nav class="tm-nav">
-      <div class="tm-nav-container">
-        <a class="tm-logo" href="index.html">
-          <i class="fas fa-compass me-2"></i>TravelMind AI
-        </a>
-        <button class="tm-nav-toggle" type="button" aria-label="Toggle navigation" id="tmNavToggle">
-          <span class="tm-nav-toggle-bar"></span>
-          <span class="tm-nav-toggle-bar"></span>
-          <span class="tm-nav-toggle-bar"></span>
-        </button>
-        <ul class="tm-nav-links" id="tmNavLinks">
-          <li class="tm-nav-item"><a class="tm-nav-link" href="dashboard.html">Dashboard</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="destinations.html">Destinations</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="packages.html">Packages</a></li>
+<body class="tm-style-clean tm-my-bookings">
+<header class="tm-my-bookings-header">
+  <h1 class="tm-my-bookings-title">My Bookings</h1>
+  <a href="/packages.html" class="tm-btn tm-btn--primary tm-btn--sm"><i class="fas fa-plus me-1"></i>Book New Package</a>
+</header>
 
-<li class="tm-nav-item"><a class="tm-nav-link" href="ai-planner.html">AI Planner</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="budget-calculator.html">Budget Calculator</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="payments.html">Book Now</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link active" href="my-bookings.html">My Bookings</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="profile.html">Profile</a></li>
-        </ul>
-        <div class="tm-user-menu" id="tmUserMenu" style="display:none;">
-          <button class="tm-user-btn" type="button" id="tmUserBtn" aria-expanded="false" aria-label="User menu">
-            <span id="tmUserName">User</span>
-            <i class="fas fa-chevron-down ms-1"></i>
-          </button>
-          <ul class="tm-user-dropdown" id="tmUserDropdown">
-            <li><a class="tm-user-dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
-            <li><hr class="tm-user-divider"></li>
-            <li><a class="tm-user-dropdown-item text-danger" href="#" id="tmLogoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
-          </ul>
-        </div>
+<main class="tm-my-bookings-main">
+  <div class="container" style="width: 100%; max-width: none; padding: 0;">
+    <!-- Filters -->
+    <div class="tm-booking-filters">
+      <div class="tm-filter-tabs">
+        <button class="tm-filter-tab active" data-filter="all">All</button>
+        <button class="tm-filter-tab" data-filter="upcoming">Upcoming</button>
+        <button class="tm-filter-tab" data-filter="ongoing">Ongoing</button>
+        <button class="tm-filter-tab" data-filter="completed">Completed</button>
+        <button class="tm-filter-tab" data-filter="cancelled">Cancelled</button>
       </div>
-    </nav>
-  </header>
-
-  <main class="pt-5" style="padding-top: 80px;">
-    <div class="container py-4">
-      <div class="row mb-4">
-        <div class="col">
-          <h1 class="fw-bold">My Bookings</h1>
-          <p class="text-muted">View and manage your travel bookings</p>
-        </div>
-      </div>
-
-      <div class="row">
-        <div class="col-12">
-          <div class="card booking-card shadow-sm">
-            <div class="card-header d-flex justify-content-between align-items-center">
-              <h5 class="mb-0"><i class="fas fa-ticket-alt me-2 text-primary"></i>Your Bookings</h5>
-              <a href="payments.html" class="btn btn-primary btn-sm">
-                <i class="fas fa-plus me-1"></i>Book New Package
-              </a>
-            </div>
-            <div class="card-body" id="bookingsContainer">
-              <div class="text-center py-5" id="loadingState">
-                <div class="spinner-border text-primary" role="status">
-                  <span class="visually-hidden">Loading...</span>
-                </div>
-                <p class="mt-2 text-muted">Loading your bookings...</p>
-              </div>
-
-              <div id="emptyState" class="text-center py-5" style="display: none;">
-                <i class="fas fa-ticket-alt fa-3x text-muted mb-3"></i>
-                <h5>No Bookings Yet</h5>
-                <p class="text-muted">You haven't made any bookings</p>
-                <a href="packages.html" class="btn btn-primary mt-2">
-                  <i class="fas fa-globe-travel me-1"></i>Browse Packages
-                </a>
-              </div>
-
-              <div id="bookingsList" style="display: none;">
-              </div>
-
-              <div id="errorState" class="alert alert-danger d-none" role="alert">
-                <i class="fas fa-exclamation-triangle me-2"></i>
-                <span id="errorMessage"></span>
-              </div>
-
-              <nav id="paginationNav" style="display: none;" aria-label="Bookings pagination">
-                <ul class="pagination justify-content-center" id="paginationList"></ul>
-              </nav>
-            </div>
-          </div>
-        </div>
+      <div class="tm-filter-search">
+        <i class="fas fa-search"></i>
+        <input type="text" id="bookingSearch" class="tm-form-control" placeholder="Search bookings...">
       </div>
     </div>
-  </main>
 
-  <div class="modal fade" id="bookingDetailModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="modalTitle">Booking Details</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body" id="modalBody">
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        </div>
+    <!-- Bookings List -->
+    <div class="tm-booking-list" id="bookingsContainer">
+      <div class="text-center py-6" id="loadingState">
+        <div class="tm-spinner" style="width:32px;height:32px;border-width:4px;"></div>
+        <p class="mt-3 text-muted">Loading your bookings...</p>
+      </div>
+
+      <div id="emptyState" class="tm-empty-state" style="display: none;">
+        <div class="tm-empty-icon"><i class="fas fa-ticket-alt"></i></div>
+        <h3>No Bookings Yet</h3>
+        <p>You haven't made any bookings. Start exploring packages and plan your next adventure!</p>
+        <a href="/packages.html" class="tm-btn tm-btn--primary"><i class="fas fa-globe-travel me-1"></i>Browse Packages</a>
+      </div>
+
+      <div id="bookingsList" style="display: none;"></div>
+
+      <div id="errorState" class="tm-alert tm-alert--error" role="alert" style="display: none;">
+        <i class="fas fa-exclamation-triangle me-2"></i>
+        <span id="errorMessage"></span>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <nav id="paginationNav" class="tm-pagination" style="display: none;" aria-label="Bookings pagination"></nav>
   </div>
+</main>
+
+<div class="tm-modal-overlay" id="bookingDetailModal" role="dialog" aria-modal="true" aria-label="Booking details">
+  <div class="tm-modal" style="max-width:640px;">
+    <div class="tm-modal-header">
+      <h5 class="tm-modal-title" id="modalTitle">Booking Details</h5>
+      <button class="tm-modal-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="tm-modal-body" id="modalBody"></div>
+    <div class="tm-modal-footer">
+      <button class="tm-btn tm-btn--ghost" data-bs-dismiss="modal">Close</button>
+    </div>
   </div>
 </div>
 
 <footer class="tm-footer">
   <div class="tm-footer-main">
-    <a class="tm-footer-brand" href="index.html"><i class="fas fa-compass"></i> TravelMind AI</a>
+    <a class="tm-footer-brand" href="/index.html"><i class="fas fa-compass"></i> TravelMind AI</a>
     <p class="tm-footer-text">Plan smarter. Travel better. AI-powered itineraries, smart budgets and handpicked destinations for every kind of traveler.</p>
     <ul class="tm-footer-links">
-      <li><a href="destinations.html"><i class="fas fa-map-marker-alt me-2"></i>Destinations</a></li>
-      <li><a href="packages.html"><i class="fas fa-box me-2"></i>Packages</a></li>
-      <li><a href="ai-planner.html"><i class="fas fa-brain me-2"></i>AI Planner</a></li>
-      <li><a href="budget-calculator.html"><i class="fas fa-calculator me-2"></i>Budget Calculator</a></li>
+      <li><a href="/destinations.html"><i class="fas fa-map-marker-alt me-2"></i>Destinations</a></li>
+      <li><a href="/packages.html"><i class="fas fa-box me-2"></i>Packages</a></li>
+      <li><a href="/ai-planner.html"><i class="fas fa-brain me-2"></i>AI Planner</a></li>
+      <li><a href="/budget-calculator.html"><i class="fas fa-calculator me-2"></i>Budget Calculator</a></li>
     </ul>
     <div class="tm-social-links tm-footer-social">
       <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
@@ -148,9 +108,48 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/destination-images.js"></script>
-  <script src="js/my-bookings.js"></script>
-  <script src="js/page-effects.js"></script>
-</body>
+<script src="/js/auth.js"></script>
+<script src="/js/destination-images.js"></script>
+<script src="/js/my-bookings.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const user = Auth.getCurrentUser();
+    if (user) {
+      const el = document.getElementById('tmUserName');
+      if (el) el.textContent = user.name || 'User';
+    }
+
+    document.getElementById('tmLogoutBtn')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      Auth.logout();
+    });
+
+    const tmUserBtn = document.getElementById('tmUserBtn');
+    const tmUserDropdown = document.getElementById('tmUserDropdown');
+    if (tmUserBtn && tmUserDropdown) {
+      tmUserBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        tmUserDropdown.classList.toggle('show');
+      });
+      document.addEventListener('click', () => {
+        tmUserDropdown.classList.remove('show');
+      });
+    }
+
+    const navToggle = document.getElementById('tmNavToggle');
+    const navLinks = document.getElementById('tmNavLinks');
+    if (navToggle && navLinks) {
+      navToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+      });
+      navLinks.querySelectorAll('.tm-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('open');
+        });
+      });
+    }
+  });
+</script>
+<script src="/js/common-nav.js"></script></body>
 </html>
+

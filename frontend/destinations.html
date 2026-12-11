@@ -3,292 +3,442 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Destinations - TravelMind AI</title>
+  <title>Destinations - TravelMind AI</title>
   <link rel="icon" href="data:,">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
-  <link href="css/style.css" rel="stylesheet">
-  <link href="css/page-effects.css" rel="stylesheet">
-  <style>
-    /* Scoped state-card photo enhancements (does not alter global style.css) */
-    .destination-card {
-      overflow: hidden;
-      border: 1px solid #E4E1D6;
-      border-radius: 16px;
-      box-shadow: 0 2px 10px rgba(21, 61, 50, 0.06);
-      transition: transform 250ms ease, box-shadow 250ms ease;
-    }
-    .destination-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 22px 54px rgba(21, 61, 50, 0.16);
-    }
-    .destination-card .card-img-top {
-      height: 200px;
-      width: 100%;
-      object-fit: cover;
-      border-radius: 16px 16px 0 0;
-      transition: transform 500ms ease;
-    }
-    .destination-card:hover .card-img-top {
-      transform: scale(1.06);
-    }
-    .destination-card:focus-within {
-      outline: 3px solid #C68B54;
-      outline-offset: 2px;
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="/css/design-system.css" rel="stylesheet">
+  <link href="/css/components.css" rel="stylesheet">
+  <link href="/css/layout.css" rel="stylesheet">
+  <link href="/css/pages/destinations.css" rel="stylesheet">
 </head>
-<body>
-  <header class="tm-header">
-    <nav class="tm-nav">
-      <div class="tm-nav-container">
-        <a class="tm-logo" href="index.html">
-          <i class="fas fa-compass me-2"></i>TravelMind AI
-        </a>
-        <button class="tm-nav-toggle" type="button" aria-label="Toggle navigation" id="tmNavToggle">
-          <span class="tm-nav-toggle-bar"></span>
-          <span class="tm-nav-toggle-bar"></span>
-          <span class="tm-nav-toggle-bar"></span>
-        </button>
-        <ul class="tm-nav-links" id="tmNavLinks">
-          <li class="tm-nav-item"><a class="tm-nav-link" href="index.html">Home</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link active" href="destinations.html">Destinations</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="packages.html">Packages</a></li>
-
-<li class="tm-nav-item"><a class="tm-nav-link" href="ai-planner.html">AI Planner</a></li>
-          <li class="tm-nav-item"><a class="tm-nav-link" href="budget-calculator.html">Budget Calculator</a></li>
-          <li class="tm-nav-item" id="tmNavLoginItem"><a class="tm-nav-link" href="login.html" id="navLogin">Login</a></li>
-          <li class="tm-nav-item" id="tmNavRegisterItem"><a class="tm-nav-link" href="register.html" id="navRegister">Register</a></li>
-          <li class="tm-nav-item" id="tmNavDashboardItem" style="display:none;"><a class="tm-nav-link tm-nav-cta" href="dashboard.html" id="navDashboard">Dashboard</a></li>
-        </ul>
-        <div class="tm-user-menu" id="tmUserMenu" style="display:none;">
-          <button class="tm-user-btn" type="button" id="tmUserBtn" aria-expanded="false" aria-label="User menu">
-            <span id="tmUserName">User</span>
-            <i class="fas fa-chevron-down ms-1"></i>
-          </button>
-          <ul class="tm-user-dropdown" id="tmUserDropdown">
-            <li><a class="tm-user-dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
-            <li><hr class="tm-user-divider"></li>
-            <li><a class="tm-user-dropdown-item text-danger" href="#" id="tmLogoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-  </header>
-
-  <main class="pt-5" style="padding-top: 80px;">
-    <div class="container py-4">
-      <div class="row mb-4">
-        <div class="col">
-          <nav aria-label="breadcrumb">
-            <ol class="breadcrumb">
-              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
-              <li class="breadcrumb-item active">Destinations</li>
-            </ol>
-          </nav>
-          <h1 class="fw-bold">Explore Destinations</h1>
-          <p class="text-muted">Discover handpicked destinations across India</p>
-        </div>
-      </div>
-
-      <div id="destinationsLoading" class="text-center py-5">
-        <div class="spinner-border text-primary" role="status"></div>
-        <p class="text-muted mt-2">Loading destinations...</p>
-      </div>
-
-      <div id="destinationsError" class="alert alert-danger d-none" role="alert"></div>
-
-      <div class="row g-4" id="destinationsList"></div>
-    </div>
-  </main>
-
-  <footer class="tm-footer">
-    <div class="tm-footer-main">
-      <a class="tm-footer-brand" href="index.html"><i class="fas fa-compass"></i> TravelMind AI</a>
-      <p class="tm-footer-text">Plan smarter. Travel better. AI-powered itineraries, smart budgets and handpicked destinations for every kind of traveler.</p>
-      <ul class="tm-footer-links">
-        <li><a href="destinations.html"><i class="fas fa-map-marker-alt me-2"></i>Destinations</a></li>
-        <li><a href="packages.html"><i class="fas fa-box me-2"></i>Packages</a></li>
-        <li><a href="ai-planner.html"><i class="fas fa-brain me-2"></i>AI Planner</a></li>
-        <li><a href="budget-calculator.html"><i class="fas fa-calculator me-2"></i>Budget Calculator</a></li>
+<body class="tm-style-clean tm-page">
+<header class="tm-header">
+  <nav class="tm-nav">
+    <div class="tm-nav-container">
+      <a class="tm-logo" href="/index.html"><i class="fas fa-compass"></i>TravelMind AI</a>
+      <button class="tm-nav-toggle" type="button" aria-label="Toggle navigation" id="tmNavToggle"><span class="tm-nav-toggle-bar"></span><span class="tm-nav-toggle-bar"></span><span class="tm-nav-toggle-bar"></span></button>
+      <ul class="tm-nav-links" id="tmNavLinks">
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/index.html">Home</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link active" href="/destinations.html">Destinations</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/packages.html">Packages</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link" href="/ai-planner.html">AI Planner</a></li>
+        <li class="tm-nav-item"><a class="tm-nav-link tm-nav-cta" href="/dashboard.html">Dashboard</a></li>
+        <li class="tm-nav-item" id="tmNavLoginItem"><a class="tm-nav-link" href="/login.html" id="navLogin">Login</a></li>
+        <li class="tm-nav-item" id="tmNavRegisterItem"><a class="tm-nav-link" href="/register.html" id="navRegister">Register</a></li>
+        <li class="tm-nav-item" id="tmNavDashboardItem" style="display:none;"><a class="tm-nav-link" href="/dashboard.html" id="navDashboard">Dashboard</a></li>
       </ul>
-      <div class="tm-social-links tm-footer-social">
-        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-      </div>
-      <div class="tm-footer-contact-row">
-        <span><i class="fas fa-envelope"></i> support@travelmind.ai</span>
-        <span><i class="fas fa-phone"></i> +91 80 1234 5678</span>
-        <span><i class="fas fa-map-marker-alt"></i> Bangalore, India</span>
+      <div class="tm-user-menu" id="tmUserMenu" style="display:none;">
+        <button class="tm-user-btn" type="button" id="tmUserBtn" aria-expanded="false" aria-label="User menu">
+          <span id="tmUserName">User</span>
+          <i class="fas fa-chevron-down ms-1"></i>
+        </button>
+        <ul class="tm-user-dropdown" id="tmUserDropdown">
+          <li><a class="tm-user-dropdown-item" href="/profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
+          <li><hr class="tm-user-divider"></li>
+          <li><a class="tm-user-dropdown-item text-danger" href="#" id="tmLogoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+        </ul>
       </div>
     </div>
-    <hr class="tm-footer-divider">
-    <div class="tm-footer-bottom">
-      <p class="tm-footer-copy">&copy; 2026 TravelMind AI. All rights reserved.</p>
-      <p class="tm-footer-copy">Plan Smarter. Travel Better.</p>
+  </nav>
+</header>
+
+<main class="tm-page-main">
+  <div class="container">
+    <div class="tm-breadcrumb mb-4">
+      <a href="/index.html">Home</a>
+      <span class="tm-breadcrumb-separator">&rsaquo;</span>
+      <span>Destinations</span>
     </div>
-  </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/destination-images.js"></script>
-  <script>
-    function escapeHtml(str) {
-      if (!str) return '';
-      return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+    <div class="tm-page-header mb-6">
+      <h1>Explore Destinations</h1>
+      <p class="text-muted" style="margin:0;">Discover handpicked destinations across India</p>
+    </div>
+
+    <div class="tm-filter-bar mb-0">
+      <div class="tm-filter-group">
+        <label class="tm-filter-label">Search</label>
+        <div class="dest-search-wrap">
+          <input type="text" id="destSearch" class="tm-form-control tm-select" placeholder="Search by name, state or category" autocomplete="off">
+          <div id="destSuggestions" class="dest-search-suggestions" hidden></div>
+        </div>
+      </div>
+      <div class="tm-filter-group">
+        <label class="tm-filter-label">Type</label>
+        <select id="destTypeFilter" class="tm-form-control tm-select" style="max-width:180px;">
+          <option value="">All States & UTs</option>
+          <option value="state">State</option>
+          <option value="union territory">Union Territory</option>
+        </select>
+      </div>
+      <div class="tm-result-count" id="destResultCount"></div>
+      <button class="tm-btn tm-btn--ghost tm-reset-filters" id="destResetFilters">Reset filters</button>
+    </div>
+
+    <div id="destinationsLoading" class="tm-loading" style="display:none;">
+      <div class="tm-spinner" style="width:32px;height:32px;border-width:4px;"></div>
+      <p>Loading destinations...</p>
+    </div>
+
+    <div id="destinationsError" class="tm-alert tm-alert--error d-none" role="alert"></div>
+
+    <div class="tm-grid tm-grid--4" id="destinationsList"></div>
+  </div>
+</main>
+
+<footer class="tm-footer">
+  <div class="tm-footer-main">
+    <a class="tm-footer-brand" href="/index.html"><i class="fas fa-compass"></i> TravelMind AI</a>
+    <p class="tm-footer-text">Plan smarter. Travel better. AI-powered itineraries, smart budgets and handpicked destinations for every kind of traveler.</p>
+    <ul class="tm-footer-links">
+      <li><a href="/destinations.html"><i class="fas fa-map-marker-alt me-2"></i>Destinations</a></li>
+      <li><a href="/packages.html"><i class="fas fa-box me-2"></i>Packages</a></li>
+      <li><a href="/ai-planner.html"><i class="fas fa-brain me-2"></i>AI Planner</a></li>
+      <li><a href="/budget-calculator.html"><i class="fas fa-calculator me-2"></i>Budget Calculator</a></li>
+    </ul>
+    <div class="tm-social-links tm-footer-social">
+      <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+    <div class="tm-footer-contact-row">
+      <span><i class="fas fa-envelope"></i> support@travelmind.ai</span>
+      <span><i class="fas fa-phone"></i> +91 80 1234 5678</span>
+      <span><i class="fas fa-map-marker-alt"></i> Bangalore, India</span>
+    </div>
+  </div>
+  <hr class="tm-footer-divider">
+  <div class="tm-footer-bottom">
+    <p class="tm-footer-copy">&copy; 2026 TravelMind AI. All rights reserved.</p>
+    <p class="tm-footer-copy">Plan Smarter. Travel Better.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/destination-images.js"></script>
+<script>
+  function escapeHtml(str) {
+    if (!str) return '';
+    return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+  }
+
+  function stateImage(slug) { return '/images/states/' + slug + '.jpg'; }
+
+  function categoryIcon(category) {
+    const c = (category || '').toLowerCase();
+    if (c.includes('beach')) return 'fa-umbrella-beach';
+    if (c.includes('hill') || c.includes('mountain')) return 'fa-mountain';
+    if (c.includes('heritage') || c.includes('historical')) return 'fa-landmark';
+    if (c.includes('adventure')) return 'fa-person-hiking';
+    if (c.includes('backwater')) return 'fa-water';
+    return 'fa-map-marked-alt';
+  }
+
+  let allStates = [];
+  let allDestinations = [];
+  let dataLoaded = false;
+
+  function slugify(text) {
+    return (text || '').toLowerCase().trim().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+
+  async function fetchAllDestinationsBasic() {
+    let page = 1;
+    let rows = [];
+    while (true) {
+      const res = await fetch(`${API_BASE}/destinations?limit=50&page=${page}&sort=name`);
+      const j = await res.json();
+      const data = j.data || [];
+      rows = rows.concat(data);
+      const totalPages = (j.pagination && j.pagination.totalPages) || 1;
+      if (page >= totalPages || !data.length) break;
+      page++;
     }
-
-    function categoryIcon(category) {
-      const c = (category || '').toLowerCase();
-      if (c.includes('beach')) return 'fa-umbrella-beach';
-      if (c.includes('hill') || c.includes('mountain')) return 'fa-mountain';
-      if (c.includes('heritage') || c.includes('historical')) return 'fa-landmark';
-      if (c.includes('adventure')) return 'fa-person-hiking';
-      if (c.includes('backwater')) return 'fa-water';
-      return 'fa-map-marked-alt';
-    }
-
-    function categoryColor(category) {
-      const c = (category || '').toLowerCase();
-      if (c.includes('beach')) return 'linear-gradient(135deg, #e63946, #f4a261)';
-      if (c.includes('hill') || c.includes('mountain')) return 'linear-gradient(135deg, #2d6a4f, #40916c)';
-      if (c.includes('heritage') || c.includes('historical')) return 'linear-gradient(135deg, #8d6e63, #bcaaa4)';
-      if (c.includes('adventure')) return 'linear-gradient(135deg, #1d3557, #457b9d)';
-      if (c.includes('backwater')) return 'linear-gradient(135deg, #0077b6, #00b4d8)';
-      return 'linear-gradient(135deg, #6a4c93, #9b5de5)';
-    }
-
-    // Shared destination image mapping (frontend/js/destination-images.js).
-    function destImageNum(name) { return DestinationImages.imageNumber(name); }
-    function destImagePath(name, idx) {
-      const n = destImageNum(name);
-      return n ? '/images/' + n + '.' + (idx || 1) + '.jpg' : '';
-    }
-
-    // Unique, verified state/UT photograph (frontend/images/states/<slug>.jpg).
-    function stateImage(slug) { return '/images/states/' + slug + '.jpg'; }
-
-    async function loadDestinations() {
-      const loading = document.getElementById('destinationsLoading');
-      const errorDiv = document.getElementById('destinationsError');
-      const list = document.getElementById('destinationsList');
-
-      loading.style.display = 'block';
-      errorDiv.classList.add('d-none');
-
-      try {
-        const response = await fetch(`${API_BASE}/states`);
-        const result = await response.json();
-
-        if (!response.ok) {
-          throw new Error(result.message || 'Failed to load destinations');
-        }
-
-        const destinations = result.data || [];
-
-        // Optional search filter (?search=) so the homepage search box works.
-        const searchQuery = new URLSearchParams(window.location.search).get('search');
-        const filtered = searchQuery
-          ? destinations.filter(function (d) {
-              const q = searchQuery.toLowerCase();
-              return (d.name || '').toLowerCase().includes(q) ||
-                     (d.location || '').toLowerCase().includes(q) ||
-                     (d.category || '').toLowerCase().includes(q);
-            })
-          : destinations;
-
-        if (filtered.length === 0) {
-          list.innerHTML = `
-            <div class="col-12 text-center py-5">
-              <i class="fas fa-map fa-3x text-muted mb-3"></i>
-              <p class="text-muted">No destinations available</p>
-            </div>`;
-          return;
-        }
-
-        list.innerHTML = filtered.map(dest => `
-          <div class="col-md-6 col-lg-4">
-            <a href="/state/${dest.slug}" class="text-decoration-none">
-              <div class="card destination-card h-100">
-                <img src="${stateImage(dest.slug)}" class="card-img-top" alt="${escapeHtml(dest.name)} — ${escapeHtml(dest.type === 'union territory' ? 'Union Territory' : 'State')} landmark photograph" loading="lazy" onerror="this.onerror=function(){this.onerror=null;this.src='/images/1.1.jpg';};this.src='${dest.cover_image || '/images/1.1.jpg'}';">
-                <div class="card-body">
-                  <h5 class="card-title">${escapeHtml(dest.name)}</h5>
-                  <p class="text-muted small">${escapeHtml(dest.capital || '')}</p>
-                  <p>${escapeHtml(dest.description || '')}</p>
-                </div>
-              </div>
-            </a>
-          </div>`).join('');
-      } catch (error) {
-        console.error('Failed to load destinations:', error);
-        errorDiv.textContent = error.message || 'Failed to load destinations';
-        errorDiv.classList.remove('d-none');
-      } finally {
-        loading.style.display = 'none';
-      }
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      const token = localStorage.getItem('token');
-      const navLogin = document.getElementById('navLogin');
-      const navRegister = document.getElementById('navRegister');
-      const navDashboard = document.getElementById('navDashboard');
-      const tmNavLoginItem = document.getElementById('tmNavLoginItem');
-      const tmNavRegisterItem = document.getElementById('tmNavRegisterItem');
-      const tmNavDashboardItem = document.getElementById('tmNavDashboardItem');
-      const tmUserMenu = document.getElementById('tmUserMenu');
-      const tmUserBtn = document.getElementById('tmUserBtn');
-      const tmUserName = document.getElementById('tmUserName');
-      const tmUserDropdown = document.getElementById('tmUserDropdown');
-      const tmLogoutBtn = document.getElementById('tmLogoutBtn');
-
-      if (token) {
-        if (navLogin) navLogin.style.display = 'none';
-        if (navRegister) navRegister.style.display = 'none';
-        if (navDashboard) navDashboard.style.display = 'flex';
-        if (tmNavLoginItem) tmNavLoginItem.style.display = 'none';
-        if (tmNavRegisterItem) tmNavRegisterItem.style.display = 'none';
-        if (tmNavDashboardItem) tmNavDashboardItem.style.display = 'flex';
-        if (tmUserMenu) tmUserMenu.style.display = 'block';
-        const user = Auth.getCurrentUser();
-        if (user && tmUserName) tmUserName.textContent = user.name?.split(' ')[0] || 'User';
-      }
-
-      if (tmLogoutBtn) {
-        tmLogoutBtn.addEventListener('click', (e) => {
-          e.preventDefault();
-          Auth.logout();
-        });
-      }
-
-      if (tmUserBtn && tmUserDropdown) {
-        tmUserBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          tmUserDropdown.classList.toggle('show');
-        });
-        document.addEventListener('click', () => {
-          tmUserDropdown.classList.remove('show');
-        });
-      }
-
-      const navToggle = document.getElementById('tmNavToggle');
-      const navLinks = document.getElementById('tmNavLinks');
-      if (navToggle && navLinks) {
-        navToggle.addEventListener('click', () => {
-          navLinks.classList.toggle('tm-nav-links-open');
-        });
-        navLinks.querySelectorAll('.tm-nav-link').forEach(link => {
-          link.addEventListener('click', () => {
-            navLinks.classList.remove('tm-nav-links-open');
-          });
-        });
-      }
-
-      loadDestinations();
+    return rows.map(d => {
+      const slug = slugify(d.name).replace('coorg-kodagu', 'coorg');
+      const parts = (d.location || '').split(',').map(s => s.trim()).filter(Boolean);
+      const stateName = parts.length > 1 ? parts[parts.length - 1] : (parts[0] || '');
+      return {
+        id: d.id, name: d.name, slug: slug,
+        district: parts[0] || '', location: d.location || '',
+        category: d.category || '', short_description: d.description || '',
+        cover_image: d.image_url || '',
+        state_slug: slugify(stateName), state_name: stateName, state_type: ''
+      };
     });
-  </script>
-  <script src="js/page-effects.js"></script>
-  <script src="js/destinations-list.js"></script>
+  }
+
+  async function loadAllData() {
+    const loading = document.getElementById('destinationsLoading');
+    const errorDiv = document.getElementById('destinationsError');
+    loading.style.display = 'flex';
+    errorDiv.classList.add('d-none');
+    try {
+      const statesRes = await fetch(`${API_BASE}/states`);
+      const statesResult = await statesRes.json();
+      if (!statesRes.ok) throw new Error(statesResult.message || 'Failed to load destinations');
+      allStates = statesResult.data || [];
+
+      let dests = [];
+      try {
+        const destsRes = await fetch(`${API_BASE}/states/destinations/all`);
+        if (destsRes.ok) {
+          const destsResult = await destsRes.json();
+          dests = destsResult.data || [];
+        }
+      } catch (e) { dests = []; }
+      if (!dests.length) dests = await fetchAllDestinationsBasic();
+      allDestinations = dests;
+      dataLoaded = true;
+
+      const urlQuery = new URLSearchParams(window.location.search).get('search');
+      const input = document.getElementById('destSearch');
+      if (urlQuery && input && !input.value.trim()) input.value = urlQuery;
+
+      renderDestinations();
+    } catch (error) {
+      console.error('Failed to load destinations:', error);
+      errorDiv.textContent = error.message || 'Failed to load destinations';
+      errorDiv.classList.remove('d-none');
+    } finally {
+      loading.style.display = 'none';
+    }
+  }
+
+  function matchRank(item, q) {
+    const name = (item.name || '').toLowerCase();
+    if (name.startsWith(q)) return 0;
+    if (name.includes(q)) return 1;
+    const fields = [item.capital, item.location, item.district, item.state_name, item.category, item.type, item.state_type];
+    return fields.some(v => (v || '').toLowerCase().includes(q)) ? 2 : -1;
+  }
+
+  function getSearchQuery() {
+    const input = document.getElementById('destSearch');
+    const typed = input ? input.value.trim().toLowerCase() : '';
+    if (typed) return typed;
+    return (new URLSearchParams(window.location.search).get('search') || '').trim().toLowerCase();
+  }
+
+  function getFilteredItems() {
+    const q = getSearchQuery();
+    const typeFilter = document.getElementById('destTypeFilter');
+    const typeVal = typeFilter ? typeFilter.value.toLowerCase() : '';
+    if (!q) {
+      let states = allStates.slice();
+      if (typeVal) states = states.filter(s => (s.type || '').toLowerCase() === typeVal);
+      return states.map(s => ({ kind: 'state', item: s, rank: 0 }));
+    }
+    const results = [];
+    allStates.forEach(s => {
+      if (typeVal && (s.type || '').toLowerCase() !== typeVal) return;
+      const rank = matchRank(s, q);
+      if (rank >= 0) results.push({ kind: 'state', item: s, rank: rank });
+    });
+    allDestinations.forEach(d => {
+      if (typeVal && (d.state_type || '').toLowerCase() !== typeVal) return;
+      const rank = matchRank(d, q);
+      if (rank >= 0) results.push({ kind: 'destination', item: d, rank: rank });
+    });
+    results.sort((a, b) => (a.rank - b.rank) || (a.item.name || '').localeCompare(b.item.name || ''));
+    return results;
+  }
+
+  function stateCard(dest) {
+    return `
+        <div class="">
+          <a href="/state/${escapeHtml(dest.slug)}" class="tm-destination-card text-decoration-none">
+            <div class="tm-card-media">
+              <img src="${stateImage(dest.slug)}" alt="${escapeHtml(dest.name)} landmark" loading="lazy" onerror="this.onerror=null;this.src='/images/1.1.jpg';">
+              <span class="tm-card-badge tm-badge tm-badge--soft">${escapeHtml(dest.type === 'union territory' ? 'Union Territory' : 'State')}</span>
+            </div>
+            <div class="tm-card-body">
+              <div class="tm-card-meta">
+                <span><i class="fas fa-map-marker-alt"></i>${escapeHtml(dest.capital || '')}</span>
+              </div>
+              <h5 class="tm-card-title">${escapeHtml(dest.name)}</h5>
+              <p class="tm-card-description">${escapeHtml(dest.description || '')}</p>
+            </div>
+            <div class="tm-card-footer">
+              <span class="tm-badge tm-badge--primary">${escapeHtml(dest.category || 'Destination')}</span>
+              <span style="margin-left:auto;"><i class="fas fa-arrow-right me-1"></i>Explore</span>
+            </div>
+          </a>
+        </div>`;
+  }
+
+  function destinationCard(dest) {
+    const stateImg = dest.state_slug ? stateImage(dest.state_slug) : '/images/1.1.jpg';
+    const cover = dest.cover_image || stateImg;
+    const metaParts = [];
+    if (dest.state_name) metaParts.push(dest.state_name);
+    const placePart = dest.district || dest.location || '';
+    if (placePart && placePart !== dest.state_name) metaParts.push(placePart);
+    return `
+        <div class="">
+          <a href="/destination/${escapeHtml(dest.slug)}" class="tm-destination-card text-decoration-none">
+            <div class="tm-card-media">
+              <img src="${escapeHtml(cover)}" alt="${escapeHtml(dest.name)}" loading="lazy" onerror="this.onerror=function(){this.src='/images/1.1.jpg';};this.src='${escapeHtml(stateImg)}';">
+              <span class="tm-card-badge tm-badge tm-badge--soft">${escapeHtml(dest.category || 'Destination')}</span>
+            </div>
+            <div class="tm-card-body">
+              <div class="tm-card-meta">
+                <span><i class="fas fa-map-marker-alt"></i>${escapeHtml(metaParts.join(' · '))}</span>
+              </div>
+              <h5 class="tm-card-title">${escapeHtml(dest.name)}</h5>
+              <p class="tm-card-description">${escapeHtml(dest.short_description || '')}</p>
+            </div>
+            <div class="tm-card-footer">
+              <span class="tm-badge tm-badge--primary">${escapeHtml(dest.category || 'Destination')}</span>
+              <span style="margin-left:auto;"><i class="fas fa-arrow-right me-1"></i>Explore</span>
+            </div>
+          </a>
+        </div>`;
+  }
+
+  function hideSuggestions() {
+    const box = document.getElementById('destSuggestions');
+    if (box) box.hidden = true;
+  }
+
+  function updateSuggestions(results) {
+    const box = document.getElementById('destSuggestions');
+    const input = document.getElementById('destSearch');
+    if (!box || !input) return;
+    const q = input.value.trim();
+    if (!q || !results.length) {
+      box.innerHTML = '';
+      box.hidden = true;
+      return;
+    }
+    box.innerHTML = results.slice(0, 8).map(r => {
+      const href = r.kind === 'state' ? `state/${r.item.slug}` : `destination/${r.item.slug}`;
+      const sub = r.kind === 'state'
+        ? (r.item.type === 'union territory' ? 'Union Territory' : 'State')
+        : [r.item.category, r.item.state_name].filter(Boolean).join(' · ');
+      const icon = r.kind === 'state' ? 'fa-map-marked-alt' : categoryIcon(r.item.category);
+      return `<a class="dest-search-suggestion" href="${escapeHtml(href)}"><i class="fas ${icon}"></i><span class="dest-search-suggestion__text"><strong>${escapeHtml(r.item.name)}</strong><small>${escapeHtml(sub)}</small></span><i class="fas fa-arrow-right dest-search-suggestion__arrow"></i></a>`;
+    }).join('');
+    box.hidden = false;
+  }
+
+  function renderDestinations() {
+    const list = document.getElementById('destinationsList');
+    const countEl = document.getElementById('destResultCount');
+    if (!dataLoaded || !list) return;
+    const q = getSearchQuery();
+    const results = getFilteredItems();
+    if (countEl) countEl.textContent = `${results.length} ${results.length === 1 ? 'result' : 'results'}`;
+
+    if (results.length === 0) {
+      list.innerHTML = `
+          <div class="col-12 tm-empty">
+            <div class="tm-empty-icon"><i class="fas fa-map-marked-alt"></i></div>
+            <h3>No destinations found</h3>
+            <p>${q ? `No place matching "${escapeHtml(q)}". Try another name, state or category.` : 'Try adjusting your search or filters.'}</p>
+            <a href="/destinations.html" class="tm-btn tm-btn--primary">Clear all</a>
+          </div>`;
+      updateSuggestions(results);
+      return;
+    }
+
+    list.innerHTML = results.map(r => r.kind === 'state' ? stateCard(r.item) : destinationCard(r.item)).join('');
+    updateSuggestions(results);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const token = localStorage.getItem('token');
+    const navLogin = document.getElementById('navLogin');
+    const navRegister = document.getElementById('navRegister');
+    const navDashboard = document.getElementById('navDashboard');
+    const tmNavLoginItem = document.getElementById('tmNavLoginItem');
+    const tmNavRegisterItem = document.getElementById('tmNavRegisterItem');
+    const tmNavDashboardItem = document.getElementById('tmNavDashboardItem');
+    const tmUserMenu = document.getElementById('tmUserMenu');
+    const tmUserBtn = document.getElementById('tmUserBtn');
+    const tmUserName = document.getElementById('tmUserName');
+    const tmUserDropdown = document.getElementById('tmUserDropdown');
+    const tmLogoutBtn = document.getElementById('tmLogoutBtn');
+
+    if (token) {
+      if (navLogin) navLogin.style.display = 'none';
+      if (navRegister) navRegister.style.display = 'none';
+      if (navDashboard) navDashboard.style.display = 'flex';
+      if (tmNavLoginItem) tmNavLoginItem.style.display = 'none';
+      if (tmNavRegisterItem) tmNavRegisterItem.style.display = 'none';
+      if (tmNavDashboardItem) tmNavDashboardItem.style.display = 'flex';
+      if (tmUserMenu) tmUserMenu.style.display = 'block';
+      const user = Auth.getCurrentUser();
+      if (user && tmUserName) tmUserName.textContent = user.name?.split(' ')[0] || 'User';
+    }
+
+    if (tmLogoutBtn) {
+      tmLogoutBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        Auth.logout();
+      });
+    }
+
+    if (tmUserBtn && tmUserDropdown) {
+      tmUserBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        tmUserDropdown.classList.toggle('show');
+      });
+      document.addEventListener('click', () => {
+        tmUserDropdown.classList.remove('show');
+      });
+    }
+
+    const navToggle = document.getElementById('tmNavToggle');
+    const navLinks = document.getElementById('tmNavLinks');
+    if (navToggle && navLinks) {
+      navToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+      });
+      navLinks.querySelectorAll('.tm-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('open');
+        });
+      });
+    }
+
+    const searchInput = document.getElementById('destSearch');
+    const typeFilter = document.getElementById('destTypeFilter');
+    const resetBtn = document.getElementById('destResetFilters');
+
+    loadAllData();
+
+    searchInput.addEventListener('input', () => { if (dataLoaded) renderDestinations(); });
+    searchInput.addEventListener('focus', () => { if (dataLoaded) renderDestinations(); });
+    searchInput.addEventListener('blur', () => setTimeout(hideSuggestions, 150));
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      const results = getFilteredItems();
+      if (results.length) {
+        const first = results[0];
+        window.location.href = first.kind === 'state' ? `state/${first.item.slug}` : `destination/${first.item.slug}`;
+      }
+    });
+    document.addEventListener('click', (e) => {
+      const box = document.getElementById('destSuggestions');
+      if (box && !box.contains(e.target) && e.target !== searchInput) box.hidden = true;
+    });
+    typeFilter.addEventListener('change', () => { if (dataLoaded) renderDestinations(); });
+    resetBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      typeFilter.value = '';
+      window.history.replaceState(null, '', window.location.pathname);
+      hideSuggestions();
+      if (dataLoaded) renderDestinations(); else loadAllData();
+    });
+  });
+</script>
+<script src="/js/common-nav.js"></script></body>
 </html>
+

@@ -1,4 +1,5 @@
 const { pool } = require('../config/database');
+const pricingService = require('../services/pricingService');
 
 const BOOKING_STATUSES = ['PENDING', 'CONFIRMED', 'CANCELLED', 'COMPLETED'];
 const CANCELABLE_STATUSES = ['PENDING', 'CONFIRMED'];
@@ -22,7 +23,7 @@ const createBooking = async (req, res) => {
   let connection;
   try {
     const userId = req.user.id;
-    const { package_id, travel_date, travelers, special_requests } = req.body;
+    const { package_id, travel_date, return_date, travelers, departure_city, departure_state, transport_mode, special_requests } = req.body;
 
     const packageId = parseInt(package_id);
     if (isNaN(packageId) || packageId <= 0) {
@@ -47,11 +48,46 @@ const createBooking = async (req, res) => {
       });
     }
 
+    if (return_date && !DATE_REGEX.test(return_date)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Return date must be a valid date (YYYY-MM-DD)'
+      });
+    }
+
+    if (return_date && return_date < travel_date) {
+      return res.status(400).json({
+        success: false,
+        message: 'Return date must be on or after travel date'
+      });
+    }
+
     const travelersCount = parseInt(travelers);
     if (isNaN(travelersCount) || travelersCount < 1 || travelersCount > 20) {
       return res.status(400).json({
         success: false,
         message: 'Travelers must be an integer between 1 and 20'
+      });
+    }
+
+    if (departure_city && String(departure_city).length > 100) {
+      return res.status(400).json({
+        success: false,
+        message: 'Departure city must not exceed 100 characters'
+      });
+    }
+
+    if (departure_state && String(departure_state).length > 100) {
+      return res.status(400).json({
+        success: false,
+        message: 'Departure state must not exceed 100 characters'
+      });
+    }
+
+    if (transport_mode && !['train', 'bus', 'flight', 'private_car', 'self_drive'].includes(transport_mode)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid transport mode'
       });
     }
 
@@ -64,6 +100,23 @@ const createBooking = async (req, res) => {
         });
       }
     }
+
+    // Recalculate price on backend - never trust frontend total
+    const pricingResult = await pricingService.getPackagePricing({
+      packageId,
+      departureCity: departure_city || null,
+      departureState: departure_state || null,
+      travelers: travelersCount,
+      transportMode: transport_mode || null,
+      travelDate: travel_date
+    });
+
+    if (!pricingResult.success) {
+      return res.status(pricingResult.message === 'Package not found' ? 404 : 500).json(pricingResult);
+    }
+
+    const { package: pkgInfo, breakdown } = pricingResult.data;
+    const backendTotalAmount = breakdown.total_booking;
 
     connection = await pool.getConnection();
     await connection.beginTransaction();
@@ -94,8 +147,6 @@ const createBooking = async (req, res) => {
       });
     }
 
-    const totalPrice = parseFloat(pkg.price_per_person) * travelersCount;
-
     let bookingId;
     for (let attempt = 0; attempt < 5; attempt++) {
       bookingId = generateBookingId();
@@ -109,18 +160,51 @@ const createBooking = async (req, res) => {
     const [result] = await connection.execute(
       `INSERT INTO bookings (
         booking_id, user_id, package_id, destination_id,
-        travel_date, travelers, total_amount, status, payment_status, special_requests
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, 'PENDING', 'pending', ?)`,
+        travel_date, return_date, travelers, total_amount,
+        departure_city, departure_state, transport_mode,
+        status, payment_status, special_requests
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PENDING', 'pending', ?)`,
       [
         bookingId,
         userId,
         packageId,
         pkg.destination_id,
         travel_date,
+        return_date || null,
         travelersCount,
-        totalPrice,
+        backendTotalAmount,
+        departure_city || null,
+        departure_state || null,
+        transport_mode || null,
         special_requests ? String(special_requests).trim() : null
       ]
+    );
+
+    // Save price snapshot using transaction connection (FK requires committed booking)
+    const b = breakdown;
+    const [snapshotResult] = await connection.execute(
+      `INSERT INTO package_price_snapshots (
+        booking_id, package_id, departure_city, departure_state, transport_mode, travelers,
+        accommodation_per_person, food_per_person, local_transport_per_person,
+        sightseeing_per_person, other_expenses_per_person, taxes_per_person,
+        departure_travel_per_person, return_travel_per_person,
+        total_per_person, total_booking, is_estimate
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        result.insertId, packageId, departure_city || null, departure_state || null,
+        transport_mode || null, travelersCount,
+        b.accommodation_per_person, b.food_per_person,
+        b.local_transport_per_person, b.sightseeing_per_person,
+        b.other_expenses_per_person, b.taxes_per_person,
+        b.departure_travel_per_person, b.return_travel_per_person,
+        b.total_per_person, b.total_booking, b.is_estimate
+      ]
+    );
+
+    // Link price snapshot to booking
+    await connection.execute(
+      'UPDATE bookings SET price_snapshot_id = ? WHERE id = ?',
+      [snapshotResult.insertId, result.insertId]
     );
 
     const [created] = await connection.execute(
@@ -147,17 +231,24 @@ const createBooking = async (req, res) => {
         package_id: booking.package_id,
         destination_id: booking.destination_id,
         travel_date: booking.travel_date,
+        return_date: booking.return_date,
         travelers: booking.travelers,
         total_amount: booking.total_amount,
+        departure_city: booking.departure_city,
+        departure_state: booking.departure_state,
+        transport_mode: booking.transport_mode,
         status: booking.status,
         payment_status: booking.payment_status,
         special_requests: booking.special_requests,
+        price_snapshot_id: booking.price_snapshot_id,
         package_name: booking.package_name,
         package_duration_days: booking.duration_days,
+        package_price_per_person: booking.price_per_person,
         destination_name: booking.destination_name,
         destination_location: booking.destination_location,
         created_at: booking.created_at,
-        updated_at: booking.updated_at
+        updated_at: booking.updated_at,
+        pricing_breakdown: breakdown
       }
     });
   } catch (error) {
@@ -193,7 +284,8 @@ const getBookings = async (req, res) => {
     const totalPages = Math.ceil(total / limit);
 
     const selectQuery = `
-      SELECT b.id, b.booking_id, b.travel_date, b.travelers, b.total_amount,
+      SELECT b.id, b.booking_id, b.travel_date, b.return_date, b.travelers, b.total_amount,
+             b.departure_city, b.departure_state, b.transport_mode, b.price_snapshot_id,
              b.status, b.payment_status, b.created_at, b.updated_at,
              tp.id as package_id, tp.name as package_name, tp.duration_days,
              d.id as destination_id, d.name as destination_name, d.location as destination_location,
@@ -299,11 +391,16 @@ const getBookingById = async (req, res) => {
         package_id: booking.package_id,
         destination_id: booking.destination_id,
         travel_date: booking.travel_date,
+        return_date: booking.return_date,
         travelers: booking.travelers,
         total_amount: booking.total_amount,
+        departure_city: booking.departure_city,
+        departure_state: booking.departure_state,
+        transport_mode: booking.transport_mode,
         status: booking.status,
         payment_status: booking.payment_status,
         special_requests: booking.special_requests,
+        price_snapshot_id: booking.price_snapshot_id,
         package_name: booking.package_name,
         package_duration_days: booking.duration_days,
         package_price_per_person: booking.price_per_person,
