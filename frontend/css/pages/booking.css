@@ -954,3 +954,164 @@
     transform: none;
   }
 }
+
+/* Booking success screen */
+.tm-style-clean .booking-success-card {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  overflow: hidden;
+  background-color: #ffffff;
+  border: 1px solid rgba(8, 126, 131, 0.22);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(16, 42, 67, 0.16), 0 6px 18px rgba(8, 126, 131, 0.10);
+  padding: 40px 36px 34px;
+}
+
+.tm-style-clean .booking-success-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--tm-brand-navy) 0%, var(--tm-brand-teal) 55%, var(--tm-brand-orange) 100%);
+}
+
+.tm-style-clean .booking-success-icon {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #16a34a 0%, var(--tm-brand-teal) 100%);
+  color: #ffffff;
+  font-size: 2.2rem;
+  box-shadow: 0 16px 34px rgba(22, 163, 74, 0.35);
+}
+
+.tm-style-clean .booking-success-label {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tm-brand-teal-dark);
+  margin: 0 0 6px;
+}
+
+.tm-style-clean .booking-success-ref {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--tm-brand-navy);
+  margin: 0 0 4px;
+}
+
+.tm-style-clean .booking-success-sub {
+  color: #7d95a5;
+  font-weight: 500;
+  margin: 0 0 26px;
+}
+
+.tm-style-clean .booking-success .tm-summary-card {
+  background: linear-gradient(180deg, #f7fbfb 0%, #ffffff 100%);
+  border: 1px solid rgba(8, 126, 131, 0.18);
+  border-radius: 16px;
+  padding: 16px 12px;
+  height: 100%;
+}
+
+.tm-style-clean .booking-success .tm-summary-header .label {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #7d95a5;
+}
+
+.tm-style-clean .booking-success .tm-summary-header .value {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--tm-brand-navy);
+}
+
+.tm-style-clean .booking-success-total {
+  color: var(--tm-brand-teal-dark) !important;
+  font-size: 1.2rem !important;
+  font-weight: 800 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.tm-style-clean .booking-success-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.tm-style-clean .booking-success-actions .tm-btn {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-weight: 800;
+  min-width: 200px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.tm-style-clean .booking-success-actions .tm-btn--primary {
+  background: linear-gradient(135deg, var(--tm-brand-teal) 0%, var(--tm-brand-navy) 100%);
+  border: none;
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(8, 126, 131, 0.35);
+}
+
+.tm-style-clean .booking-success-actions .tm-btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(8, 126, 131, 0.42);
+  color: #ffffff;
+}
+
+.tm-style-clean .booking-success-actions .tm-btn--secondary {
+  background-color: #ffffff;
+  border: 2px solid rgba(16, 42, 67, 0.22);
+  color: var(--tm-brand-navy);
+}
+
+.tm-style-clean .booking-success-actions .tm-btn--secondary:hover {
+  transform: translateY(-2px);
+  border-color: var(--tm-brand-orange);
+  color: var(--tm-brand-navy);
+}
+
+.tm-style-clean .booking-success-actions .tm-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(244, 163, 64, 0.45);
+}
+
+@media (max-width: 576px) {
+  .tm-style-clean .booking-success-card {
+    padding: 32px 20px 26px;
+  }
+
+  .tm-style-clean .booking-success-actions .tm-btn {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-style-clean .booking-success-actions .tm-btn {
+    transition: none;
+  }
+
+  .tm-style-clean .booking-success-actions .tm-btn:hover {
+    transform: none;
+  }
+}

@@ -468,7 +468,7 @@ function updateSummary() {
       </div>
       <div class="d-flex justify-content-between mb-2">
         <span class="text-muted">Transport:</span>
-        <strong>${document.getElementById('transport_mode')?.value || '-'}</strong>
+        <strong>${({ train: 'Train', bus: 'Bus', flight: 'Flight', private_car: 'Private Car', self_drive: 'Self-Drive' })[document.getElementById('transport_mode')?.value] || document.getElementById('transport_mode')?.value || '-'}</strong>
       </div>
       <hr>
       <div class="d-flex justify-content-between mb-1">
@@ -531,6 +531,8 @@ function displayBookingResult(booking, breakdown) {
 
   document.getElementById('bookingResult').style.display = 'block';
   document.getElementById('bookingForm').style.display = 'none';
+  const summaryAside = document.querySelector('.tm-order-summary');
+  if (summaryAside) summaryAside.style.display = 'none';
   const actionsBar = document.getElementById('stepActionsBar');
   if (actionsBar) actionsBar.style.display = 'none';
   document.getElementById('errorAlert')?.classList.add('d-none');
