@@ -1022,46 +1022,57 @@
   margin: 0 0 26px;
 }
 
-.tm-style-clean .booking-success-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  max-width: 580px;
+.tm-style-clean .booking-success-details {
+  max-width: 520px;
   margin: 0 auto 28px;
-  text-align: center;
+  text-align: left;
 }
 
-.tm-style-clean .booking-success .tm-summary-card {
-  background: linear-gradient(180deg, #f7fbfb 0%, #ffffff 100%);
-  border: 1px solid rgba(8, 126, 131, 0.18);
-  border-radius: 16px;
-  padding: 18px 14px;
-  min-height: 100px;
+.tm-style-clean .booking-success .bk-row {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 6px;
+  border-bottom: 1px solid rgba(8, 126, 131, 0.14);
 }
 
-.tm-style-clean .booking-success .tm-summary-header .label {
+.tm-style-clean .booking-success .bk-row__label {
   font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: #7d95a5;
+  white-space: nowrap;
 }
 
-.tm-style-clean .booking-success .tm-summary-header .value {
+.tm-style-clean .booking-success .bk-row__value {
   font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
-  font-size: 1rem;
+  font-size: 1.02rem;
   font-weight: 700;
+  line-height: 1.35;
   color: var(--tm-brand-navy);
+  text-align: right;
 }
 
-.tm-style-clean .booking-success-total {
-  color: var(--tm-brand-teal-dark) !important;
-  font-size: 1.2rem !important;
-  font-weight: 800 !important;
+.tm-style-clean .booking-success .bk-row--total {
+  border-bottom: none;
+  background: linear-gradient(135deg, #eef6f7 0%, #fff8ee 100%);
+  border: 1px solid rgba(244, 163, 64, 0.45);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-top: 14px;
+}
+
+.tm-style-clean .booking-success .bk-row--total .bk-row__label {
+  color: var(--tm-brand-teal-dark);
+}
+
+.tm-style-clean .booking-success .bk-row--total .bk-row__value {
+  color: var(--tm-brand-teal-dark);
+  font-size: 1.45rem;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1117,8 +1128,8 @@
     padding: 32px 20px 26px;
   }
 
-  .tm-style-clean .booking-success-grid {
-    grid-template-columns: 1fr;
+  .tm-style-clean .booking-success-details {
+    max-width: 100%;
   }
 
   .tm-style-clean .booking-success-actions .tm-btn {
