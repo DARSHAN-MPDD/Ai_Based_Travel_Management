@@ -104,6 +104,7 @@ const pkgDetail = {
   },
 
   renderPackage() {
+    if (!this.data || !this.data.package) return;
     const d = this.data.package;
     setText('pkgName', d.name);
     setText('pkgBreadcrumb', d.name);
@@ -163,9 +164,6 @@ const pkgDetail = {
     // Accommodation
     this.renderAccommodation();
 
-    // Transportation
-    this.renderTransportation();
-
     // Inclusions/Exclusions
     const incList = el('pkgInclusions');
     if (incList) incList.innerHTML = parseInclusions(d.inclusions).map(i => `<li><i class="fas fa-check text-success me-2"></i>${escapeHtml(i)}</li>`).join('');
@@ -175,14 +173,8 @@ const pkgDetail = {
     // Booking buttons
     const btnBook = el('btnBookNow');
     const btnBookBreakdown = el('btnBookFromBreakdown');
-    const token = localStorage.getItem('token');
-    if (!token) {
-      if (btnBook) btnBook.onclick = () => { window.location.href = 'login.html'; };
-      if (btnBookBreakdown) btnBookBreakdown.onclick = () => { window.location.href = 'login.html'; };
-    } else {
-      if (btnBook) { btnBook.disabled = false; btnBook.onclick = () => this.goToBooking(); }
-      if (btnBookBreakdown) { btnBookBreakdown.disabled = false; btnBookBreakdown.onclick = () => this.goToBooking(); }
-    }
+    if (btnBook) { btnBook.disabled = false; btnBook.onclick = () => this.handleBookClick(); }
+    if (btnBookBreakdown) { btnBookBreakdown.disabled = false; btnBookBreakdown.onclick = () => this.handleBookClick(); }
   },
 
   selectGalleryImage(index) {
@@ -215,7 +207,7 @@ const pkgDetail = {
 
   renderAccommodation() {
     const container = el('pkgAccommodation');
-    const acc = this.data.accommodation_options || [];
+    const acc = (this.data && this.data.accommodation_options) || [];
     const verifySpan = el('pkgHotelVerify');
     if (!container) return;
     if (acc.length > 0) {
@@ -242,31 +234,6 @@ const pkgDetail = {
     } else {
       if (verifySpan) verifySpan.innerHTML = '<span class="verify-badge estimated"><i class="fas fa-exclamation-triangle"></i> No accommodation data</span>';
       container.innerHTML = `<p class="text-muted">Accommodation details not yet available. Estimated allowance will be applied during booking calculation.</p>`;
-    }
-  },
-
-  renderTransportation() {
-    const container = el('pkgTransportation');
-    if (!container) return;
-    const dep = this.data.departure_transport || [];
-    if (dep.length > 0) {
-      const items = dep.map(t => `
-        <div class="mb-3 p-3 border rounded">
-          <div class="d-flex justify-content-between align-items-start mb-2">
-            <strong>${escapeHtml((t.transport_mode || '').charAt(0).toUpperCase() + (t.transport_mode || '').slice(1))}</strong>
-            <span class="badge ${t.is_estimate ? 'bg-warning text-dark' : 'bg-success'}">${t.is_estimate ? 'Estimate' : 'Verified'}</span>
-          </div>
-          <p class="mb-1"><strong>Route:</strong> ${escapeHtml(t.departure_city)} → ${escapeHtml(t.destination_city)}</p>
-          <p class="mb-1"><strong>One-way fare:</strong> ${formatInr(t.one_way_fare)}</p>
-          <p class="mb-1"><strong>Return fare:</strong> ${formatInr(t.return_fare)}</p>
-          ${t.route_distance_km ? `<p class="mb-1"><strong>Distance:</strong> ${t.route_distance_km} km</p>` : ''}
-          ${t.estimated_travel_time_hours ? `<p class="mb-1"><strong>Travel time:</strong> ${t.estimated_travel_time_hours} hours</p>` : ''}
-          <p class="text-muted small mb-0">Source: ${escapeHtml(t.source_name || 'Not specified')} | Last checked: ${t.last_checked || 'N/A'}</p>
-        </div>
-      `).join('');
-      container.innerHTML = items;
-    } else {
-      container.innerHTML = `<p class="text-muted">No departure transport data available. Select a departure city in the calculator to see available transport options.</p>`;
     }
   },
 
@@ -319,7 +286,7 @@ const pkgDetail = {
 
     const accSel = el('calcAccommodation');
     if (accSel) {
-      if (this.data.accommodation_options && this.data.accommodation_options.length > 0) {
+      if (this.data && this.data.accommodation_options && this.data.accommodation_options.length > 0) {
         this.data.accommodation_options.forEach(a => {
           accSel.innerHTML += `<option value="${a.id}">${escapeHtml(a.hotel_name || 'Hotel')} - ${formatInr(a.cost_per_night)}/night</option>`;
         });
@@ -389,8 +356,8 @@ const pkgDetail = {
     setText('pkgTravellerCountDisplay', b.traveler_count);
     setText('pkgTotalBooking', formatInr(b.total_booking));
 
-    setText('summaryPackage', this.data.package.name);
-    setText('summaryDestination', this.data.package.destination + (this.data.package.state ? ', ' + this.data.package.state : ''));
+    setText('summaryPackage', this.data && this.data.package ? this.data.package.name : '');
+    setText('summaryDestination', this.data && this.data.package ? this.data.package.destination + (this.data.package.state ? ', ' + this.data.package.state : '') : '');
     setText('summaryTravelers', b.traveler_count);
     setText('summaryDate', getVal('calcTravelDate') || '-');
     setText('summaryDeparture', getVal('calcDepartureCity') || '-');
@@ -399,12 +366,19 @@ const pkgDetail = {
   },
 
   updatePriceDisplay(b) {
+    if (!b) return;
     const disp = document.getElementById('pkgPriceDisplay');
     const per = document.getElementById('pkgPricePerPerson');
-    if (disp && per) {
-      disp.textContent = formatInr(b.total_per_person);
-      per.textContent = '/ person';
+    if (disp) disp.textContent = formatInr(b.total_per_person);
+    if (per) per.textContent = '/ person';
+  },
+
+  handleBookClick() {
+    if (!localStorage.getItem('token')) {
+      window.location.href = 'login.html';
+      return;
     }
+    this.goToBooking();
   },
 
   goToBooking() {

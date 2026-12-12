@@ -59,6 +59,36 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   await loadPackages(presetPackageId);
   setupFormHandlers(presetDepartureCity, presetDepartureState, presetTransportMode);
+
+  const stepActions = {};
+  const stepEls = {};
+  document.querySelectorAll('.tm-form-step').forEach(s => { stepEls[s.dataset.step] = s; stepActions[s.dataset.step] = s.querySelector('.tm-form-actions'); });
+  const actionsBar = document.getElementById('stepActionsBar');
+  const submitBtnEl = document.getElementById('submitBtn');
+  if (submitBtnEl) submitBtnEl.setAttribute('form', 'bookForm');
+  const showStep = (step) => {
+    document.querySelectorAll('.tm-form-step').forEach(s => s.classList.toggle('active', s.dataset.step === String(step)));
+    document.querySelectorAll('.tm-step-item').forEach(s => {
+      s.classList.toggle('active', s.dataset.step === String(step));
+      s.classList.toggle('completed', parseInt(s.dataset.step, 10) < step);
+    });
+    if (actionsBar) {
+      Object.keys(stepActions).forEach(k => {
+        const act = stepActions[k];
+        if (act && act.parentNode === actionsBar && stepEls[k]) stepEls[k].appendChild(act);
+      });
+      if (stepActions[step]) actionsBar.appendChild(stepActions[step]);
+    }
+  };
+  const activeStepEl = document.querySelector('.tm-form-step.active');
+  if (actionsBar && activeStepEl && stepActions[activeStepEl.dataset.step]) actionsBar.appendChild(stepActions[activeStepEl.dataset.step]);
+  document.getElementById('nextStep1')?.addEventListener('click', () => { if (selectedPackage) showStep(2); });
+  document.getElementById('nextStep2')?.addEventListener('click', () => showStep(3));
+  document.getElementById('nextStep3')?.addEventListener('click', () => showStep(4));
+  document.getElementById('prevStep2')?.addEventListener('click', () => showStep(1));
+  document.getElementById('prevStep3')?.addEventListener('click', () => showStep(2));
+  document.getElementById('prevStep4')?.addEventListener('click', () => showStep(3));
+  if (presetPackageId && presetDepartureCity) showStep(2);
 });
 
 let selectedPackage = null;
@@ -85,8 +115,28 @@ async function loadPackages(presetId = null) {
   errorDiv.classList.add('d-none');
 
   try {
-    const response = await Auth.apiRequest('/packages?limit=50&sort=price_asc');
-    const packages = response.data || [];
+    let packages = [];
+    let page = 1;
+    let totalPages = 1;
+    while (page <= totalPages) {
+      const response = await Auth.apiRequest(`/packages?limit=50&page=${page}&sort=name`);
+      const batch = response.data || [];
+      packages = packages.concat(batch);
+      totalPages = (response.pagination && response.pagination.totalPages) || 1;
+      const total = response.pagination && typeof response.pagination.total === 'number' ? response.pagination.total : null;
+      if (batch.length === 0 || (total !== null && packages.length >= total)) break;
+      page++;
+    }
+
+    if (presetId && !packages.some(p => String(p.id) === String(presetId))) {
+      try {
+        const single = await Auth.apiRequest(`/packages/${presetId}`);
+        const sp = single.data && (single.data.package || single.data);
+        if (sp && sp.id) packages.unshift(sp);
+      } catch (e) {
+        console.warn('Preset package fetch failed:', e);
+      }
+    }
 
     if (packages.length === 0) {
       list.innerHTML = `
@@ -98,10 +148,10 @@ async function loadPackages(presetId = null) {
     }
 
     list.innerHTML = packages.map(pkg => `
-      <div class="package-option" data-package-id="${pkg.id}" data-price="${pkg.price_per_person}" data-max-travelers="${pkg.max_travelers}" data-duration="${pkg.duration_days}" data-destination="${escapeHtml(pkg.destination_name || '')}">
+      <div class="package-option" data-package-id="${pkg.id}" data-price="${pkg.price_per_person || 0}" data-max-travelers="${pkg.max_travelers}" data-duration="${pkg.duration_days}" data-destination="${escapeHtml(pkg.destination_name || '')}">
         <div class="d-flex justify-content-between align-items-center mb-2">
           <span class="package-name">${escapeHtml(pkg.name)}</span>
-          <span class="badge bg-primary">${formatCurrency(pkg.price_per_person)}/person</span>
+          <span class="badge bg-primary">${pkg.price_per_person ? formatCurrency(pkg.price_per_person) + '/person' : 'Estimated price'}</span>
         </div>
         <div class="package-meta d-flex gap-3">
           <span><i class="fas fa-map-marker-alt me-1"></i>${escapeHtml(pkg.destination_name)}</span>
@@ -119,12 +169,14 @@ async function loadPackages(presetId = null) {
           id: parseInt(option.dataset.packageId),
           name: option.querySelector('.package-name').textContent.trim(),
           destination: option.dataset.destination,
-          price: parseFloat(option.dataset.price),
+          price: parseFloat(option.dataset.price) || 0,
           maxTravelers: parseInt(option.dataset.maxTravelers),
           duration: parseInt(option.dataset.duration)
         };
         updateSummary();
         updateSubmitButton();
+        const nextBtn = document.getElementById('nextStep1');
+        if (nextBtn) nextBtn.disabled = false;
       });
     });
 
@@ -133,6 +185,7 @@ async function loadPackages(presetId = null) {
       const presetOption = document.querySelector(`[data-package-id="${presetId}"]`);
       if (presetOption) {
         presetOption.click();
+        if (presetOption.scrollIntoView) presetOption.scrollIntoView({ block: 'center' });
       }
     }
   } catch (error) {
@@ -203,6 +256,11 @@ function setupFormHandlers(presetDepartureCity, presetDepartureState, presetTran
     bookingDetails.insertAdjacentHTML('afterend', departureHtml);
   }
 
+  const existingCity = document.getElementById('departure_city');
+  if (existingCity && presetDepartureCity) existingCity.value = presetDepartureCity;
+  const existingState = document.getElementById('departure_state');
+  if (existingState && presetDepartureState) existingState.value = presetDepartureState;
+
   if (presetTransportMode) {
     const sel = document.getElementById('transport_mode');
     if (sel) sel.value = presetTransportMode;
@@ -223,22 +281,21 @@ function setupFormHandlers(presetDepartureCity, presetDepartureState, presetTran
 
   async function refreshPricing() {
     if (!selectedPackage) return;
-    const departureCity = document.getElementById('departure_city').value.trim();
-    const departureState = document.getElementById('departure_state').value.trim();
+    const departureCity = document.getElementById('departure_city')?.value.trim() || '';
+    const departureState = document.getElementById('departure_state')?.value.trim() || '';
     const travelers = document.getElementById('travelers').value;
-    const transportMode = document.getElementById('transport_mode').value;
+    const transportMode = document.getElementById('transport_mode')?.value || '';
     const travelDate = document.getElementById('travel_date').value;
-
-    if (!departureCity || !departureState) {
-      pricingBreakdown = null;
-      updateSummary();
-      return;
-    }
 
     const b = await fetchPricing(selectedPackage.id, departureCity, departureState, travelers, transportMode, travelDate);
     if (b) {
       updateSummaryWithBreakdown(b);
     }
+    updateSubmitButton();
+  }
+
+  if (selectedPackage) {
+    refreshPricing();
   }
 
   form.addEventListener('submit', async (e) => {
@@ -348,7 +405,7 @@ function updateSummary() {
       </div>
       <div class="d-flex justify-content-between mb-2">
         <span class="text-muted">Departure:</span>
-        <strong>${document.getElementById('departure_city').value || '-'}</strong>
+        <strong>${document.getElementById('departure_city')?.value || '-'}</strong>
       </div>
       <div class="d-flex justify-content-between mb-2">
         <span class="text-muted">Travelers:</span>
@@ -356,7 +413,7 @@ function updateSummary() {
       </div>
       <div class="d-flex justify-content-between mb-2">
         <span class="text-muted">Transport:</span>
-        <strong>${document.getElementById('transport_mode').value || '-'}</strong>
+        <strong>${document.getElementById('transport_mode')?.value || '-'}</strong>
       </div>
       <hr>
       <div class="d-flex justify-content-between mb-1">
@@ -379,8 +436,8 @@ function updateSummary() {
         <strong>${escapeHtml(selectedPackage.name)}</strong>
       </div>
       <div class="d-flex justify-content-between mb-2">
-        <span class="text-muted">Price per person:</span>
-        <strong>${formatCurrency(selectedPackage.price)}</strong>
+          <span class="text-muted">Price per person:</span>
+          <strong>${selectedPackage.price ? formatCurrency(selectedPackage.price) : 'Estimated'}</strong>
       </div>
       <div class="d-flex justify-content-between mb-2">
         <span class="text-muted">Travelers:</span>
@@ -388,8 +445,8 @@ function updateSummary() {
       </div>
       <hr>
       <div class="d-flex justify-content-between">
-        <span class="fw-bold">Total:</span>
-        <strong class="text-primary fs-5">${formatCurrency(total)}</strong>
+          <span class="fw-bold">Total:</span>
+          <strong class="text-primary fs-5">${selectedPackage.price ? formatCurrency(total) : '—'}</strong>
       </div>
       <div class="form-text small text-muted">
         Select departure city to see detailed price breakdown.

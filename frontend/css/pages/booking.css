@@ -458,3 +458,396 @@
     margin-top: var(--tm-space-4);
   }
 }
+
+/* Booking page - professional theme */
+.tm-style-clean.tm-booking {
+  background: linear-gradient(180deg, #e9f4f6 0%, #ffffff 45%);
+  font-family: "Inter", system-ui, sans-serif;
+  color: #33566b;
+}
+
+.tm-style-clean .tm-booking-header {
+  background: linear-gradient(135deg, var(--tm-brand-navy) 0%, #0b5e63 60%, var(--tm-brand-teal) 100%);
+  border-bottom: none;
+  box-shadow: 0 10px 28px rgba(16, 42, 67, 0.18);
+}
+
+.tm-style-clean .tm-booking-title {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.tm-style-clean .tm-booking-header .tm-btn--ghost {
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-weight: 700;
+}
+
+.tm-style-clean .tm-step-item {
+  background-color: #ffffff;
+  border: 2px solid rgba(8, 126, 131, 0.14);
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(16, 42, 67, 0.05);
+}
+
+.tm-style-clean .tm-step-item.active {
+  background: linear-gradient(135deg, var(--tm-brand-teal) 0%, var(--tm-brand-teal-dark) 100%);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.tm-style-clean .tm-step-number {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-weight: 800;
+  background-color: rgba(8, 126, 131, 0.12);
+  color: var(--tm-brand-teal-dark);
+}
+
+.tm-style-clean .tm-step-item.active .tm-step-number {
+  background-color: var(--tm-brand-orange);
+  color: var(--tm-brand-navy);
+}
+
+.tm-style-clean .tm-step-label {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tm-style-clean .tm-step-title {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--tm-brand-navy);
+}
+
+.tm-style-clean .tm-step-title i {
+  color: var(--tm-brand-orange);
+}
+
+.tm-style-clean .tm-form-step .tm-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(8, 126, 131, 0.16);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(16, 42, 67, 0.06);
+  overflow: hidden;
+}
+
+.tm-style-clean .tm-form-step .tm-card-body {
+  padding: 22px;
+}
+
+.tm-style-clean .package-selector {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 14px;
+  max-height: 540px;
+  overflow-y: auto;
+  padding: 6px 4px;
+}
+
+.tm-style-clean .package-selector::-webkit-scrollbar {
+  width: 8px;
+}
+
+.tm-style-clean .package-selector::-webkit-scrollbar-thumb {
+  background-color: rgba(8, 126, 131, 0.35);
+  border-radius: 999px;
+}
+
+.tm-style-clean .package-option {
+  position: relative;
+  background-color: #ffffff;
+  border: 2px solid rgba(8, 126, 131, 0.15);
+  border-radius: 16px;
+  padding: 16px 18px;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tm-style-clean .package-option:hover {
+  transform: translateY(-2px);
+  border-color: var(--tm-brand-teal);
+  box-shadow: 0 10px 24px rgba(8, 126, 131, 0.18);
+}
+
+.tm-style-clean .package-option.selected {
+  border-color: var(--tm-brand-orange);
+  background: linear-gradient(135deg, #ffffff 0%, #fff8ee 100%);
+  box-shadow: 0 0 0 4px rgba(244, 163, 64, 0.25), 0 10px 24px rgba(16, 42, 67, 0.12);
+}
+
+.tm-style-clean .package-option.selected::after {
+  content: "\f00c";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: var(--tm-brand-orange);
+  color: var(--tm-brand-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+}
+
+.tm-style-clean .package-option .package-name {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--tm-brand-navy);
+}
+
+.tm-style-clean .package-option .badge {
+  background: linear-gradient(135deg, var(--tm-brand-teal) 0%, var(--tm-brand-teal-dark) 100%);
+  color: #ffffff;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-radius: 999px;
+  padding: 6px 11px;
+  white-space: nowrap;
+}
+
+.tm-style-clean .package-option .package-meta {
+  color: #6b8798;
+  font-size: 0.85rem;
+  font-weight: 500;
+  flex-wrap: wrap;
+}
+
+.tm-style-clean .package-option .package-meta i {
+  color: var(--tm-brand-teal);
+}
+
+.tm-style-clean .package-option .package-meta .fa-map-marker-alt {
+  color: var(--tm-brand-orange);
+}
+
+.tm-style-clean .tm-form-label,
+.tm-style-clean .form-label {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--tm-brand-teal-dark);
+  margin-bottom: 7px;
+}
+
+.tm-style-clean .tm-form-control,
+.tm-style-clean .tm-select,
+.tm-style-clean .form-control,
+.tm-style-clean .form-select {
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 500;
+  color: var(--tm-brand-navy);
+  background-color: #ffffff;
+  border: 2px solid rgba(8, 126, 131, 0.22);
+  border-radius: 12px;
+  padding: 12px 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tm-style-clean .tm-form-control:focus,
+.tm-style-clean .tm-select:focus,
+.tm-style-clean .form-control:focus,
+.tm-style-clean .form-select:focus {
+  border-color: var(--tm-brand-teal);
+  box-shadow: 0 0 0 4px rgba(8, 126, 131, 0.16);
+  outline: none;
+}
+
+.tm-style-clean .tm-form-hint,
+.tm-style-clean .form-text {
+  color: #7d95a5;
+}
+
+.tm-style-clean .tm-form-actions .tm-btn--primary {
+  background: linear-gradient(135deg, var(--tm-brand-teal) 0%, var(--tm-brand-navy) 100%);
+  border: none;
+  border-radius: 12px;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-weight: 800;
+  padding: 13px 26px;
+  box-shadow: 0 8px 20px rgba(8, 126, 131, 0.28);
+}
+
+.tm-style-clean .tm-form-actions .tm-btn--secondary {
+  background-color: #ffffff;
+  border: 2px solid rgba(8, 126, 131, 0.25);
+  border-radius: 12px;
+  color: var(--tm-brand-navy);
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-weight: 700;
+  padding: 12px 24px;
+}
+
+.tm-style-clean .tm-order-summary {
+  border: 1px solid rgba(8, 126, 131, 0.18);
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(16, 42, 67, 0.1);
+  background-color: #ffffff;
+}
+
+.tm-style-clean .tm-order-header {
+  background: linear-gradient(135deg, var(--tm-brand-navy) 0%, #0b5e63 60%, var(--tm-brand-teal) 100%);
+  border-bottom: none;
+  padding: 18px 22px;
+}
+
+.tm-style-clean .tm-order-header h3 {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.tm-style-clean .tm-order-body {
+  padding: 22px;
+}
+
+.tm-style-clean .tm-order-body #selectedPackage .text-muted {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #7d95a5;
+}
+
+.tm-style-clean .tm-order-body #selectedPackage strong {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-weight: 700;
+  color: var(--tm-brand-navy);
+}
+
+.tm-style-clean .tm-order-body #selectedPackage .text-primary {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--tm-brand-teal-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.tm-style-clean .tm-order-body .form-text.text-warning {
+  color: #9a5b12;
+  background-color: rgba(244, 163, 64, 0.12);
+  border: 1px solid rgba(244, 163, 64, 0.35);
+  border-radius: 10px;
+  padding: 9px 12px;
+  margin-top: 12px;
+}
+
+.tm-style-clean .tm-order-body .tm-alert {
+  background-color: #eef6f7;
+  border: 1px solid rgba(8, 126, 131, 0.22);
+  border-radius: 12px;
+  color: var(--tm-brand-navy);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.tm-style-clean .tm-order-body .tm-alert i {
+  color: var(--tm-brand-teal);
+}
+
+.tm-style-clean .tm-payment-option {
+  border: 2px solid rgba(8, 126, 131, 0.16);
+  border-radius: 14px;
+  background-color: #ffffff;
+}
+
+.tm-style-clean .tm-payment-option:has(input:checked) {
+  border-color: var(--tm-brand-orange);
+  background-color: #fff8ee;
+  box-shadow: 0 0 0 4px rgba(244, 163, 64, 0.2);
+}
+
+.tm-style-clean .tm-payment-icon {
+  background-color: rgba(8, 126, 131, 0.1);
+  color: var(--tm-brand-teal-dark);
+  border-radius: 12px;
+}
+
+.tm-style-clean .tm-payment-name {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-weight: 700;
+  color: var(--tm-brand-navy);
+}
+
+.tm-style-clean .tm-traveler-card {
+  background-color: #f8fbfb;
+  border: 1px solid rgba(8, 126, 131, 0.16);
+  border-radius: 14px;
+}
+
+.tm-style-clean .tm-summary-card {
+  background-color: #f7fbfb;
+  border: 1px solid rgba(8, 126, 131, 0.14);
+  border-radius: 12px;
+  padding: 12px;
+  height: 100%;
+}
+
+.tm-style-clean .tm-summary-header .label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #7d95a5;
+}
+
+.tm-style-clean .tm-summary-header .value {
+  display: block;
+  margin-top: 4px;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-weight: 700;
+  color: var(--tm-brand-navy);
+}
+
+@media (max-width: 576px) {
+  .tm-style-clean .tm-step-label {
+    font-size: 0.7rem;
+  }
+
+  .tm-style-clean .package-selector {
+    max-height: 440px;
+  }
+
+  .tm-style-clean .tm-form-step .tm-card-body {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-style-clean .package-option {
+    transition: none;
+  }
+
+  .tm-style-clean .package-option:hover {
+    transform: none;
+  }
+}
+
+.tm-style-clean .book-nav-bar {
+  grid-column: 1 / -1;
+  padding-bottom: 10px;
+}
+
+.tm-style-clean .book-nav-bar .tm-form-actions {
+  justify-content: space-between;
+  border-top: 1px solid rgba(8, 126, 131, 0.18);
+  margin-top: 0;
+  padding-top: 18px;
+  width: 100%;
+}

@@ -626,14 +626,12 @@
 }
 
 .tm-style-clean .itinerary-day strong,
-.tm-style-clean #pkgAccommodation strong,
-.tm-style-clean #pkgTransportation strong {
+.tm-style-clean #pkgAccommodation strong {
   color: var(--tm-brand-navy);
   font-weight: 700;
 }
 
-.tm-style-clean #pkgAccommodation p,
-.tm-style-clean #pkgTransportation p {
+.tm-style-clean #pkgAccommodation p {
   color: #55707e;
   line-height: 1.65;
 }
