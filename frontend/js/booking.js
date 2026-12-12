@@ -530,6 +530,8 @@ function displayBookingResult(booking, breakdown) {
   document.getElementById('resultTotal').textContent = formatCurrency(booking.total_amount);
 
   document.getElementById('bookingResult').style.display = 'block';
+  const resultWrap = document.getElementById('bookingResult').parentElement;
+  if (resultWrap) resultWrap.style.gridColumn = '1 / -1';
   document.getElementById('bookingForm').style.display = 'none';
   const summaryAside = document.querySelector('.tm-order-summary');
   if (summaryAside) summaryAside.style.display = 'none';

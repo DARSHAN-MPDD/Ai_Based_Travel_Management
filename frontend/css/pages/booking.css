@@ -1003,12 +1003,17 @@
 }
 
 .tm-style-clean .booking-success-ref {
+  display: inline-block;
   font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
-  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  font-size: clamp(1.45rem, 4vw, 1.9rem);
   font-weight: 800;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
   color: var(--tm-brand-navy);
-  margin: 0 0 4px;
+  background-color: #eef6f7;
+  border: 2px dashed rgba(8, 126, 131, 0.45);
+  border-radius: 14px;
+  padding: 10px 26px;
+  margin: 0 0 10px;
 }
 
 .tm-style-clean .booking-success-sub {
@@ -1017,12 +1022,24 @@
   margin: 0 0 26px;
 }
 
+.tm-style-clean .booking-success-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  max-width: 580px;
+  margin: 0 auto 28px;
+  text-align: center;
+}
+
 .tm-style-clean .booking-success .tm-summary-card {
   background: linear-gradient(180deg, #f7fbfb 0%, #ffffff 100%);
   border: 1px solid rgba(8, 126, 131, 0.18);
   border-radius: 16px;
-  padding: 16px 12px;
-  height: 100%;
+  padding: 18px 14px;
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .tm-style-clean .booking-success .tm-summary-header .label {
@@ -1098,6 +1115,10 @@
 @media (max-width: 576px) {
   .tm-style-clean .booking-success-card {
     padding: 32px 20px 26px;
+  }
+
+  .tm-style-clean .booking-success-grid {
+    grid-template-columns: 1fr;
   }
 
   .tm-style-clean .booking-success-actions .tm-btn {
