@@ -408,10 +408,16 @@ function setupFormHandlers(presetDepartureCity, presetDepartureState, presetTran
         travel_date: travelDate,
         travelers: travelers,
         departure_city: departureCity,
-        departure_state: departureState,
-        transport_mode: transportMode || null,
-        return_date: returnDate || null
+        departure_state: departureState
       };
+
+      if (transportMode) {
+        payload.transport_mode = transportMode;
+      }
+
+      if (returnDate) {
+        payload.return_date = returnDate;
+      }
 
       if (specialRequests) {
         payload.special_requests = specialRequests;

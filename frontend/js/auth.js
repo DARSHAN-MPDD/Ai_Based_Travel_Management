@@ -36,7 +36,10 @@ async function apiRequest(endpoint, options = {}) {
         }
       }
     }
-    throw new Error(data.message || 'Request failed');
+    const err = new Error((data.errors && data.errors[0] && data.errors[0].msg) || data.message || 'Request failed');
+    err.errors = data.errors;
+    err.data = data;
+    throw err;
   }
 
   return data;
