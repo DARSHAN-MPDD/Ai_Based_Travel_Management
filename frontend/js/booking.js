@@ -82,9 +82,37 @@ document.addEventListener('DOMContentLoaded', async () => {
   };
   const activeStepEl = document.querySelector('.tm-form-step.active');
   if (actionsBar && activeStepEl && stepActions[activeStepEl.dataset.step]) actionsBar.appendChild(stepActions[activeStepEl.dataset.step]);
+  window.bookingShowStep = showStep;
+  const showBookingError = (msg) => {
+    const alertBox = document.getElementById('errorAlert');
+    if (!alertBox) return;
+    alertBox.textContent = msg;
+    alertBox.classList.remove('d-none');
+    if (alertBox.scrollIntoView) alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  const markInvalid = (id, invalid) => {
+    const f = document.getElementById(id);
+    if (f) f.classList.toggle('is-invalid', !!invalid);
+  };
   document.getElementById('nextStep1')?.addEventListener('click', () => { if (selectedPackage) showStep(2); });
-  document.getElementById('nextStep2')?.addEventListener('click', () => showStep(3));
-  document.getElementById('nextStep3')?.addEventListener('click', () => showStep(4));
+  document.getElementById('nextStep2')?.addEventListener('click', () => {
+    const city = document.getElementById('departure_city')?.value.trim() || '';
+    const state = document.getElementById('departure_state')?.value.trim() || '';
+    const date = document.getElementById('travel_date')?.value || '';
+    markInvalid('departure_city', !city);
+    markInvalid('departure_state', !state);
+    markInvalid('travel_date', !date);
+    if (!city || !state) { showBookingError('Please enter your departure city and state'); document.getElementById(!city ? 'departure_city' : 'departure_state')?.focus(); return; }
+    if (!date) { showBookingError('Please select a travel date'); document.getElementById('travel_date')?.focus(); return; }
+    showStep(3);
+  });
+  document.getElementById('nextStep3')?.addEventListener('click', () => {
+    const travelers = parseInt(document.getElementById('travelers')?.value, 10);
+    markInvalid('travelers', !(travelers >= 1 && travelers <= 20));
+    if (!(travelers >= 1 && travelers <= 20)) { showBookingError('Travelers must be between 1 and 20'); document.getElementById('travelers')?.focus(); return; }
+    if (selectedPackage && travelers > selectedPackage.maxTravelers) { markInvalid('travelers', true); showBookingError(`This package supports up to ${selectedPackage.maxTravelers} travelers`); return; }
+    showStep(4);
+  });
   document.getElementById('prevStep2')?.addEventListener('click', () => showStep(1));
   document.getElementById('prevStep3')?.addEventListener('click', () => showStep(2));
   document.getElementById('prevStep4')?.addEventListener('click', () => showStep(3));
@@ -220,7 +248,21 @@ async function fetchPricing(packageId, departureCity, departureState, travelers,
 
 function setupFormHandlers(presetDepartureCity, presetDepartureState, presetTransportMode) {
   const form = document.getElementById('bookForm');
-  const errorAlert = document.getElementById('errorAlert');
+  let errorAlert = document.getElementById('errorAlert');
+  if (!errorAlert && form) {
+    errorAlert = document.createElement('div');
+    errorAlert.id = 'errorAlert';
+    errorAlert.className = 'tm-alert tm-alert--error d-none';
+    errorAlert.setAttribute('role', 'alert');
+    errorAlert.style.marginBottom = '16px';
+    form.parentNode.insertBefore(errorAlert, form);
+  }
+  const showFormError = (msg) => {
+    if (!errorAlert) return;
+    errorAlert.textContent = msg;
+    errorAlert.classList.remove('d-none');
+    if (errorAlert.scrollIntoView) errorAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
 
   // Add departure fields to form DOM
   const bookingDetails = document.querySelector('.row.g-3');
@@ -270,6 +312,13 @@ function setupFormHandlers(presetDepartureCity, presetDepartureState, presetTran
   document.getElementById('travelers').addEventListener('input', handleTravelersChange);
   document.getElementById('departure_city')?.addEventListener('change', handleDepartureChange);
   document.getElementById('departure_state')?.addEventListener('change', handleDepartureChange);
+  ['departure_city', 'departure_state', 'travel_date', 'travelers'].forEach(id => {
+    document.getElementById(id)?.addEventListener('input', (e) => {
+      e.target.classList.remove('is-invalid');
+      updateSummary();
+      updateSubmitButton();
+    });
+  });
   document.getElementById('transport_mode')?.addEventListener('change', handleTransportChange);
   document.getElementById('travel_date')?.addEventListener('change', handleDateChange);
   document.getElementById('return_date')?.addEventListener('change', handleDateChange);
@@ -300,11 +349,11 @@ function setupFormHandlers(presetDepartureCity, presetDepartureState, presetTran
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    errorAlert.classList.add('d-none');
+    if (errorAlert) errorAlert.classList.add('d-none');
 
     if (!selectedPackage) {
-      errorAlert.textContent = 'Please select a package';
-      errorAlert.classList.remove('d-none');
+      showFormError('Please select a package');
+      if (window.bookingShowStep) window.bookingShowStep(1);
       return;
     }
 
@@ -317,33 +366,35 @@ function setupFormHandlers(presetDepartureCity, presetDepartureState, presetTran
     const returnDate = document.getElementById('return_date').value;
 
     if (!travelDate) {
-      errorAlert.textContent = 'Please select a travel date';
-      errorAlert.classList.remove('d-none');
+      showFormError('Please select a travel date');
+      if (window.bookingShowStep) window.bookingShowStep(2);
+      document.getElementById('travel_date')?.focus();
       return;
     }
 
     const today = new Date().toISOString().split('T')[0];
     if (travelDate < today) {
-      errorAlert.textContent = 'Travel date must be in the future';
-      errorAlert.classList.remove('d-none');
+      showFormError('Travel date must be in the future');
+      if (window.bookingShowStep) window.bookingShowStep(2);
       return;
     }
 
     if (!departureCity || !departureState) {
-      errorAlert.textContent = 'Departure city and state are required';
-      errorAlert.classList.remove('d-none');
+      showFormError('Departure city and state are required');
+      if (window.bookingShowStep) window.bookingShowStep(2);
+      document.getElementById(!departureCity ? 'departure_city' : 'departure_state')?.focus();
       return;
     }
 
     if (travelers < 1 || travelers > 20) {
-      errorAlert.textContent = 'Travelers must be between 1 and 20';
-      errorAlert.classList.remove('d-none');
+      showFormError('Travelers must be between 1 and 20');
+      if (window.bookingShowStep) window.bookingShowStep(3);
       return;
     }
 
     if (travelers > selectedPackage.maxTravelers) {
-      errorAlert.textContent = `This package supports up to ${selectedPackage.maxTravelers} travelers`;
-      errorAlert.classList.remove('d-none');
+      showFormError(`This package supports up to ${selectedPackage.maxTravelers} travelers`);
+      if (window.bookingShowStep) window.bookingShowStep(3);
       return;
     }
 
@@ -374,12 +425,10 @@ function setupFormHandlers(presetDepartureCity, presetDepartureState, presetTran
       if (response.success && response.data) {
         displayBookingResult(response.data, pricingBreakdown);
       } else {
-        errorAlert.textContent = response.message || 'Failed to create booking';
-        errorAlert.classList.remove('d-none');
+        showFormError(response.message || 'Failed to create booking');
       }
     } catch (error) {
-      errorAlert.textContent = error.message || 'Failed to create booking';
-      errorAlert.classList.remove('d-none');
+      showFormError(error.message || 'Failed to create booking');
     } finally {
       submitBtn.disabled = false;
       submitBtn.innerHTML = '<i class="fas fa-ticket-pen me-2"></i>Confirm Booking';
@@ -462,9 +511,9 @@ function updateSummaryWithBreakdown(b) {
 
 function updateSubmitButton() {
   const submitBtn = document.getElementById('submitBtn');
-  const hasPackage = !!selectedPackage;
-  const hasDeparture = !!document.getElementById('departure_city')?.value && !!document.getElementById('departure_state')?.value;
-  submitBtn.disabled = !hasPackage || !hasDeparture;
+  if (!submitBtn) return;
+  submitBtn.disabled = !selectedPackage;
+  submitBtn.title = selectedPackage ? '' : 'Select a package first';
 }
 
 function displayBookingResult(booking, breakdown) {
@@ -478,7 +527,7 @@ function displayBookingResult(booking, breakdown) {
   document.getElementById('bookingForm').style.display = 'none';
   const actionsBar = document.getElementById('stepActionsBar');
   if (actionsBar) actionsBar.style.display = 'none';
-  document.getElementById('errorAlert').classList.add('d-none');
+  document.getElementById('errorAlert')?.classList.add('d-none');
 
   document.getElementById('bookingResult').scrollIntoView({ behavior: 'smooth' });
 }
