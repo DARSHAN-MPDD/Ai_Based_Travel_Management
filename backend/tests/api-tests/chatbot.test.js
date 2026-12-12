@@ -220,6 +220,31 @@ describe('Chatbot API', () => {
       expect(response.body.data.intent).toBe('budget_itinerary');
       expect(response.body.data.reply).toContain('Chatbot Test Dest');
     });
+
+    test('recommend within a budget filters strictly by that budget (no duration needed)', async () => {
+      const response = await request(app)
+        .post('/api/chatbot/message')
+        .send({ message: 'Recommend a trip within 10000 rs' })
+        .expect(200);
+
+      expect(response.body.success).toBe(true);
+      expect(response.body.data.intent).toBe('budget_planning');
+      expect(response.body.data.reply).toContain('within ₹10,000');
+
+      const results = response.body.data.data.results || [];
+      results.forEach(d => {
+        expect(parseFloat(d.estimated_budget)).toBeLessThanOrEqual(10000);
+      });
+
+      const packages = response.body.data.data.packages || [];
+      packages.forEach(p => {
+        expect(parseFloat(p.price_per_person)).toBeLessThanOrEqual(10000);
+      });
+
+      // The seeded test destination (₹8,000) and its package (₹5,000) qualify.
+      expect(results.some(d => d.name === 'Chatbot Test Dest')).toBe(true);
+      expect(packages.some(p => p.name === 'Chatbot Test Package')).toBe(true);
+    });
   });
 
   describe('POST /api/chatbot/message - Recommendations', () => {

@@ -4,23 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard - TravelMind AI</title>
+  <meta name="description" content="Your TravelMind AI dashboard: trips, recommendations, itineraries, quick actions and recent activity.">
   <link rel="icon" href="data:,">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link href="/css/design-system.css" rel="stylesheet">
   <link href="/css/components.css" rel="stylesheet">
   <link href="/css/layout.css" rel="stylesheet">
   <link href="/css/pages/dashboard.css" rel="stylesheet">
 </head>
-<body class="tm-style-dark tm-dashboard">
+<body class="tm-style-clean tm-dashboard tm-dashboard-page">
 <header class="tm-dashboard-header">
   <div class="tm-dashboard-breadcrumb">
-    <a href="/index.html">Home</a>
+    <a href="/index.html"><i class="fas fa-house me-1"></i>Home</a>
     <span class="tm-breadcrumb-separator">&rsaquo;</span>
-    <span>Dashboard</span>
+    <span class="tm-breadcrumb-current">Dashboard</span>
   </div>
   <h1 class="tm-dashboard-title">Dashboard</h1>
 </header>
@@ -59,47 +60,68 @@
     </div>
 
     <div class="tm-dashboard-grid">
-      <div>
+      <div class="tm-dashboard-main-col">
         <!-- Welcome -->
-        <div class="tm-card mb-4">
-          <div class="tm-card-body">
-            <div class="d-flex align-items-center gap-4">
-              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&q=80" alt="Profile" class="rounded-circle" style="width:64px;height:64px;object-fit:cover;">
-              <div>
-                <h2 class="fw-bold mb-1" style="font-size:var(--tm-text-2xl);">Welcome back, <span id="userDisplayName">Traveler</span>!</h2>
-                <p class="text-muted mb-0" style="font-size:var(--tm-text-sm);">Plan your next adventure with AI-powered recommendations.</p>
-              </div>
-            </div>
+        <div class="tm-welcome-card mb-4">
+          <div class="tm-welcome-avatar" id="userInitials" aria-hidden="true">T</div>
+          <div class="tm-welcome-text">
+            <h2>Welcome back, <span id="userDisplayName">Traveler</span>!</h2>
+            <p>Plan your next adventure with AI-powered recommendations.</p>
           </div>
+          <a href="/ai-planner.html" class="tm-welcome-cta"><i class="fas fa-wand-magic-sparkles me-2"></i>Plan a Trip</a>
         </div>
 
         <!-- Quick Actions -->
         <div class="tm-quick-actions mb-4">
-          <h3>Quick Actions</h3>
+          <div class="tm-quick-actions-head">
+            <h3><i class="fas fa-bolt me-2"></i>Quick Actions</h3>
+            <p>Everything you need, one tap away &mdash; including tools not in the top menu.</p>
+          </div>
           <div class="tm-action-grid">
             <a href="/ai-planner.html" class="tm-action-card">
-              <div class="tm-action-icon"><i class="fas fa-magic"></i></div>
-              <span>AI Trip Planner</span>
+              <span class="tm-action-icon tm-action-icon--navy"><i class="fas fa-wand-magic-sparkles"></i></span>
+              <span class="tm-action-text"><strong>AI Trip Planner</strong><small>Build a day-by-day plan with AI</small></span>
+              <i class="fas fa-arrow-right tm-action-arrow"></i>
             </a>
             <a href="/destinations.html" class="tm-action-card">
-              <div class="tm-action-icon"><i class="fas fa-map-marker-alt"></i></div>
-              <span>Explore Destinations</span>
+              <span class="tm-action-icon tm-action-icon--teal"><i class="fas fa-map-location-dot"></i></span>
+              <span class="tm-action-text"><strong>Explore Destinations</strong><small>Browse places across India</small></span>
+              <i class="fas fa-arrow-right tm-action-arrow"></i>
             </a>
             <a href="/packages.html" class="tm-action-card">
-              <div class="tm-action-icon"><i class="fas fa-box"></i></div>
-              <span>Travel Packages</span>
+              <span class="tm-action-icon tm-action-icon--orange"><i class="fas fa-box-open"></i></span>
+              <span class="tm-action-text"><strong>Travel Packages</strong><small>Ready-to-book trips &amp; prices</small></span>
+              <i class="fas fa-arrow-right tm-action-arrow"></i>
             </a>
             <a href="/my-bookings.html" class="tm-action-card">
-              <div class="tm-action-icon"><i class="fas fa-ticket-alt"></i></div>
-              <span>My Bookings</span>
+              <span class="tm-action-icon tm-action-icon--navy"><i class="fas fa-ticket-alt"></i></span>
+              <span class="tm-action-text"><strong>My Bookings</strong><small>Track, pay &amp; manage your trips</small></span>
+              <i class="fas fa-arrow-right tm-action-arrow"></i>
             </a>
             <a href="/chatbot.html" class="tm-action-card">
-              <div class="tm-action-icon"><i class="fas fa-comments"></i></div>
-              <span>AI Assistant</span>
+              <span class="tm-action-icon tm-action-icon--teal"><i class="fas fa-comments"></i></span>
+              <span class="tm-action-text"><strong>AI Assistant</strong><small>Chat for quick travel help</small></span>
+              <i class="fas fa-arrow-right tm-action-arrow"></i>
             </a>
             <a href="/preferences.html" class="tm-action-card">
-              <div class="tm-action-icon"><i class="fas fa-sliders-h"></i></div>
-              <span>Preferences</span>
+              <span class="tm-action-icon tm-action-icon--orange"><i class="fas fa-sliders-h"></i></span>
+              <span class="tm-action-text"><strong>Preferences</strong><small>Your travel style &amp; interests</small></span>
+              <i class="fas fa-arrow-right tm-action-arrow"></i>
+            </a>
+            <a href="/budget-calculator.html" class="tm-action-card">
+              <span class="tm-action-icon tm-action-icon--navy"><i class="fas fa-calculator"></i></span>
+              <span class="tm-action-text"><strong>Budget Calculator</strong><small>Estimate trip costs before you go</small></span>
+              <i class="fas fa-arrow-right tm-action-arrow"></i>
+            </a>
+            <a href="/group-trips.html" class="tm-action-card">
+              <span class="tm-action-icon tm-action-icon--teal"><i class="fas fa-users"></i></span>
+              <span class="tm-action-text"><strong>Group Trips</strong><small>Plan together &amp; split costs</small></span>
+              <i class="fas fa-arrow-right tm-action-arrow"></i>
+            </a>
+            <a href="/itinerary.html" class="tm-action-card">
+              <span class="tm-action-icon tm-action-icon--orange"><i class="fas fa-route"></i></span>
+              <span class="tm-action-text"><strong>My Itineraries</strong><small>View your saved itineraries</small></span>
+              <i class="fas fa-arrow-right tm-action-arrow"></i>
             </a>
           </div>
         </div>
@@ -107,7 +129,7 @@
         <!-- Recent Activity -->
         <div class="tm-activity-card">
           <div class="tm-card-header">
-            <h3>Recent Activity</h3>
+            <h3><i class="fas fa-clock-rotate-left me-2"></i>Recent Activity</h3>
             <button type="button" class="tm-btn tm-btn--ghost tm-btn--sm" id="clearActivityBtn" title="Clear all activity">
               <i class="fas fa-trash-alt me-1"></i> Clear
             </button>
@@ -123,22 +145,6 @@
               </div>
             </li>
           </ul>
-        </div>
-      </div>
-      <div>
-        <!-- Quick Links -->
-        <div class="tm-card">
-          <div class="tm-card-body">
-            <h5 style="font-size:var(--tm-text-lg);margin-bottom:var(--tm-space-4);">Quick Links</h5>
-            <div class="d-grid gap-2">
-              <a href="/ai-planner.html" class="tm-btn tm-btn--outline w-100"><i class="fas fa-magic me-2"></i>AI Trip Planner</a>
-              <a href="/destinations.html" class="tm-btn tm-btn--outline w-100"><i class="fas fa-map-marker-alt me-2"></i>Explore Destinations</a>
-              <a href="/packages.html" class="tm-btn tm-btn--outline w-100"><i class="fas fa-box me-2"></i>Travel Packages</a>
-              <a href="/my-bookings.html" class="tm-btn tm-btn--outline w-100"><i class="fas fa-ticket-alt me-2"></i>My Bookings</a>
-              <a href="/preferences.html" class="tm-btn tm-btn--outline w-100"><i class="fas fa-sliders-h me-2"></i>Travel Preferences</a>
-              <a href="/profile.html" class="tm-btn tm-btn--outline w-100"><i class="fas fa-user me-2"></i>Profile</a>
-            </div>
-          </div>
         </div>
       </div>
     </div>
@@ -240,4 +246,3 @@
 </script>
 <script src="/js/common-nav.js"></script></body>
 </html>
-

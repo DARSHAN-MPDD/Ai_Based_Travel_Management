@@ -1,5 +1,5 @@
 (function(){
-  var links=[{label:"Home",href:"/index.html"},{label:"Destinations",href:"/destinations.html"},{label:"Packages",href:"/packages.html"},{label:"AI Planner",href:"/ai-planner.html"},{label:"Budget Calculator",href:"/budget-calculator.html"},{label:"AI Assistant",href:"/chatbot.html"},{label:"Dashboard",href:"/dashboard.html"}];
+  var links=[{label:"Home",href:"/index.html"},{label:"Destinations",href:"/destinations.html"},{label:"Packages",href:"/packages.html"},{label:"AI Planner",href:"/ai-planner.html"},{label:"AI Assistant",href:"/chatbot.html"},{label:"Dashboard",href:"/dashboard.html"}];
   var isLoggedIn=false;
   try{ isLoggedIn=!!localStorage.getItem("token"); }catch(e){}
   var path=location.pathname.split("/").pop()||"index.html";
@@ -62,7 +62,6 @@
           '<li><a href="/destinations.html"><i class="fas fa-map-marker-alt"></i>Destinations</a></li>'+
           '<li><a href="/packages.html"><i class="fas fa-box"></i>Packages</a></li>'+
           '<li><a href="/ai-planner.html"><i class="fas fa-brain"></i>AI Planner</a></li>'+
-          '<li><a href="/budget-calculator.html"><i class="fas fa-calculator"></i>Budget Calculator</a></li>'+
         '</ul>'+
       '</nav>'+
       '<div class="tm-footer-brand-block">'+

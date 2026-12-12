@@ -59,5 +59,19 @@ const validate = (req, res, next) => {
 router.post('/register', registerValidation, validate, authController.register);
 router.post('/login', loginValidation, validate, authController.login);
 router.get('/me', authenticateToken, authController.getMe);
+router.put('/me', authenticateToken, [
+  body('name').optional({ checkFalsy: true }).trim().isLength({ min: 2, max: 100 }).withMessage('Name must be between 2 and 100 characters'),
+  body('email').optional({ checkFalsy: true }).trim().normalizeEmail().isEmail().withMessage('Invalid email format'),
+  body('phone').optional({ nullable: true, checkFalsy: true }).trim().custom((value) => {
+    if (!value) return true;
+    if (!/^[\d\s\-\+\(\)]{10,20}$/.test(value)) throw new Error('Invalid phone number format');
+    return true;
+  })
+], validate, authController.updateMe);
+router.post('/change-password', authenticateToken, [
+  body('currentPassword').notEmpty().withMessage('Current password is required'),
+  body('newPassword').isLength({ min: 6, max: 128 }).withMessage('New password must be between 6 and 128 characters')
+], validate, authController.changePassword);
+router.delete('/me', authenticateToken, authController.deleteMe);
 
 module.exports = router;

@@ -201,8 +201,146 @@ const getMe = async (req, res) => {
   }
 };
 
+const updateMe = async (req, res) => {
+  try {
+    const userId = req.user.id;
+    const { name, email, phone } = req.body;
+
+    const trimmedName = name ? name.trim() : null;
+    const normalizedEmail = email ? email.trim().toLowerCase() : null;
+    const trimmedPhone = phone ? phone.trim() : null;
+
+    if (trimmedName !== null && (trimmedName.length < 2 || trimmedName.length > 100)) {
+      return res.status(400).json({ success: false, message: 'Name must be between 2 and 100 characters' });
+    }
+    if (normalizedEmail !== null && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+      return res.status(400).json({ success: false, message: 'Invalid email format' });
+    }
+    if (trimmedPhone && !/^[\d\s\-\+\(\)]{10,20}$/.test(trimmedPhone)) {
+      return res.status(400).json({ success: false, message: 'Invalid phone number format' });
+    }
+
+    if (normalizedEmail) {
+      const [existing] = await pool.execute(
+        'SELECT id FROM users WHERE email = ? AND id <> ?',
+        [normalizedEmail, userId]
+      );
+      if (existing.length > 0) {
+        return res.status(409).json({ success: false, message: 'Email already in use' });
+      }
+    }
+
+    await pool.execute(
+      `UPDATE users SET
+         name = COALESCE(?, name),
+         email = COALESCE(?, email),
+         phone = ?,
+         updated_at = NOW()
+       WHERE id = ?`,
+      [trimmedName, normalizedEmail, trimmedPhone, userId]
+    );
+
+    const [updated] = await pool.execute(
+      'SELECT id, name, email, phone, role, created_at FROM users WHERE id = ?',
+      [userId]
+    );
+
+    return res.json({
+      success: true,
+      message: 'Profile updated successfully',
+      data: { user: updated[0] }
+    });
+  } catch (error) {
+    console.error('Update profile error:', error);
+    return res.status(500).json({ success: false, message: 'Failed to update profile' });
+  }
+};
+
+const changePassword = async (req, res) => {
+  try {
+    const userId = req.user.id;
+    const { currentPassword, newPassword } = req.body;
+
+    if (!currentPassword || !newPassword) {
+      return res.status(400).json({ success: false, message: 'Current and new passwords are required' });
+    }
+    if (newPassword.length < 6 || newPassword.length > 128) {
+      return res.status(400).json({ success: false, message: 'New password must be between 6 and 128 characters' });
+    }
+
+    const [users] = await pool.execute('SELECT password_hash FROM users WHERE id = ?', [userId]);
+    if (users.length === 0) {
+      return res.status(404).json({ success: false, message: 'User not found' });
+    }
+
+    const matches = await bcrypt.compare(currentPassword, users[0].password_hash);
+    if (!matches) {
+      return res.status(401).json({ success: false, message: 'Current password is incorrect' });
+    }
+
+    const passwordHash = await bcrypt.hash(newPassword, config.bcrypt.saltRounds);
+    await pool.execute(
+      'UPDATE users SET password_hash = ?, updated_at = NOW() WHERE id = ?',
+      [passwordHash, userId]
+    );
+
+    return res.json({ success: true, message: 'Password changed successfully' });
+  } catch (error) {
+    console.error('Change password error:', error);
+    return res.status(500).json({ success: false, message: 'Failed to change password' });
+  }
+};
+
+const deleteMe = async (req, res) => {
+  const connection = await pool.getConnection();
+  try {
+    const userId = req.user.id;
+    await connection.beginTransaction();
+
+    // Clear admin-attribution pointers so deleting an admin cannot fail on FKs.
+    for (const table of [
+      'accommodation_options',
+      'local_transport_costs',
+      'meal_costs',
+      'package_pricing_components',
+      'sightseeing_activity_charges'
+    ]) {
+      await connection.execute(`UPDATE ${table} SET updated_by = NULL WHERE updated_by = ?`, [userId]);
+    }
+
+    await connection.execute(
+      'DELETE p FROM payments p JOIN bookings b ON p.booking_id = b.id WHERE b.user_id = ?',
+      [userId]
+    );
+    await connection.execute(
+      'DELETE FROM package_price_snapshots WHERE booking_id IN (SELECT id FROM bookings WHERE user_id = ?)',
+      [userId]
+    );
+    await connection.execute(
+      'DELETE FROM itinerary_days WHERE itinerary_id IN (SELECT id FROM itineraries WHERE user_id = ?)',
+      [userId]
+    );
+    for (const table of ['bookings', 'itineraries', 'recommendations', 'reviews', 'user_preferences']) {
+      await connection.execute(`DELETE FROM ${table} WHERE user_id = ?`, [userId]);
+    }
+    await connection.execute('DELETE FROM users WHERE id = ?', [userId]);
+
+    await connection.commit();
+    return res.json({ success: true, message: 'Account deleted successfully' });
+  } catch (error) {
+    await connection.rollback();
+    console.error('Delete account error:', error);
+    return res.status(500).json({ success: false, message: 'Failed to delete account' });
+  } finally {
+    connection.release();
+  }
+};
+
 module.exports = {
   register,
   login,
-  getMe
+  getMe,
+  updateMe,
+  changePassword,
+  deleteMe
 };

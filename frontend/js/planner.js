@@ -37,47 +37,42 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
-  document.getElementById('start_date').min = new Date().toISOString().split('T')[0];
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('start_date_main').min = today;
+  document.getElementById('end_date_main').min = today;
 
   await loadDestinations();
   loadRecentItineraries();
   setupFormHandlers();
 });
 
-const INTERESTS = [
-  { id: 'nature', label: 'Nature', icon: 'fa-tree' },
-  { id: 'adventure', label: 'Adventure', icon: 'fa-mountain' },
-  { id: 'beach', label: 'Beach', icon: 'fa-umbrella-beach' },
-  { id: 'history', label: 'History', icon: 'fa-landmark' },
-  { id: 'culture', label: 'Culture', icon: 'fa-theater-masks' },
-  { id: 'food', label: 'Food', icon: 'fa-utensils' },
-  { id: 'photography', label: 'Photography', icon: 'fa-camera' },
-  { id: 'shopping', label: 'Shopping', icon: 'fa-shopping-bag' }
-];
-
 async function loadDestinations() {
   try {
     const response = await Auth.apiRequest('/destinations?limit=50');
     const destinations = response.data || [];
     
-    const select = document.getElementById('destination_id');
+    const select = document.getElementById('destination_id_main');
+    if (!select) return;
+    
     select.innerHTML = '<option value="" disabled selected>Select a destination</option>';
     
     destinations.forEach(dest => {
       const option = document.createElement('option');
       option.value = dest.id;
-      option.textContent = `${dest.name} (${dest.location}) - ${dest.category}`;
-      option.dataset.category = dest.category;
-      option.dataset.estimatedBudget = dest.estimated_budget;
-      option.dataset.recommendedDuration = dest.recommended_duration;
+      const location = dest.location || '';
+      const category = dest.category || '';
+      option.textContent = `${dest.name}${location ? ` (${location})` : ''}${category ? ` - ${category}` : ''}`;
+      option.dataset.category = dest.category || '';
+      option.dataset.estimatedBudget = dest.estimated_budget || 20000;
+      option.dataset.recommendedDuration = dest.recommended_duration || 3;
       select.appendChild(option);
     });
 
     select.addEventListener('change', () => {
       const selected = select.options[select.selectedIndex];
       if (selected.value) {
-        const durationInput = document.getElementById('duration');
-        const budgetInput = document.getElementById('budget');
+        const durationInput = document.getElementById('duration_main');
+        const budgetInput = document.getElementById('budget_main');
         
         if (!durationInput.value || durationInput.value === '3') {
           durationInput.value = selected.dataset.recommendedDuration || 3;
@@ -93,57 +88,46 @@ async function loadDestinations() {
   }
 }
 
-function setupInterests() {
-  const container = document.getElementById('interestsContainer');
-  container.innerHTML = INTERESTS.map(interest => `
-    <div class="interest-chip">
-      <input type="checkbox" id="interest_${interest.id}" name="interests" value="${interest.id}">
-      <label for="interest_${interest.id}">
-        <i class="fas ${interest.icon}"></i>
-        <span>${interest.label}</span>
-      </label>
-    </div>
-  `).join('');
+function setupFormHandlers() {
+  const mainForm = document.getElementById('plannerFormMain');
+  
+  if (mainForm) {
+    mainForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await generateItinerary();
+    });
+  }
+
+  document.getElementById('resetBtnMain').addEventListener('click', () => resetForm());
 }
 
-function setupFormHandlers() {
-  setupInterests();
+function getFormData() {
+  return {
+    destination_id: parseInt(document.getElementById('destination_id_main')?.value) || 0,
+    duration: parseInt(document.getElementById('duration_main')?.value) || 3,
+    budget: parseFloat(document.getElementById('budget_main')?.value) || 20000,
+    travelers: parseInt(document.getElementById('travelers_main')?.value) || 1,
+    interests: [],
+    travel_type: document.getElementById('travel_type_main')?.value || null,
+    pace: document.getElementById('pace_main')?.value || 'balanced',
+    start_date: document.getElementById('start_date_main')?.value || null
+  };
+}
 
-  document.getElementById('plannerForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    await generateItinerary();
-  });
-
-  document.getElementById('resetBtn').addEventListener('click', () => {
-    document.getElementById('plannerForm').reset();
-    document.getElementById('start_date').min = new Date().toISOString().split('T')[0];
-    document.getElementById('resultContainer').style.display = 'none';
-    hideError();
-    document.querySelectorAll('#interestsContainer input[type="checkbox"]').forEach(cb => cb.checked = false);
-  });
+function getGenerateBtn() {
+  const form = document.getElementById('plannerFormMain');
+  return form?.querySelector('.tm-btn-generate');
 }
 
 async function generateItinerary() {
-  const form = document.getElementById('plannerForm');
-  const generateBtn = document.getElementById('generateBtn');
+  const generateBtn = getGenerateBtn();
   const loadingContainer = document.getElementById('loadingContainer');
   const errorContainer = document.getElementById('errorContainer');
-  const resultContainer = document.getElementById('resultContainer');
+  const resultContainer = document.getElementById('itineraryResult');
+  const emptyState = document.getElementById('emptyState');
+  const mainFormSection = document.getElementById('mainFormSection');
 
-  const selectedInterests = Array.from(
-    document.querySelectorAll('#interestsContainer input[type="checkbox"]:checked')
-  ).map(cb => cb.value);
-
-  const payload = {
-    destination_id: parseInt(document.getElementById('destination_id').value),
-    duration: parseInt(document.getElementById('duration').value),
-    budget: parseFloat(document.getElementById('budget').value),
-    travelers: parseInt(document.getElementById('travelers').value),
-    interests: selectedInterests,
-    travel_type: document.getElementById('travel_type').value || null,
-    pace: document.getElementById('pace').value || 'balanced',
-    start_date: document.getElementById('start_date').value || null
-  };
+  const payload = getFormData();
 
   if (!payload.destination_id) {
     showError('Please select a destination');
@@ -152,9 +136,11 @@ async function generateItinerary() {
 
   generateBtn.disabled = true;
   generateBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Generating...';
-  loadingContainer.style.display = 'block';
-  hideError();
+  loadingContainer.style.display = 'flex';
+  emptyState.style.display = 'none';
+  mainFormSection.style.display = 'none';
   resultContainer.style.display = 'none';
+  hideError();
 
   try {
     const response = await Auth.apiRequest('/itinerary', {
@@ -164,25 +150,49 @@ async function generateItinerary() {
 
     loadingContainer.style.display = 'none';
     generateBtn.disabled = false;
-    generateBtn.innerHTML = '<i class="fas fa-magic me-2"></i>Generate Itinerary';
+    generateBtn.innerHTML = '<i class="fas fa-magic me-2"></i><span>Generate Itinerary</span><i class="fas fa-sparkles tm-btn-sparkle"></i>';
 
     if (response.success && response.data) {
       hideError();
-      displayItinerary(response.data);
+      displayItinerary(response.data, payload);
       resultContainer.style.display = 'block';
+      emptyState.style.display = 'none';
+      mainFormSection.style.display = 'none';
+      updateActionButtons(true);
       resultContainer.scrollIntoView({ behavior: 'smooth' });
     } else {
+      emptyState.style.display = 'flex';
+      mainFormSection.style.display = 'block';
       showError(response && response.message ? response.message : 'Failed to generate itinerary');
     }
   } catch (error) {
     loadingContainer.style.display = 'none';
+    emptyState.style.display = 'flex';
+    mainFormSection.style.display = 'block';
     generateBtn.disabled = false;
-    generateBtn.innerHTML = '<i class="fas fa-magic me-2"></i>Generate Itinerary';
+    generateBtn.innerHTML = '<i class="fas fa-magic me-2"></i><span>Generate Itinerary</span><i class="fas fa-sparkles tm-btn-sparkle"></i>';
     showError((error && error.message) ? error.message : 'Failed to generate itinerary. Please try again.');
   }
 }
 
-function displayItinerary(data) {
+function resetForm() {
+  const form = document.getElementById('plannerFormMain');
+  if (form) form.reset();
+  
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('start_date_main').min = today;
+  document.getElementById('end_date_main').min = today;
+  
+  document.getElementById('itineraryResult').style.display = 'none';
+  document.getElementById('emptyState').style.display = 'flex';
+  document.getElementById('mainFormSection').style.display = 'block';
+  document.getElementById('loadingContainer').style.display = 'none';
+  document.getElementById('errorContainer').classList.add('d-none');
+  hideError();
+  updateActionButtons(false);
+}
+
+function displayItinerary(data, payload) {
   document.getElementById('summaryDestination').textContent = data.destination.name;
   document.getElementById('summaryDuration').textContent = `${data.duration} days`;
   document.getElementById('summaryTravelers').textContent = data.number_of_travelers;
@@ -192,7 +202,7 @@ function displayItinerary(data) {
   const budgetStatusBadge = document.getElementById('budgetStatusBadge');
   
   budgetStatusBadge.textContent = formatBudgetStatus(data.budget_status);
-  budgetStatusBadge.className = `badge ${getBudgetStatusClass(data.budget_status)}`;
+  budgetStatusBadge.className = `tm-budget-badge ${getBudgetStatusClass(data.budget_status)}`;
 
   const breakdownContainer = document.getElementById('budgetBreakdown');
   breakdownContainer.innerHTML = '';
@@ -203,13 +213,12 @@ function displayItinerary(data) {
     { key: 'accommodation', label: 'Accommodation', icon: 'fa-hotel' },
     { key: 'food', label: 'Food', icon: 'fa-utensils' },
     { key: 'activities', label: 'Activities', icon: 'fa-ticket-alt' },
-    { key: 'miscellaneous', label: 'Miscellaneous', icon: 'fa-ellipsis-h' }
+    { key: 'miscellaneous', label: 'Misc', icon: 'fa-ellipsis-h' }
   ];
 
   categories.forEach(cat => {
     const value = breakdown[cat.key] || 0;
     const col = document.createElement('div');
-    col.className = 'col-6 col-md-4 col-lg-2';
     col.innerHTML = `
       <div class="budget-category-card">
         <i class="fas ${cat.icon}"></i>
@@ -221,7 +230,7 @@ function displayItinerary(data) {
   });
 
   const totalRow = document.createElement('div');
-  totalRow.className = 'col-12';
+  totalRow.style.gridColumn = '1 / -1';
   totalRow.innerHTML = `
     <div class="budget-total">
       <span>Total Estimated Cost</span>
@@ -232,7 +241,7 @@ function displayItinerary(data) {
 
   if (data.budget_difference !== undefined) {
     const diffRow = document.createElement('div');
-    diffRow.className = 'col-12';
+    diffRow.style.gridColumn = '1 / -1';
     const diffClass = data.budget_difference >= 0 ? 'text-success' : 'text-danger';
     const diffText = data.budget_difference >= 0 
       ? `Remaining: ${formatCurrency(data.budget_difference)}`
@@ -258,11 +267,21 @@ function displayItinerary(data) {
   }
 
   const assumptionsContainer = document.createElement('div');
-  assumptionsContainer.className = 'assumptions mt-3';
+  assumptionsContainer.style.gridColumn = '1 / -1';
+  assumptionsContainer.style.marginTop = 'var(--tm-space-4)';
+  assumptionsContainer.style.paddingTop = 'var(--tm-space-4)';
+  assumptionsContainer.style.borderTop = '1px solid var(--cl-border)';
   assumptionsContainer.innerHTML = `
-    <h6><i class="fas fa-info-circle me-1 text-info"></i>Budget Assumptions</h6>
-    <ul class="small text-muted mb-0">
-      ${data.assumptions.map(a => `<li>${a}</li>`).join('')}
+    <h5 style="font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-size: var(--tm-text-base); font-weight: 700; color: var(--cl-text); margin-bottom: var(--tm-space-3);">
+      <i class="fas fa-info-circle me-2" style="color: var(--cl-info);"></i>Budget Assumptions
+    </h5>
+    <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--tm-space-2);">
+      ${data.assumptions.map(a => `
+        <li style="font-size: var(--tm-text-sm); color: var(--cl-text-secondary); display: flex; align-items: center; gap: var(--tm-space-2);">
+          <i class="fas fa-check-circle" style="color: var(--cl-success); font-size: var(--tm-text-xs);"></i>
+          ${a}
+        </li>
+      `).join('')}
     </ul>
   `;
   breakdownContainer.appendChild(assumptionsContainer);
@@ -274,18 +293,25 @@ function displayItinerary(data) {
       'packed': 'Packed - Full schedule, maximize experiences'
     };
     const paceContainer = document.createElement('div');
-    paceContainer.className = 'pace-info mt-3 p-3 rounded bg-light';
+    paceContainer.style.gridColumn = '1 / -1';
+    paceContainer.style.marginTop = 'var(--tm-space-4)';
+    paceContainer.style.padding = 'var(--tm-space-4)';
+    paceContainer.style.background = 'var(--cl-info-soft)';
+    paceContainer.style.borderRadius = 'var(--tm-radius)';
+    paceContainer.style.border = '1px solid var(--cl-info)';
     paceContainer.innerHTML = `
-      <h6><i class="fas fa-running me-1 text-primary"></i>Travel Pace: ${data.pace.charAt(0).toUpperCase() + data.pace.slice(1)}</h6>
-      <p class="text-muted small mb-0">${paceLabels[data.pace] || ''}</p>
-      ${data.match_score ? `<div class="mt-2"><small class="text-muted">AI Match Score: <strong>${data.match_score}%</strong></small></div>` : ''}
+      <h5 style="font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-size: var(--tm-text-base); font-weight: 700; color: var(--cl-info-text); margin-bottom: var(--tm-space-2);">
+        <i class="fas fa-running me-2"></i>Travel Pace: ${data.pace.charAt(0).toUpperCase() + data.pace.slice(1)}
+      </h5>
+      <p style="font-size: var(--tm-text-sm); color: var(--cl-info-text); margin: 0;">${paceLabels[data.pace] || ''}</p>
+      ${data.match_score ? `<div style="margin-top: var(--tm-space-2);"><small style="color: var(--cl-info-text);">AI Match Score: <strong>${data.match_score}%</strong></small></div>` : ''}
     `;
     breakdownContainer.appendChild(paceContainer);
   }
 
   const daysContainer = document.getElementById('itineraryDays');
-  daysContainer.innerHTML = data.days.map(day => `
-    <div class="day-card">
+  daysContainer.innerHTML = data.days.map((day, index) => `
+    <div class="day-card" style="animation-delay: ${index * 0.08}s;">
       <div class="day-header">
         <h6 class="mb-1"><i class="fas fa-calendar-day me-1"></i>${day.day_title}</h6>
         <span class="day-number-badge">Day ${day.day_number}</span>
@@ -309,7 +335,7 @@ function displayItinerary(data) {
         <i class="fas fa-rupee-sign me-1"></i>Estimated Cost: ${formatCurrency(day.estimated_cost)}
       </div>
       ${day.cost_breakdown ? `
-      <div class="day-cost-breakdown mt-2 p-2 bg-light rounded small">
+      <div class="day-cost-breakdown">
         <strong>Cost Breakdown:</strong>
         <div class="row g-1 mt-1">
           <div class="col-6 col-md-3"><span class="text-muted">Transport:</span> ${formatCurrency(day.cost_breakdown.transportation || 0)}</div>
@@ -324,7 +350,7 @@ function displayItinerary(data) {
   `).join('');
 
   const saveBtn = document.getElementById('saveItineraryBtn');
-  saveBtn.style.display = 'inline-block';
+  saveBtn.style.display = 'inline-flex';
   saveBtn.onclick = async () => {
     saveBtn.disabled = true;
     saveBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Saving...';
@@ -337,7 +363,7 @@ function displayItinerary(data) {
           duration: payload.duration,
           budget: payload.budget,
           travelers: payload.travelers,
-          interests: payload.interests,
+          interests: [],
           travel_type: payload.travel_type,
           pace: payload.pace,
           start_date: payload.start_date
@@ -346,12 +372,12 @@ function displayItinerary(data) {
       
       if (response.success) {
         saveBtn.innerHTML = '<i class="fas fa-check me-1"></i>Saved!';
-        saveBtn.classList.remove('btn-outline-primary');
-        saveBtn.classList.add('btn-success');
+        saveBtn.classList.remove('tm-btn--outline');
+        saveBtn.classList.add('tm-btn--secondary');
         loadRecentItineraries();
       }
     } catch (error) {
-      saveBtn.innerHTML = '<i class="fas fa-save me-1"></i>Save Itinerary';
+      saveBtn.innerHTML = '<i class="fas fa-save me-1"></i>Save';
       saveBtn.disabled = false;
       alert('Failed to save itinerary: ' + error.message);
     }
@@ -404,6 +430,25 @@ async function loadRecentItineraries() {
   }
 }
 
+function updateActionButtons(show) {
+  const saveBtn = document.getElementById('saveItineraryBtn');
+  const shareBtn = document.getElementById('shareItineraryBtn');
+  const bookBtn = document.getElementById('bookFromItineraryBtn');
+  const badge = document.getElementById('itineraryBadge');
+  
+  if (show) {
+    saveBtn.style.display = 'inline-flex';
+    shareBtn.style.display = 'inline-flex';
+    bookBtn.style.display = 'inline-flex';
+    badge.style.display = 'inline-flex';
+  } else {
+    saveBtn.style.display = 'none';
+    shareBtn.style.display = 'none';
+    bookBtn.style.display = 'none';
+    badge.style.display = 'none';
+  }
+}
+
 function hideError() {
   const errorContainer = document.getElementById('errorContainer');
   const errorMessage = document.getElementById('errorMessage');
@@ -439,10 +484,8 @@ function formatBudgetStatus(status) {
 function getBudgetStatusClass(status) {
   const classes = {
     'within_budget': 'bg-success',
-    'near_budget': 'bg-warning text-dark',
+    'near_budget': 'bg-warning',
     'over_budget': 'bg-danger'
   };
   return classes[status] || 'bg-secondary';
 }
-
-const payload = {};

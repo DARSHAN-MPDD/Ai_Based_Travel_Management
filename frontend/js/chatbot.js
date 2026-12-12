@@ -5,6 +5,15 @@ function escapeHtml(text) {
   return div.innerHTML;
 }
 
+function escapeAttr(text) {
+  return escapeHtml(text).replace(/"/g, '&quot;');
+}
+
+function scrollChatToBottom() {
+  const scroller = document.getElementById('chatContainer');
+  if (scroller) scroller.scrollTop = scroller.scrollHeight;
+}
+
 function formatDate(dateString) {
   if (!dateString) return '';
   const date = new Date(dateString);
@@ -106,6 +115,11 @@ function loadSessionId() {
 
 function updateCharCount(e) {
   document.getElementById('charCount').textContent = e.target.value.length;
+  const input = e.target;
+  if (input && input.style) {
+    input.style.height = 'auto';
+    input.style.height = Math.min(input.scrollHeight, 150) + 'px';
+  }
 }
 
 function handleKeyDown(e) {
@@ -119,8 +133,9 @@ function handleKeyDown(e) {
 
 window.sendSuggestedMessage = function(text) {
   if (isSending) return;
-  document.getElementById('messageInput').value = text;
-  updateCharCount({ target: { value: text } });
+  const input = document.getElementById('messageInput');
+  input.value = text;
+  updateCharCount({ target: input });
   handleSendMessage({ preventDefault: () => {} });
 };
 
@@ -147,6 +162,7 @@ async function handleSendMessage(e) {
     addMessage('user', message);
 
     document.getElementById('messageInput').value = '';
+    document.getElementById('messageInput').style.height = 'auto';
     document.getElementById('charCount').textContent = '0';
 
     showTypingIndicator(true);
@@ -189,30 +205,43 @@ async function handleSendMessage(e) {
 function addMessage(role, content, options = {}) {
   const container = document.getElementById('messagesContainer');
   const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const isUser = role === 'user';
+  const sender = isUser ? 'You' : 'TravelMind AI';
+  const icon = isUser ? '<i class="fas fa-user"></i>' : '<i class="fas fa-robot"></i>';
 
   let html = `
-    <div class="message ${role}-message mb-3">
-      <div class="message-content">${escapeHtml(content)}</div>
-      <div class="message-time small text-muted mt-1">${time}</div>
+    <div class="tm-message tm-message--${isUser ? 'user' : 'bot'}">
+      <div class="tm-message-avatar" aria-hidden="true">${icon}</div>
+      <div class="tm-message-main">
+        <span class="tm-message-sender">${sender}</span>
+        <div class="tm-message-bubble">
+          <p class="tm-message-text">${escapeHtml(content)}</p>
   `;
 
-  if (options.suggestions && options.suggestions.length > 0) {
-    html += '<div class="mt-2 d-flex flex-wrap gap-1">';
+  if (options.data && (options.data.results || options.data.packages || options.data.destination || options.data.summary || options.data.itinerary)) {
+    html += renderDataCards(options.data, role);
+  }
+
+  html += `
+          <span class="tm-message-time">${time}</span>
+        </div>
+  `;
+
+  if (!isUser && options.suggestions && options.suggestions.length > 0) {
+    html += '<div class="tm-message-suggestions">';
     options.suggestions.forEach(s => {
-      const safeSuggestion = escapeHtml(s);
-      html += `<div class="suggestion-chip" onclick="sendSuggestedMessage('${safeSuggestion}')">${escapeHtml(s)}</div>`;
+      html += `<button type="button" class="tm-suggestion-chip" data-msg="${escapeAttr(s)}" onclick="sendSuggestedMessage(this.dataset.msg)">${escapeHtml(s)}</button>`;
     });
     html += '</div>';
   }
 
-  if (options.data && (options.data.results || options.data.destination || options.data.summary)) {
-    html += renderDataCards(options.data, role);
-  }
+  html += `
+      </div>
+    </div>
+  `;
 
-  html += '</div>';
-
-  container.innerHTML += html;
-  container.scrollTop = container.scrollHeight;
+  container.insertAdjacentHTML('beforeend', html);
+  scrollChatToBottom();
 }
 
 function renderDataCards(data, role) {
@@ -243,47 +272,67 @@ function renderDataCards(data, role) {
     `;
   }
 
-  if (data.results && data.results.length > 0) {
-    html += '<div class="row g-2">';
-    data.results.slice(0, 5).forEach(item => {
-      const isPackage = item.price_per_person !== undefined;
-      const title = escapeHtml(item.name || '');
-      const subtitle = escapeHtml(item.destination_name || item.location || '');
-      const badge = isPackage
-        ? `<span class="badge bg-info text-dark">${formatCurrency(item.price_per_person)}</span>`
-        : `<span class="badge bg-primary">${escapeHtml(item.category || '')}</span>`;
-      const cost = isPackage
-        ? `<div class="small text-muted">${item.duration_days || '?'} days</div>`
-        : `<div class="small text-muted">${escapeHtml(item.location || '')}</div>`;
+  const resultCard = (item) => {
+    const isPackage = item.price_per_person !== undefined && item.price_per_person !== null;
+    const title = escapeHtml(item.name || '');
+    const subtitleParts = [];
+    if (isPackage) {
+      if (item.destination_name) subtitleParts.push(item.destination_name);
+      if (item.destination_location && item.destination_location !== item.destination_name) subtitleParts.push(item.destination_location);
+    } else if (item.location && item.location !== item.name) {
+      subtitleParts.push(item.location);
+    }
+    const badge = isPackage
+      ? `<span class="badge bg-info text-dark">${formatCurrency(item.price_per_person)}</span>`
+      : `<span class="badge bg-primary">${escapeHtml(item.category || '')}</span>`;
+    const metaParts = [];
+    if (isPackage) {
+      if (item.duration_days) metaParts.push(`${item.duration_days} days`);
+    } else {
+      if (item.estimated_budget) metaParts.push(escapeHtml(formatCurrency(item.estimated_budget)));
+      if (item.recommended_duration) metaParts.push(`${item.recommended_duration} days`);
+      if (item.match_score) metaParts.push(`Match ${item.match_score}%`);
+    }
+    const cost = metaParts.length
+      ? `<div class="small text-muted">${metaParts.join(' &middot; ')}</div>`
+      : '';
 
-      // Use the local destination photo for every card so the chatbot shows
-      // the same image set used across the rest of the site.
-      const destName = item.destination_name || item.name || '';
-      const localImg = DestinationImages ? DestinationImages.getPrimaryImage(destName) : '';
-      const thumb = localImg
-        ? `<img src="${escapeHtml(localImg)}" alt="${title}" class="me-2 align-middle" style="width:48px;height:48px;object-fit:cover;border-radius:4px;" onerror="this.style.display='none';">`
-        : '';
+    const destName = item.destination_name || item.name || '';
+    const localImg = DestinationImages ? DestinationImages.getPrimaryImage(destName) : '';
+    const thumb = localImg
+      ? `<img src="${escapeHtml(localImg)}" alt="" class="me-2 align-middle" style="width:48px;height:48px;object-fit:cover;border-radius:4px;" onerror="this.style.display='none';">`
+      : '';
 
-      html += `
-        <div class="col-12">
-          <div class="card h-100 shadow-sm">
-            <div class="card-body p-2">
-              <div class="d-flex justify-content-between align-items-center">
-                <div class="d-flex align-items-center">
-                  ${thumb}
-                  <div>
-                    <h6 class="mb-0">${title}</h6>
-                    <p class="text-muted small mb-0">${escapeHtml(subtitle)}</p>
-                  </div>
+    return `
+      <div class="col-12">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body p-2">
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="d-flex align-items-center">
+                ${thumb}
+                <div>
+                  <h6 class="mb-0">${title}</h6>
+                  ${subtitleParts.length ? `<p class="text-muted small mb-0">${escapeHtml(subtitleParts.join(', '))}</p>` : ''}
                 </div>
-                ${badge}
               </div>
-              ${cost}
+              ${badge}
             </div>
+            ${cost}
           </div>
         </div>
-      `;
-    });
+      </div>
+    `;
+  };
+
+  if (data.results && data.results.length > 0) {
+    html += '<div class="row g-2">';
+    data.results.slice(0, 5).forEach(item => { html += resultCard(item); });
+    html += '</div>';
+  }
+
+  if (data.packages && data.packages.length > 0) {
+    html += '<div class="row g-2 mt-1">';
+    data.packages.slice(0, 5).forEach(item => { html += resultCard(item); });
     html += '</div>';
   }
 
@@ -332,28 +381,22 @@ function renderStarsHtml(rating) {
 
 function showTypingIndicator(show) {
   const indicator = document.getElementById('typingIndicator');
-  const container = document.getElementById('messagesContainer');
-  if (show) {
-    indicator.style.display = 'flex';
-    container.scrollTop = container.scrollHeight;
-  } else {
-    indicator.style.display = 'none';
-  }
+  if (!indicator) return;
+  indicator.classList.toggle('d-none', !show);
+  indicator.style.display = show ? 'flex' : 'none';
+  if (show) scrollChatToBottom();
 }
 
 function toggleSendButton(enabled) {
   const btn = document.getElementById('sendButton');
   const spinner = document.getElementById('sendSpinner');
-  const text = document.querySelector('.btn-text');
+  const text = btn ? btn.querySelector('.btn-text') : null;
+  const icon = btn ? btn.querySelector('.send-icon') : null;
 
-  btn.disabled = !enabled;
-  if (enabled) {
-    spinner.classList.add('d-none');
-    text.style.display = 'inline';
-  } else {
-    spinner.classList.remove('d-none');
-    text.style.display = 'none';
-  }
+  if (btn) btn.disabled = !enabled;
+  if (spinner) spinner.classList.toggle('d-none', enabled);
+  if (text) text.style.display = enabled ? '' : 'none';
+  if (icon) icon.style.display = enabled ? '' : 'none';
 }
 
 function showError(message) {
@@ -376,14 +419,19 @@ function clearChat() {
   container.innerHTML = '';
 
   const welcomeMsg = `
-    <div class="message bot-message">
-      <div class="message-content">
-        Hi! I'm your AI Travel Assistant. I can help you find destinations, plan itineraries, check bookings, and more. How can I assist you today?
+    <div class="tm-message tm-message--bot">
+      <div class="tm-message-avatar" aria-hidden="true"><i class="fas fa-robot"></i></div>
+      <div class="tm-message-main">
+        <span class="tm-message-sender">TravelMind AI</span>
+        <div class="tm-message-bubble">
+          <p class="tm-message-text">Hi! I'm your AI Travel Assistant. I can help you find destinations, plan itineraries, check bookings, and more. How can I assist you today?</p>
+          <span class="tm-message-time">Just now</span>
+        </div>
       </div>
-      <div class="message-time small text-muted mt-1">Just now</div>
     </div>
   `;
   container.innerHTML = welcomeMsg;
+  scrollChatToBottom();
 
   sessionId = 'chat_session_' + Date.now().toString(36) + '_' + Math.random().toString(36).substr(2, 5);
   localStorage.setItem('chatbot_session_id', sessionId);

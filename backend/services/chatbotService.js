@@ -201,6 +201,26 @@ function classifyIntent(text) {
     return 'destination_details';
   }
 
+  if (normalized.includes('package') || normalized.includes('packages')) {
+    return 'package_search';
+  }
+
+  // An explicit amount ("within 10000", "under 8000") must win over the
+  // generic recommend/plan words. Otherwise "Recommend a trip within
+  // 10000 rs" was treated as a personalized-preferences request and
+  // returned destinations from the user's saved (Premium) budget range.
+  const budget = extractBudget(text);
+  const duration = extractDuration(text);
+  const mentionsBudget = normalized.includes('budget') || normalized.includes('within') ||
+    normalized.includes('under') || normalized.includes('afford') || normalized.includes('rs') ||
+    /₹|\$/.test(text);
+  if (budget && duration) {
+    return 'budget_itinerary';
+  }
+  if (budget && (mentionsBudget || normalized.includes('recommend') || normalized.includes('suggest') || normalized.includes('trip') || normalized.includes('destination') || normalized.includes('place'))) {
+    return 'budget_planning';
+  }
+
   if (normalized.includes('recommend') || normalized.includes('suggest') || normalized.includes('what should') || normalized.includes('best place') || normalized.includes('what is the best')) {
     return 'recommendations';
   }
@@ -378,21 +398,28 @@ async function searchPackages(criteria) {
 }
 
 async function getBudgetRecommendations(budget, duration) {
+  // Strict budget filter: only destinations whose stored estimated_budget
+  // is at or under the amount the user asked for. The previous query allowed
+  // budget * 1.2, which is how over-budget places got shown.
   let query = `SELECT id, name, location, category, estimated_budget, recommended_duration, image_url
-               FROM destinations WHERE is_active = TRUE`;
+               FROM destinations
+               WHERE is_active = TRUE AND estimated_budget IS NOT NULL`;
 
   const params = [];
 
   if (budget) {
     query += ' AND estimated_budget <= ?';
-    params.push(budget * 1.2);
+    params.push(budget);
   }
 
-  if (budget) {
-    query += ' ORDER BY ABS(estimated_budget - ?), id DESC LIMIT 10';
-    params.push(budget * 0.8);
+  if (duration) {
+    // Closest recommended duration first, then the best use of the budget.
+    query += ' ORDER BY ABS(recommended_duration - ?), estimated_budget DESC, id DESC LIMIT 5';
+    params.push(duration);
+  } else if (budget) {
+    query += ' ORDER BY estimated_budget DESC, id DESC LIMIT 5';
   } else {
-    query += ' ORDER BY estimated_budget ASC LIMIT 10';
+    query += ' ORDER BY estimated_budget ASC LIMIT 5';
   }
 
   const [destinations] = await pool.execute(query, params);
@@ -602,27 +629,20 @@ async function handleBudgetPlanning(text, userId) {
     };
   }
 
-  if (!duration) {
-    return {
-      intent: 'budget_planning',
-      results: [],
-      isClarificationNeeded: true,
-      clarification: 'How many days do you plan to travel? For example, "for 3 days" or "three-day trip".'
-    };
-  }
-
   const results = await getBudgetRecommendations(budget, duration);
+  const packages = await searchPackages({ budget });
 
-  if (results.length === 0) {
+  if (results.length === 0 && packages.length === 0) {
     return {
       intent: 'budget_planning',
       results: [],
+      packages: [],
       isClarificationNeeded: false,
-      message: `I couldn't find destinations within your budget of ₹${budget}. Try increasing your budget.`
+      message: `I couldn't find destinations or packages within your budget of ₹${budget.toLocaleString()}. Try increasing your budget.`
     };
   }
 
-  return { intent: 'budget_planning', results, budget, duration, isClarificationNeeded: false };
+  return { intent: 'budget_planning', results, packages, budget, duration: duration || null, isClarificationNeeded: false };
 }
 
 async function handleBudgetItinerary(text, userId) {
@@ -836,11 +856,32 @@ function buildIntentReply(intent, result, text) {
       break;
 
     case 'budget_planning':
-      if (results && results.length > 0) {
-        reply = `Here are destinations within your budget of ₹${budget}:`;
-        results.forEach(r => {
-          reply += `\n• ${r.name} - ₹${r.estimated_budget ? r.estimated_budget.toLocaleString() : 'N/A'} for ${r.recommended_duration || 'N/A'} days`;
-        });
+      if ((results && results.length > 0) || (result.packages && result.packages.length > 0)) {
+        const budgetText = budget ? `₹${budget.toLocaleString()}` : 'your budget';
+        const hasDestinations = results && results.length > 0;
+        const hasPackages = result.packages && result.packages.length > 0;
+        const matchedAgainst = hasDestinations && hasPackages
+          ? 'current destination budgets and package prices'
+          : hasPackages ? 'current package prices' : 'current destination budgets';
+        reply = `Here are trips within ${budgetText} — matched strictly against ${matchedAgainst}:`;
+        if (results && results.length > 0) {
+          reply += `\n\nDestinations within ${budgetText}:`;
+          results.forEach(r => {
+            const place = r.location && r.location !== r.name ? ` (${r.location})` : '';
+            reply += `\n• ${r.name}${place} - ${r.category || 'Destination'}, estimated ₹${r.estimated_budget ? r.estimated_budget.toLocaleString() : 'N/A'}${r.recommended_duration ? `, ${r.recommended_duration} days` : ''}`;
+          });
+        }
+        if (result.packages && result.packages.length > 0) {
+          reply += `\n\nBookable packages within ${budgetText}:`;
+          result.packages.forEach(p => {
+            const place = p.destination_location && p.destination_location !== p.destination_name ? ` (${p.destination_location})` : '';
+            reply += `\n• ${p.name} — ${p.destination_name}${place}, ₹${p.price_per_person ? p.price_per_person.toLocaleString() : 'N/A'}/person${p.duration_days ? `, ${p.duration_days} days` : ''}`;
+          });
+        }
+        if (hasDestinations && results.length < 3) {
+          reply += `\n\nOnly ${results.length} destination${results.length !== 1 ? 's are' : ' is'} currently estimated at or under ${budgetText}. Try a slightly higher budget (for example ₹12,000) for more choices.`;
+        }
+        reply += `\n\nWant a day-by-day plan? Tell me the destination and days, for example "plan a 3-day trip to Gokarna within 10000".`;
       } else {
         reply = message || `I couldn't find destinations within your budget. Try a higher budget.`;
       }
@@ -1134,6 +1175,7 @@ async function processMessage(message, sessionId, userId) {
     suggestions: replyData.suggestions,
     data: {
       results: result.results || null,
+      packages: result.packages || null,
       destination: result.destination || null,
       summary: result.summary || null,
       itinerary: result.itinerary || null,
