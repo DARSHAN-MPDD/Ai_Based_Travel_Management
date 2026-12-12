@@ -314,14 +314,25 @@ body.tm-style-dark {
 body.tm-style-minimal {
   --bg: var(--ml-bg);
   --bg-alt: var(--ml-bg-alt);
+  --bg-soft: #F0F4F8;
   --text: var(--ml-text);
   --text-secondary: var(--ml-text-secondary);
   --text-muted: var(--ml-text-muted);
+  --text-light: #FFFFFF;
   --border: var(--ml-border);
+  --border-hover: #CBD5E1;
   --primary: var(--ml-primary);
+  --primary-hover: var(--tm-brand-navy-dark);
   --secondary: var(--ml-secondary);
+  --secondary-hover: var(--tm-brand-teal-dark);
   --accent: var(--ml-accent);
+  --accent-hover: var(--tm-brand-orange-dark);
+  --success: #16A34A;
+  --error: #DC2626;
+  --shadow-sm: 0 1px 2px rgba(16, 42, 67, 0.05);
   --shadow: var(--ml-shadow);
+  --shadow-md: 0 8px 20px rgba(16, 42, 67, 0.08);
+  --shadow-lg: 0 16px 32px rgba(16, 42, 67, 0.10);
   --radius: var(--tm-radius-lg);
 }
 

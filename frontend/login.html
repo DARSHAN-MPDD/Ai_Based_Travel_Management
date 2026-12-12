@@ -9,7 +9,7 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link href="/css/design-system.css" rel="stylesheet">
   <link href="/css/components.css" rel="stylesheet">
   <link href="/css/layout.css" rel="stylesheet">
@@ -74,7 +74,7 @@
       <p>Don't have an account? <a href="/register.html">Create Account</a></p>
     </div>
 
-    <div id="loginError" class="tm-toast tm-toast--error" style="display: none;"></div>
+    <div id="loginError" class="tm-toast tm-toast--error d-none" role="alert"></div>
   </div>
 </main>
 
@@ -121,6 +121,17 @@
     if (navToggle && navLinks) {
       navToggle.addEventListener('click', () => {
         navLinks.classList.toggle('open');
+      });
+    }
+
+    const pwToggle = document.querySelector('.tm-password-toggle');
+    const pwInput = document.getElementById('password');
+    const pwIcon = document.getElementById('passwordToggleIcon');
+    if (pwToggle && pwInput) {
+      pwToggle.addEventListener('click', () => {
+        const show = pwInput.type === 'password';
+        pwInput.type = show ? 'text' : 'password';
+        if (pwIcon) pwIcon.className = show ? 'fas fa-eye-slash' : 'fas fa-eye';
       });
     }
 
