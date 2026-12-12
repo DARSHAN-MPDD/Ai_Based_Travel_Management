@@ -1,5 +1,7 @@
 (function(){
-  var links=[{label:"Home",href:"/index.html"},{label:"Destinations",href:"/destinations.html"},{label:"Packages",href:"/packages.html"},{label:"AI Planner",href:"/ai-planner.html"},{label:"Budget Calculator",href:"/budget-calculator.html"},{label:"AI Assistant",href:"/chatbot.html"},{label:"Dashboard",href:"/dashboard.html"},{label:"Profile",href:"/profile.html"}];
+  var links=[{label:"Home",href:"/index.html"},{label:"Destinations",href:"/destinations.html"},{label:"Packages",href:"/packages.html"},{label:"AI Planner",href:"/ai-planner.html"},{label:"Budget Calculator",href:"/budget-calculator.html"},{label:"AI Assistant",href:"/chatbot.html"},{label:"Dashboard",href:"/dashboard.html"}];
+  var isLoggedIn=false;
+  try{ isLoggedIn=!!localStorage.getItem("token"); }catch(e){}
   var path=location.pathname.split("/").pop()||"index.html";
   var isHome=path===""||path==="index.html";
   var activeMap={"destination.html":"destinations.html","package-detail.html":"packages.html","state.html":"destinations.html"};
@@ -22,11 +24,17 @@
     a.className="tm-common-nav__link"+(l.href==="/"+active?" tm-common-nav__link--active":"");
     nav.appendChild(a);
   });
-  if(isHome){
+  if(isLoggedIn){
+    var profileLink=document.createElement("a");
+    profileLink.href="/profile.html";
+    profileLink.innerHTML='<i class="fas fa-user" style="margin-right:6px;"></i>Profile';
+    profileLink.className="tm-common-nav__link"+(active==="profile.html"?" tm-common-nav__link--active":"");
+    nav.appendChild(profileLink);
+  } else {
     ["Login","Register"].forEach(function(lbl){
       var a=document.createElement("a");
       a.href="/"+lbl.toLowerCase()+".html"; a.textContent=lbl;
-      a.className="tm-common-nav__link "+(lbl==="Register"?"tm-common-nav__link--cta":"tm-common-nav__link--ghost");
+      a.className="tm-common-nav__link "+(lbl==="Register"?"tm-common-nav__link--cta":"tm-common-nav__link--ghost")+(("/"+active)==="/"+lbl.toLowerCase()+".html"?" tm-common-nav__link--active":"");
       nav.appendChild(a);
     });
   }
