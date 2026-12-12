@@ -476,6 +476,8 @@ function displayBookingResult(booking, breakdown) {
 
   document.getElementById('bookingResult').style.display = 'block';
   document.getElementById('bookingForm').style.display = 'none';
+  const actionsBar = document.getElementById('stepActionsBar');
+  if (actionsBar) actionsBar.style.display = 'none';
   document.getElementById('errorAlert').classList.add('d-none');
 
   document.getElementById('bookingResult').scrollIntoView({ behavior: 'smooth' });
