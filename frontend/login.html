@@ -112,7 +112,7 @@
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     if (localStorage.getItem('token')) {
-      window.location.href = 'dashboard.html';
+      window.location.href = 'index.html';
       return;
     }
 
@@ -150,7 +150,7 @@
         const data = await Auth.login({ email, password });
         localStorage.setItem('token', data.data.token);
         localStorage.setItem('user', JSON.stringify(data.data.user));
-        window.location.href = 'dashboard.html';
+        window.location.href = 'index.html';
       } catch (error) {
         errorDiv.textContent = error.message;
         errorDiv.classList.remove('d-none');

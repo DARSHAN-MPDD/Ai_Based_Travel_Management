@@ -2,7 +2,7 @@
  * TravelMind AI - Preferences Page Styles (Clean Light Style)
  */
 
-.tm-style-clean .tm-preferences {
+.tm-style-clean.tm-preferences {
   min-height: 100vh;
 }
 
@@ -29,81 +29,21 @@
 
 .tm-style-clean .tm-preferences-main {
   padding: var(--tm-space-6);
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: var(--tm-space-6);
 }
 
-@media (max-width: 992px) {
-  .tm-style-clean .tm-preferences-main {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Sidebar */
-.tm-style-clean .tm-preferences-nav {
-  background: var(--bg-alt);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  padding: var(--tm-space-4);
-  box-shadow: var(--shadow-sm);
-  height: fit-content;
-  position: sticky;
-  top: 100px;
-}
-
-.tm-style-clean .tm-nav-section {
-  margin-bottom: var(--tm-space-4);
-}
-
-.tm-style-clean .tm-nav-section:last-child {
-  margin-bottom: 0;
-}
-
-.tm-style-clean .tm-nav-section-title {
-  font-size: var(--tm-text-xs);
-  font-weight: var(--tm-font-weight-semibold);
-  color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: var(--tm-space-2) var(--tm-space-3);
-  margin: 0 0 var(--tm-space-2);
-}
-
-.tm-style-clean .tm-nav-link {
-  display: flex;
-  align-items: center;
-  gap: var(--tm-space-3);
-  padding: var(--tm-space-3) var(--tm-space-4);
-  color: var(--text-secondary);
-  text-decoration: none;
-  border-radius: var(--radius);
-  font-size: var(--tm-text-sm);
-  font-weight: var(--tm-font-weight-medium);
-  transition: all var(--tm-transition-fast);
-}
-
-.tm-style-clean .tm-nav-link:hover {
-  background: var(--bg-soft);
-  color: var(--text);
-}
-
-.tm-style-clean .tm-nav-link.active {
-  background: var(--primary);
-  color: var(--text-light);
-}
-
-.tm-style-clean .tm-nav-link i {
-  width: 20px;
-  text-align: center;
-  font-size: 1.125rem;
+.tm-style-clean .tm-preferences-main > .container {
+  display: block;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0;
 }
 
 /* Content */
 .tm-style-clean .tm-preferences-content {
   background: var(--bg-alt);
   border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
 }
@@ -252,7 +192,7 @@
   right: 0;
   bottom: 0;
   background-color: var(--border);
-  border-radius: var(--radius-full);
+  border-radius: var(--tm-radius-full);
   transition: var(--tm-transition-fast);
 }
 
@@ -295,7 +235,7 @@
   padding: var(--tm-space-2) var(--tm-space-3);
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: var(--radius-full);
+  border-radius: var(--tm-radius-full);
   font-size: var(--tm-text-sm);
   color: var(--text);
   cursor: pointer;
@@ -399,13 +339,13 @@
   margin-top: var(--tm-space-2);
   height: 4px;
   background: var(--border);
-  border-radius: var(--radius-full);
+  border-radius: var(--tm-radius-full);
   overflow: hidden;
 }
 
 .tm-style-clean .tm-password-strength-bar {
   height: 100%;
-  border-radius: var(--radius-full);
+  border-radius: var(--tm-radius-full);
   transition: all var(--tm-transition-fast);
 }
 
@@ -435,6 +375,39 @@
   margin-top: var(--tm-space-1);
 }
 
+.tm-style-clean .tm-form-hint {
+  font-size: var(--tm-text-xs);
+  color: var(--text-secondary);
+  margin-top: var(--tm-space-1);
+}
+
+/* Danger zone */
+.tm-style-clean .tm-danger-zone {
+  border: 1px solid var(--error);
+  background: var(--error-soft);
+  border-radius: var(--radius-lg);
+  padding: var(--tm-space-5);
+}
+
+.tm-style-clean .tm-danger-title {
+  font-size: var(--tm-text-base);
+  font-weight: var(--tm-font-weight-bold);
+  color: var(--error-text);
+  margin: 0 0 var(--tm-space-2);
+}
+
+.tm-style-clean .tm-danger-description {
+  font-size: var(--tm-text-sm);
+  color: var(--text-secondary);
+  margin: 0 0 var(--tm-space-4);
+}
+
+.tm-style-clean .tm-danger-actions {
+  display: flex;
+  gap: var(--tm-space-3);
+  flex-wrap: wrap;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .tm-style-clean .tm-preferences-header {
@@ -443,11 +416,6 @@
 
   .tm-style-clean .tm-preferences-main {
     padding: var(--tm-space-4);
-  }
-
-  .tm-style-clean .tm-preferences-nav {
-    position: static;
-    margin-bottom: var(--tm-space-4);
   }
 
   .tm-style-clean .tm-preferences-panel {

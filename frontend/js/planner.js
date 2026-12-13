@@ -48,9 +48,27 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 async function loadDestinations() {
   try {
-    const response = await Auth.apiRequest('/destinations?limit=50');
-    const destinations = response.data || [];
-    
+    // The API caps each page at 50 destinations, so page through every
+    // result and list ALL destinations in the dropdown (not just page 1).
+    const pageSize = 50;
+    let page = 1;
+    let totalPages = 1;
+    const destinations = [];
+    const seen = new Set();
+
+    do {
+      const response = await Auth.apiRequest(`/destinations?limit=${pageSize}&page=${page}`);
+      const batch = response.data || [];
+      batch.forEach(dest => {
+        if (dest && dest.id && !seen.has(dest.id)) {
+          seen.add(dest.id);
+          destinations.push(dest);
+        }
+      });
+      totalPages = response.pagination?.totalPages || 1;
+      page++;
+    } while (page <= totalPages);
+
     const select = document.getElementById('destination_id_main');
     if (!select) return;
     
@@ -108,9 +126,8 @@ function getFormData() {
     budget: parseFloat(document.getElementById('budget_main')?.value) || 20000,
     travelers: parseInt(document.getElementById('travelers_main')?.value) || 1,
     interests: [],
-    travel_type: document.getElementById('travel_type_main')?.value || null,
     pace: document.getElementById('pace_main')?.value || 'balanced',
-    start_date: document.getElementById('start_date_main')?.value || null
+    start_date: document.getElementById('start_date_main')?.value || undefined
   };
 }
 
@@ -125,7 +142,6 @@ async function generateItinerary() {
   const errorContainer = document.getElementById('errorContainer');
   const resultContainer = document.getElementById('itineraryResult');
   const emptyState = document.getElementById('emptyState');
-  const mainFormSection = document.getElementById('mainFormSection');
 
   const payload = getFormData();
 
@@ -138,7 +154,6 @@ async function generateItinerary() {
   generateBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Generating...';
   loadingContainer.style.display = 'flex';
   emptyState.style.display = 'none';
-  mainFormSection.style.display = 'none';
   resultContainer.style.display = 'none';
   hideError();
 
@@ -157,18 +172,15 @@ async function generateItinerary() {
       displayItinerary(response.data, payload);
       resultContainer.style.display = 'block';
       emptyState.style.display = 'none';
-      mainFormSection.style.display = 'none';
       updateActionButtons(true);
       resultContainer.scrollIntoView({ behavior: 'smooth' });
     } else {
       emptyState.style.display = 'flex';
-      mainFormSection.style.display = 'block';
       showError(response && response.message ? response.message : 'Failed to generate itinerary');
     }
   } catch (error) {
     loadingContainer.style.display = 'none';
     emptyState.style.display = 'flex';
-    mainFormSection.style.display = 'block';
     generateBtn.disabled = false;
     generateBtn.innerHTML = '<i class="fas fa-magic me-2"></i><span>Generate Itinerary</span><i class="fas fa-sparkles tm-btn-sparkle"></i>';
     showError((error && error.message) ? error.message : 'Failed to generate itinerary. Please try again.');
@@ -185,7 +197,6 @@ function resetForm() {
   
   document.getElementById('itineraryResult').style.display = 'none';
   document.getElementById('emptyState').style.display = 'flex';
-  document.getElementById('mainFormSection').style.display = 'block';
   document.getElementById('loadingContainer').style.display = 'none';
   document.getElementById('errorContainer').classList.add('d-none');
   hideError();
@@ -193,9 +204,9 @@ function resetForm() {
 }
 
 function displayItinerary(data, payload) {
-  document.getElementById('summaryDestination').textContent = data.destination.name;
+  document.getElementById('summaryDestination').textContent = data.destination?.name || 'Selected destination';
   document.getElementById('summaryDuration').textContent = `${data.duration} days`;
-  document.getElementById('summaryTravelers').textContent = data.number_of_travelers;
+  document.getElementById('summaryTravelers').textContent = data.number_of_travelers ?? data.travelers ?? payload.travelers ?? '';
   document.getElementById('summaryBudget').textContent = formatCurrency(data.budget);
 
   const budgetStatusContainer = document.getElementById('budgetStatusContainer');
@@ -276,7 +287,7 @@ function displayItinerary(data, payload) {
       <i class="fas fa-info-circle me-2" style="color: var(--cl-info);"></i>Budget Assumptions
     </h5>
     <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--tm-space-2);">
-      ${data.assumptions.map(a => `
+      ${(data.assumptions || []).map(a => `
         <li style="font-size: var(--tm-text-sm); color: var(--cl-text-secondary); display: flex; align-items: center; gap: var(--tm-space-2);">
           <i class="fas fa-check-circle" style="color: var(--cl-success); font-size: var(--tm-text-xs);"></i>
           ${a}
@@ -313,7 +324,7 @@ function displayItinerary(data, payload) {
   daysContainer.innerHTML = data.days.map((day, index) => `
     <div class="day-card" style="animation-delay: ${index * 0.08}s;">
       <div class="day-header">
-        <h6 class="mb-1"><i class="fas fa-calendar-day me-1"></i>${day.day_title}</h6>
+        <h6 class="mb-1"><i class="fas fa-calendar-day me-1"></i>${day.day_title || `Day ${day.day_number}`}</h6>
         <span class="day-number-badge">Day ${day.day_number}</span>
       </div>
       <div class="day-activities">
@@ -332,7 +343,7 @@ function displayItinerary(data, payload) {
       </div>
       ${day.notes ? `<div class="day-notes"><i class="fas fa-lightbulb me-1 text-warning"></i>${day.notes}</div>` : ''}
       <div class="day-cost">
-        <i class="fas fa-rupee-sign me-1"></i>Estimated Cost: ${formatCurrency(day.estimated_cost)}
+        <i class="fas fa-rupee-sign me-1"></i>Estimated Cost: ${formatCurrency(day.estimated_cost || 0)}
       </div>
       ${day.cost_breakdown ? `
       <div class="day-cost-breakdown">
@@ -388,6 +399,7 @@ async function loadRecentItineraries() {
   try {
     const response = await Auth.apiRequest('/itinerary?limit=5');
     const container = document.getElementById('recentItineraries');
+    if (!container) return;
     
     if (!response.data || response.data.length === 0) {
       container.innerHTML = `
@@ -422,11 +434,14 @@ async function loadRecentItineraries() {
     }).join('');
   } catch (error) {
     console.error('Failed to load recent itineraries:', error);
-    document.getElementById('recentItineraries').innerHTML = `
-      <div class="text-center py-3">
-        <p class="text-muted small mb-0">Unable to load recent itineraries</p>
-      </div>
-    `;
+    const container = document.getElementById('recentItineraries');
+    if (container) {
+      container.innerHTML = `
+        <div class="text-center py-3">
+          <p class="text-muted small mb-0">Unable to load recent itineraries</p>
+        </div>
+      `;
+    }
   }
 }
 

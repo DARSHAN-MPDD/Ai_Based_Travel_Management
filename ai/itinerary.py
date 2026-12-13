@@ -5,6 +5,7 @@ Uses destination attributes and user preferences to generate personalized travel
 """
 
 import json
+import re
 import sys
 import os
 from typing import Dict, List, Any, Optional
@@ -112,6 +113,71 @@ def get_activities_for_interest(interest: str, time_of_day: str) -> List[str]:
     return templates.get(time_of_day, DEFAULT_ACTIVITIES.get(time_of_day, ['Enjoy your free time']))
 
 
+DEST_SCORE_COLUMNS = {
+    'nature': 'nature_score',
+    'adventure': 'adventure_score',
+    'beach': 'beach_score',
+    'history': 'history_score',
+    'culture': 'culture_score',
+    'food': 'food_score',
+    'photography': 'photography_score',
+    'shopping': 'shopping_score',
+}
+
+
+def get_destination_activities(destination: Dict) -> List[str]:
+    """Return the destination's own activity list, if it has one."""
+    acts = destination.get('activities')
+    if not acts:
+        return []
+    if isinstance(acts, str):
+        try:
+            acts = json.loads(acts)
+        except (ValueError, TypeError):
+            return []
+    if not isinstance(acts, list):
+        return []
+    result = []
+    for item in acts:
+        if isinstance(item, str) and item.strip():
+            result.append(item.strip())
+        elif isinstance(item, dict):
+            name = item.get('name') or item.get('title') or item.get('activity')
+            if name:
+                result.append(str(name).strip())
+    return result
+
+
+def rank_interests(interests: List[str], destination: Dict) -> List[str]:
+    """Rank interests by the destination's own scores when available, else by
+    category scores. Ties break alphabetically so selection is deterministic."""
+    cat = destination.get('category', 'default')
+    cat_scores = DESTINATION_INTEREST_SCORES.get(cat, DESTINATION_INTEREST_SCORES['default'])
+
+    def score(interest: str) -> float:
+        column = DEST_SCORE_COLUMNS.get(interest)
+        value = destination.get(column) if column else None
+        if value:
+            try:
+                return float(value)
+            except (TypeError, ValueError):
+                pass
+        return cat_scores.get(interest, 50)
+
+    return sorted(set(interests), key=lambda i: (-score(i), i))
+
+
+def rotate(pool: List[str], start: int, count: int) -> List[str]:
+    """Take `count` items from pool starting at `start`, wrapping around."""
+    if not pool or count <= 0:
+        return []
+    start = start % len(pool)
+    picked = []
+    for offset in range(count):
+        picked.append(pool[(start + offset) % len(pool)])
+    return picked
+
+
 def select_activities(
     interests: List[str],
     travel_type: Optional[str],
@@ -139,43 +205,80 @@ def select_activities(
             primary_interests = ['adventure']
         elif cat == 'Backwaters':
             primary_interests = ['nature', 'culture']
+        elif cat == 'City':
+            primary_interests = ['culture', 'history', 'food', 'shopping']
+        elif cat == 'Spiritual':
+            primary_interests = ['culture', 'history']
         else:
             primary_interests = ['nature', 'culture']
-    
+
     all_relevant = list(set(primary_interests + ([travel_type] if travel_type else [])))
     all_relevant = [i for i in all_relevant if i in VALID_INTERESTS or i in VALID_TRAVEL_TYPES]
-    
-    dest_scores = DESTINATION_INTEREST_SCORES.get(destination.get('category', 'default'), DESTINATION_INTEREST_SCORES['default'])
-    
-    for slot in time_slots:
+    ranked_interests = rank_interests(all_relevant, destination)
+
+    dest_activities = get_destination_activities(destination)
+    dest_per_slot = 0
+    if dest_activities:
+        dest_per_slot = min(len(dest_activities), max(1, max_per_slot - 1))
+
+    for slot_index, slot in enumerate(time_slots):
         activities = []
         used = set()
-        
-        scored_interests = sorted(all_relevant, key=lambda i: dest_scores.get(i, 50), reverse=True)
-        
-        for interest in scored_interests:
+
+        def add(activity: str) -> None:
+            norm = activity.lower()
+            if norm not in used and len(activities) < max_per_slot:
+                activities.append(activity)
+                used.add(norm)
+
+        # 1) Destination-specific activities first, rotated so each day and
+        #    slot surfaces a different sight/experience.
+        if dest_per_slot:
+            start = (day_number - 1) * max_per_slot + slot_index * dest_per_slot
+            for activity in rotate(dest_activities, start, dest_per_slot):
+                add(activity)
+
+        # 2) Template activities from every relevant interest, interleaved
+        #    round-robin and rotated by day so days never repeat verbatim.
+        #    The leading interest also rotates by day/slot, so every relevant
+        #    interest gets featured across the trip (not just the top one).
+        ordered_interests = ranked_interests
+        if ranked_interests:
+            lead = ((day_number - 1) + slot_index) % len(ranked_interests)
+            ordered_interests = ranked_interests[lead:] + ranked_interests[:lead]
+
+        rotated_pools = []
+        for interest in ordered_interests:
             pool = get_activities_for_interest(interest, slot)
-            for activity in pool:
-                norm = activity.lower()
-                if norm not in used and len(activities) < max_per_slot:
-                    activities.append(activity)
-                    used.add(norm)
-        
-        if not activities:
-            activities = DEFAULT_ACTIVITIES[slot][:max_per_slot]
-        
+            rotated_pools.append(rotate(pool, day_number - 1, len(pool)))
+
+        depth = max((len(p) for p in rotated_pools), default=0)
+        for level in range(depth):
+            for pool in rotated_pools:
+                if level < len(pool):
+                    add(pool[level])
+            if len(activities) >= max_per_slot:
+                break
+
+        # 3) Generic fallbacks, also rotated.
+        if len(activities) < max_per_slot:
+            default_pool = rotate(DEFAULT_ACTIVITIES[slot], day_number - 1, len(DEFAULT_ACTIVITIES[slot]))
+            for activity in default_pool:
+                add(activity)
+
         selected[slot] = activities[:max_per_slot]
     
     return selected
 
 
 def generate_day_title(day_number: int, duration: int, destination: Dict, travel_type: Optional[str]) -> str:
+    name = destination.get('name') or 'Destination'
     if day_number == 1:
-        return 'Arrival and Exploration'
+        return f'Arrival in {name}'
     if day_number == duration:
-        return 'Departure and Farewell'
-    
-    type_labels = {
+        return f'Departure from {name}'
+
+    type_titles = {
         'nature': 'Nature Discovery',
         'adventure': 'Adventure Day',
         'beach': 'Beach Bliss',
@@ -187,8 +290,27 @@ def generate_day_title(day_number: int, duration: int, destination: Dict, travel
         'relaxation': 'Relaxation Day',
         'wildlife': 'Wildlife Safari'
     }
-    
-    return type_labels.get(travel_type, f'Day {day_number} Exploration')
+    if travel_type in type_titles:
+        day_titles = [type_titles[travel_type]]
+    else:
+        cat_titles = {
+            'City': ['Culture and Local Life', 'Heritage and Food Trail', 'Markets and Hidden Gems'],
+            'Beach': ['Beach Time and Local Flavours', 'Coastal Walks and Sunset Spots'],
+            'Hill Station': ['Mountain Views and Valley Trails', 'Fresh Air and Scenic Stops'],
+            'Heritage': ['Heritage Walks and Old Stories', 'Temples, Palaces and Traditions'],
+            'Adventure': ['Thrills and Outdoor Highlights', 'Adventure Park and Beyond'],
+            'Backwaters': ['Backwater Cruises and Village Life', 'Houseboats and Riverside Calm'],
+            'Wildlife': ['Safari Drives and Wild Trails', 'Forest Tracks and Birdlife'],
+            'Desert': ['Dunes and Desert Culture', 'Forts, Crafts and Sunsets'],
+            'Spiritual': ['Temples and Sacred Spaces', 'Quiet Reflection and Charity'],
+        }
+        day_titles = cat_titles.get(destination.get('category', ''), [
+            f'Exploring {name} Highlights',
+            f'Local Experiences in {name}',
+            f'Hidden Gems of {name}'
+        ])
+
+    return day_titles[(day_number - 2) % len(day_titles)]
 
 
 def generate_notes(day_number: int, duration: int, destination: Dict, activities: Dict) -> str:
@@ -212,15 +334,17 @@ def generate_notes(day_number: int, duration: int, destination: Dict, activities
         notes.append('Respect local beach regulations')
     
     all_acts = ' '.join(activities.get('morning', []) + activities.get('afternoon', []) + activities.get('evening', [])).lower()
-    if any(kw in all_acts for kw in ['trek', 'hike', 'climb']):
+    if re.search(r'\b(trek\w*|hik\w*|climb\w*)\b', all_acts):
         notes.append('Wear comfortable trekking shoes')
         notes.append('Carry water and snacks for outdoor activities')
-    
-    if any(kw in all_acts for kw in ['water', 'swim', 'raft', 'kayak', 'snorkel', 'dive', 'boat']):
+
+    # Whole-word match so unrelated words like "waterfall" don't trigger
+    # swimwear advice on city/cultural trips.
+    if re.search(r'\b(swim\w*|snorkel\w*|kayak\w*|rafting|scuba|jet\s+ski\w*|boating|surf\w*|diving)\b', all_acts):
         notes.append('Bring swimwear and towel for water activities')
         notes.append('Follow safety instructions from guides')
-    
-    if 'photography' in str(activities).lower() or any(kw in all_acts for kw in ['photo', 'shoot']):
+
+    if re.search(r'\b(photo\w*|shoot\w*)\b', all_acts):
         notes.append('Carry extra batteries and memory cards')
         notes.append('Golden hour (sunrise/sunset) offers best lighting')
     

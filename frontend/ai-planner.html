@@ -59,7 +59,7 @@
             <i class="fas fa-route"></i>
           </div>
           <h3>Ready to Plan Your Perfect Trip?</h3>
-          <p>Fill in your travel preferences on the left and click <strong>Generate Itinerary</strong> to get a personalized day-by-day plan with smart budget analysis.</p>
+          <p>Fill in your travel preferences below and click <strong>Generate Itinerary</strong> to get a personalized day-by-day plan with smart budget analysis.</p>
           <div class="tm-empty-features">
             <div class="tm-empty-feature">
               <i class="fas fa-brain"></i>
@@ -78,135 +78,9 @@
               <span>Local Recommendations</span>
             </div>
           </div>
-          <button type="button" class="tm-btn tm-btn--primary tm-btn--lg" onclick="document.getElementById('destination_id_main').focus()">
+          <button type="button" class="tm-btn tm-btn--primary tm-btn--lg" onclick="document.getElementById('mainFormSection').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){document.getElementById('destination_id_main').focus()},450)">
             <i class="fas fa-magic me-2"></i>Start Planning Your Trip
           </button>
-        </div>
-
-        <!-- Form in Main Content Area -->
-        <div class="tm-main-form-section" id="mainFormSection">
-          <div class="tm-main-form-header">
-            <h3>Plan Your Trip</h3>
-            <p>Fill in your travel details below to generate a personalized itinerary</p>
-          </div>
-          <form id="plannerFormMain" novalidate>
-            <fieldset class="tm-form-section">
-              <legend class="tm-form-section-title">
-                <span class="tm-section-icon"><i class="fas fa-map-marker-alt"></i></span>
-                Destination & Dates
-              </legend>
-              
-              <div class="tm-form-group">
-                <label class="tm-form-label" for="destination_id_main">Destination <span class="text-danger">*</span></label>
-                <div class="tm-select-wrapper">
-                  <select class="tm-form-control tm-select" id="destination_id_main" required>
-                    <option value="" disabled selected>Select a destination</option>
-                  </select>
-                  <i class="fas fa-chevron-down tm-select-icon"></i>
-                </div>
-              </div>
-              
-              <div class="tm-form-row tm-date-row">
-                <div class="tm-form-group">
-                  <label class="tm-form-label" for="start_date_main">Start Date</label>
-                  <div class="tm-input-wrapper">
-                    <i class="fas fa-calendar tm-input-icon"></i>
-                    <input type="date" class="tm-form-control" id="start_date_main" min="">
-                  </div>
-                </div>
-                <div class="tm-form-group">
-                  <label class="tm-form-label" for="end_date_main">End Date</label>
-                  <div class="tm-input-wrapper">
-                    <i class="fas fa-calendar tm-input-icon"></i>
-                    <input type="date" class="tm-form-control" id="end_date_main" min="">
-                  </div>
-                </div>
-              </div>
-            </fieldset>
-
-            <fieldset class="tm-form-section">
-              <legend class="tm-form-section-title">
-                <span class="tm-section-icon"><i class="fas fa-suitcase"></i></span>
-                Trip Details
-              </legend>
-              
-              <div class="tm-form-row tm-form-row--3">
-                <div class="tm-form-group">
-                  <label class="tm-form-label" for="duration_main">Duration (days) <span class="text-danger">*</span></label>
-                  <div class="tm-input-wrapper">
-                    <i class="fas fa-clock tm-input-icon"></i>
-                    <input type="number" class="tm-form-control" id="duration_main" min="1" max="30" value="3" required>
-                  </div>
-                </div>
-                <div class="tm-form-group">
-                  <label class="tm-form-label" for="budget_main">Total Budget (₹) <span class="text-danger">*</span></label>
-                  <div class="tm-input-wrapper">
-                    <i class="fas fa-rupee-sign tm-input-icon"></i>
-                    <input type="number" class="tm-form-control" id="budget_main" min="1000" step="1000" value="20000" required>
-                  </div>
-                </div>
-                <div class="tm-form-group">
-                  <label class="tm-form-label" for="travelers_main">Travelers <span class="text-danger">*</span></label>
-                  <div class="tm-input-wrapper">
-                    <i class="fas fa-users tm-input-icon"></i>
-                    <input type="number" class="tm-form-control" id="travelers_main" min="1" max="20" value="1" required>
-                  </div>
-                </div>
-              </div>
-            </fieldset>
-
-            <fieldset class="tm-form-section">
-              <legend class="tm-form-section-title">
-                <span class="tm-section-icon"><i class="fas fa-sliders-h"></i></span>
-                Preferences
-              </legend>
-              
-              <div class="tm-form-group">
-                <label class="tm-form-label" for="travel_type_main">Travel Type</label>
-                <div class="tm-select-wrapper">
-                  <select class="tm-form-control tm-select" id="travel_type_main">
-                    <option value="">Auto-detect from destination</option>
-                    <option value="nature">Nature & Landscapes</option>
-                    <option value="adventure">Adventure & Thrills</option>
-                    <option value="beach">Beach & Islands</option>
-                    <option value="heritage">Heritage & History</option>
-                    <option value="culture">Culture & Arts</option>
-                    <option value="spiritual">Spiritual & Wellness</option>
-                    <option value="wildlife">Wildlife & Safari</option>
-                    <option value="relaxation">Relaxation & Leisure</option>
-                    <option value="family">Family Friendly</option>
-                    <option value="honeymoon">Romantic Getaway</option>
-                    <option value="budget">Budget Travel</option>
-                    <option value="luxury">Luxury Experience</option>
-                  </select>
-                  <i class="fas fa-chevron-down tm-select-icon"></i>
-                </div>
-              </div>
-              
-              <div class="tm-form-group">
-                <label class="tm-form-label" for="pace_main">Travel Pace</label>
-                <div class="tm-select-wrapper">
-                  <select class="tm-form-control tm-select" id="pace_main">
-                    <option value="relaxed">Relaxed - Light schedule, more free time (1 activity per slot)</option>
-                    <option value="balanced" selected>Balanced - Moderate schedule (2 activities per slot)</option>
-                    <option value="packed">Packed - Full schedule, maximize experiences (3 activities per slot)</option>
-                  </select>
-                  <i class="fas fa-chevron-down tm-select-icon"></i>
-                </div>
-              </div>
-            </fieldset>
-
-            <div class="tm-form-actions">
-              <button type="button" class="tm-btn tm-btn--outline tm-btn--lg" id="resetBtnMain">
-                <i class="fas fa-rotate-left me-2"></i>Reset Form
-              </button>
-              <button type="submit" class="tm-btn tm-btn--primary tm-btn--lg tm-btn-generate">
-                <i class="fas fa-magic me-2"></i>
-                <span>Generate Itinerary</span>
-                <i class="fas fa-sparkles tm-btn-sparkle"></i>
-              </button>
-            </div>
-          </form>
         </div>
 
         <!-- Itinerary Result -->
@@ -256,6 +130,8 @@
             </div>
           </section>
 
+
+
           <!-- Itinerary Days -->
           <div id="itineraryDays"></div>
         </div>
@@ -279,6 +155,111 @@
         </div>
       </div>
     </section>
+
+    <!-- Form in Main Content Area -->
+    <section class="tm-main-form-section tm-planner-form-card" id="mainFormSection">
+      <div class="tm-main-form-header">
+        <h3>Plan Your Trip</h3>
+        <p>Fill in your travel details below to generate a personalized itinerary</p>
+      </div>
+      <form id="plannerFormMain" novalidate>
+        <fieldset class="tm-form-section">
+          <legend class="tm-form-section-title">
+            <span class="tm-section-icon"><i class="fas fa-map-marker-alt"></i></span>
+            Destination & Dates
+          </legend>
+          
+          <div class="tm-form-group">
+            <label class="tm-form-label" for="destination_id_main">Destination <span class="text-danger">*</span></label>
+            <div class="tm-select-wrapper">
+              <select class="tm-form-control tm-select" id="destination_id_main" required>
+                <option value="" disabled selected>Select a destination</option>
+              </select>
+              <i class="fas fa-chevron-down tm-select-icon"></i>
+            </div>
+          </div>
+          
+          <div class="tm-form-row tm-date-row">
+            <div class="tm-form-group">
+              <label class="tm-form-label" for="start_date_main">Start Date</label>
+              <div class="tm-input-wrapper">
+                <i class="fas fa-calendar tm-input-icon"></i>
+                <input type="date" class="tm-form-control" id="start_date_main" min="">
+              </div>
+            </div>
+            <div class="tm-form-group">
+              <label class="tm-form-label" for="end_date_main">End Date</label>
+              <div class="tm-input-wrapper">
+                <i class="fas fa-calendar tm-input-icon"></i>
+                <input type="date" class="tm-form-control" id="end_date_main" min="">
+              </div>
+            </div>
+          </div>
+        </fieldset>
+    
+        <fieldset class="tm-form-section">
+          <legend class="tm-form-section-title">
+            <span class="tm-section-icon"><i class="fas fa-suitcase"></i></span>
+            Trip Details
+          </legend>
+          
+          <div class="tm-form-row tm-form-row--3">
+            <div class="tm-form-group">
+              <label class="tm-form-label" for="duration_main">Duration (days) <span class="text-danger">*</span></label>
+              <div class="tm-input-wrapper">
+                <i class="fas fa-clock tm-input-icon"></i>
+                <input type="number" class="tm-form-control" id="duration_main" min="1" max="30" value="3" required>
+              </div>
+            </div>
+            <div class="tm-form-group">
+              <label class="tm-form-label" for="budget_main">Total Budget (₹) <span class="text-danger">*</span></label>
+              <div class="tm-input-wrapper">
+                <i class="fas fa-rupee-sign tm-input-icon"></i>
+                <input type="number" class="tm-form-control" id="budget_main" min="1000" step="1000" value="20000" required>
+              </div>
+            </div>
+            <div class="tm-form-group">
+              <label class="tm-form-label" for="travelers_main">Travelers <span class="text-danger">*</span></label>
+              <div class="tm-input-wrapper">
+                <i class="fas fa-users tm-input-icon"></i>
+                <input type="number" class="tm-form-control" id="travelers_main" min="1" max="20" value="1" required>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+    
+        <fieldset class="tm-form-section">
+          <legend class="tm-form-section-title">
+            <span class="tm-section-icon"><i class="fas fa-sliders-h"></i></span>
+            Preferences
+          </legend>
+          
+          <div class="tm-form-group">
+            <label class="tm-form-label" for="pace_main">Travel Pace</label>
+            <div class="tm-select-wrapper">
+              <select class="tm-form-control tm-select" id="pace_main">
+                <option value="relaxed">Relaxed - Light schedule, more free time (1 activity per slot)</option>
+                <option value="balanced" selected>Balanced - Moderate schedule (2 activities per slot)</option>
+                <option value="packed">Packed - Full schedule, maximize experiences (3 activities per slot)</option>
+              </select>
+              <i class="fas fa-chevron-down tm-select-icon"></i>
+            </div>
+          </div>
+        </fieldset>
+    
+        <div class="tm-form-actions">
+          <button type="button" class="tm-btn tm-btn--outline tm-btn--lg" id="resetBtnMain">
+            <i class="fas fa-rotate-left me-2"></i>Reset Form
+          </button>
+          <button type="submit" class="tm-btn tm-btn--primary tm-btn--lg tm-btn-generate">
+            <i class="fas fa-magic me-2"></i>
+            <span>Generate Itinerary</span>
+            <i class="fas fa-sparkles tm-btn-sparkle"></i>
+          </button>
+        </div>
+      </form>
+    </section>
+
   </div>
 </main>
 

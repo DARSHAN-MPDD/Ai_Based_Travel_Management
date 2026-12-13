@@ -395,6 +395,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('avatarInput')?.addEventListener('change', handleAvatarChange);
   document.getElementById('removeAvatarBtn')?.addEventListener('click', removeAvatar);
   document.getElementById('downloadDataBtn')?.addEventListener('click', downloadMyData);
+  document.getElementById('logoutBtn')?.addEventListener('click', () => Auth.logout());
   document.getElementById('deleteAccountBtn')?.addEventListener('click', deleteAccount);
   document.getElementById('enable2FABtn')?.addEventListener('click', () => {
     showAlert('error', 'Two-factor authentication is not available yet. Keep your password strong and private.');

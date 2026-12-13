@@ -70,6 +70,66 @@ function getActivitiesForInterest(interest, timeOfDay) {
   return DEFAULT_ACTIVITIES[timeOfDay] || ['Enjoy your free time'];
 }
 
+const DEST_SCORE_COLUMNS = {
+  nature: 'nature_score',
+  adventure: 'adventure_score',
+  beach: 'beach_score',
+  history: 'history_score',
+  culture: 'culture_score',
+  food: 'food_score',
+  photography: 'photography_score',
+  shopping: 'shopping_score'
+};
+
+function getDestinationActivities(destination) {
+  let acts = destination.activities;
+  if (!acts) return [];
+  if (typeof acts === 'string') {
+    try {
+      acts = JSON.parse(acts);
+    } catch {
+      return [];
+    }
+  }
+  if (!Array.isArray(acts)) return [];
+  const result = [];
+  for (const item of acts) {
+    if (typeof item === 'string' && item.trim()) {
+      result.push(item.trim());
+    } else if (item && typeof item === 'object') {
+      const name = item.name || item.title || item.activity;
+      if (name) result.push(String(name).trim());
+    }
+  }
+  return result;
+}
+
+function rankInterests(interests, destination, categoryScores) {
+  const scoreOf = (interest) => {
+    const column = DEST_SCORE_COLUMNS[interest];
+    const value = column ? destination[column] : null;
+    if (value) {
+      const num = Number(value);
+      if (!Number.isNaN(num)) return num;
+    }
+    return categoryScores[interest] ?? 50;
+  };
+  return [...new Set(interests)].sort((a, b) => {
+    const diff = scoreOf(b) - scoreOf(a);
+    return diff !== 0 ? diff : a.localeCompare(b);
+  });
+}
+
+function rotateArray(pool, start, count) {
+  if (!pool || pool.length === 0 || count <= 0) return [];
+  const s = ((start % pool.length) + pool.length) % pool.length;
+  const picked = [];
+  for (let i = 0; i < count; i++) {
+    picked.push(pool[(s + i) % pool.length]);
+  }
+  return picked;
+}
+
 function selectActivities(interests, travelType, destination, duration, dayNumber, pace = 'balanced') {
   const timeSlots = ['morning', 'afternoon', 'evening'];
   const selected = {};
@@ -77,12 +137,14 @@ function selectActivities(interests, travelType, destination, duration, dayNumbe
   const paceCfg = PACE_CONFIG[pace] || PACE_CONFIG.balanced;
   const maxPerSlot = paceCfg.activities_per_slot;
   
-  const primaryInterests = interests.length > 0 ? interests : 
+  const primaryInterests = interests.length > 0 ? interests :
     (destination.category === 'Hill Station' ? ['nature', 'adventure'] :
      destination.category === 'Beach' ? ['beach', 'relaxation'] :
      destination.category === 'Heritage' ? ['history', 'culture'] :
      destination.category === 'Adventure' ? ['adventure'] :
      destination.category === 'Backwaters' ? ['nature', 'culture'] :
+     destination.category === 'City' ? ['culture', 'history', 'food', 'shopping'] :
+     destination.category === 'Spiritual' ? ['culture', 'history'] :
      ['nature', 'culture']);
 
   const allRelevantInterests = [...new Set([...primaryInterests, ...(travelType ? [travelType] : [])])]
@@ -99,30 +161,56 @@ function selectActivities(interests, travelType, destination, duration, dayNumbe
     'Spiritual': {'nature': 50, 'adventure': 20, 'beach': 10, 'history': 70, 'culture': 90, 'food': 60, 'photography': 65, 'shopping': 55},
     'default': {'nature': 50, 'adventure': 50, 'beach': 50, 'history': 50, 'culture': 50, 'food': 50, 'photography': 50, 'shopping': 50}
   };
-  
-  const destScores = DESTINATION_INTEREST_SCORES[destination.category] || DESTINATION_INTEREST_SCORES.default;
 
-  timeSlots.forEach(slot => {
+  const destScores = DESTINATION_INTEREST_SCORES[destination.category] || DESTINATION_INTEREST_SCORES.default;
+  const rankedInterests = rankInterests(allRelevantInterests, destination, destScores);
+
+  const destActivities = getDestinationActivities(destination);
+  const destPerSlot = destActivities.length
+    ? Math.min(destActivities.length, Math.max(1, maxPerSlot - 1))
+    : 0;
+
+  timeSlots.forEach((slot, slotIndex) => {
     const activities = [];
     const usedActivities = new Set();
-    
-    const scoredInterests = [...allRelevantInterests].sort((a, b) => 
-      (destScores[b] || 50) - (destScores[a] || 50)
-    );
-    
-    scoredInterests.forEach(interest => {
-      const pool = getActivitiesForInterest(interest, slot);
-      pool.forEach(activity => {
-        const normalized = activity.toLowerCase();
-        if (!usedActivities.has(normalized) && activities.length < maxPerSlot) {
-          activities.push(activity);
-          usedActivities.add(normalized);
-        }
-      });
-    });
 
-    if (activities.length === 0) {
-      activities.push(...DEFAULT_ACTIVITIES[slot].slice(0, maxPerSlot));
+    const add = (activity) => {
+      const normalized = activity.toLowerCase();
+      if (!usedActivities.has(normalized) && activities.length < maxPerSlot) {
+        activities.push(activity);
+        usedActivities.add(normalized);
+      }
+    };
+
+    // 1) Destination-specific activities first, rotated by day/slot.
+    if (destPerSlot) {
+      const start = (dayNumber - 1) * maxPerSlot + slotIndex * destPerSlot;
+      rotateArray(destActivities, start, destPerSlot).forEach(add);
+    }
+
+    // 2) Interleaved template activities, rotated by day; leading interest
+    //    rotates by day/slot so every relevant interest gets featured.
+    let orderedInterests = rankedInterests;
+    if (rankedInterests.length) {
+      const lead = ((dayNumber - 1) + slotIndex) % rankedInterests.length;
+      orderedInterests = [...rankedInterests.slice(lead), ...rankedInterests.slice(0, lead)];
+    }
+
+    const rotatedPools = orderedInterests.map(interest =>
+      rotateArray(getActivitiesForInterest(interest, slot), dayNumber - 1, getActivitiesForInterest(interest, slot).length)
+    );
+
+    const depth = rotatedPools.reduce((max, p) => Math.max(max, p.length), 0);
+    for (let level = 0; level < depth && activities.length < maxPerSlot; level++) {
+      rotatedPools.forEach(pool => {
+        if (level < pool.length) add(pool[level]);
+      });
+    }
+
+    // 3) Generic fallbacks, also rotated.
+    if (activities.length < maxPerSlot) {
+      rotateArray(DEFAULT_ACTIVITIES[slot] || [], dayNumber - 1, (DEFAULT_ACTIVITIES[slot] || []).length)
+        .forEach(add);
     }
 
     selected[slot] = activities.slice(0, maxPerSlot);
@@ -132,10 +220,11 @@ function selectActivities(interests, travelType, destination, duration, dayNumbe
 }
 
 function generateDayTitle(dayNumber, duration, destination, travelType) {
-  if (dayNumber === 1) return 'Arrival and Exploration';
-  if (dayNumber === duration) return 'Departure and Farewell';
-  
-  const typeLabels = {
+  const name = destination.name || 'Destination';
+  if (dayNumber === 1) return `Arrival in ${name}`;
+  if (dayNumber === duration) return `Departure from ${name}`;
+
+  const typeTitles = {
     nature: 'Nature Discovery',
     adventure: 'Adventure Day',
     beach: 'Beach Bliss',
@@ -147,8 +236,30 @@ function generateDayTitle(dayNumber, duration, destination, travelType) {
     relaxation: 'Relaxation Day',
     wildlife: 'Wildlife Safari'
   };
-  
-  return typeLabels[travelType] || `Day ${dayNumber} Exploration`;
+
+  let dayTitles;
+  if (travelType && typeTitles[travelType]) {
+    dayTitles = [typeTitles[travelType]];
+  } else {
+    const catTitles = {
+      'City': ['Culture and Local Life', 'Heritage and Food Trail', 'Markets and Hidden Gems'],
+      'Beach': ['Beach Time and Local Flavours', 'Coastal Walks and Sunset Spots'],
+      'Hill Station': ['Mountain Views and Valley Trails', 'Fresh Air and Scenic Stops'],
+      'Heritage': ['Heritage Walks and Old Stories', 'Temples, Palaces and Traditions'],
+      'Adventure': ['Thrills and Outdoor Highlights', 'Adventure Park and Beyond'],
+      'Backwaters': ['Backwater Cruises and Village Life', 'Houseboats and Riverside Calm'],
+      'Wildlife': ['Safari Drives and Wild Trails', 'Forest Tracks and Birdlife'],
+      'Desert': ['Dunes and Desert Culture', 'Forts, Crafts and Sunsets'],
+      'Spiritual': ['Temples and Sacred Spaces', 'Quiet Reflection and Charity']
+    };
+    dayTitles = catTitles[destination.category] || [
+      `Exploring ${name} Highlights`,
+      `Local Experiences in ${name}`,
+      `Hidden Gems of ${name}`
+    ];
+  }
+
+  return dayTitles[(dayNumber - 2) % dayTitles.length];
 }
 
 function generateNotes(dayNumber, duration, destination, activities) {
@@ -180,18 +291,19 @@ function generateNotes(dayNumber, duration, destination, activities) {
     ...activities.evening
   ].join(' ').toLowerCase();
   
-  if (allActs.includes('trek') || allActs.includes('hike') || allActs.includes('climb')) {
+  if (/\b(trek\w*|hik\w*|climb\w*)\b/.test(allActs)) {
     notes.push('Wear comfortable trekking shoes');
     notes.push('Carry water and snacks for outdoor activities');
   }
-  
-  if (allActs.includes('water') || allActs.includes('swim') || allActs.includes('raft') || 
-      allActs.includes('kayak') || allActs.includes('snorkel') || allActs.includes('dive') || allActs.includes('boat')) {
+
+  // Whole-word match so unrelated words like "waterfall" don't trigger
+  // swimwear advice on city/cultural trips.
+  if (/\b(swim\w*|snorkel\w*|kayak\w*|rafting|scuba|jet\s+ski\w*|boating|surf\w*|diving)\b/.test(allActs)) {
     notes.push('Bring swimwear and towel for water activities');
     notes.push('Follow safety instructions from guides');
   }
-  
-  if (allActs.includes('photo') || allActs.includes('shoot') || allActs.includes('photography')) {
+
+  if (/\b(photo\w*|shoot\w*)\b/.test(allActs)) {
     notes.push('Carry extra batteries and memory cards');
     notes.push('Golden hour (sunrise/sunset) offers best lighting');
   }
@@ -214,12 +326,7 @@ async function getDestinationById(destinationId) {
 }
 
 function parseDestinationActivities(destination) {
-  if (!destination.activities) return [];
-  try {
-    return JSON.parse(destination.activities);
-  } catch {
-    return [];
-  }
+  return getDestinationActivities(destination);
 }
 
 function runPythonItinerary(inputData) {
@@ -373,8 +480,6 @@ async function generateItineraryWithNode(params) {
     throw new Error('DESTINATION_NOT_FOUND');
   }
 
-  const destActivities = parseDestinationActivities(destination);
-  
   const days = [];
   for (let day = 1; day <= duration; day++) {
     const activities = selectActivities(interests, travelType, destination, duration, day, pace);
@@ -475,12 +580,13 @@ async function saveItinerary(userId, itineraryData) {
     for (const day of itineraryData.days) {
       await connection.execute(
         `INSERT INTO itinerary_days (
-          itinerary_id, day_number, morning_activity, afternoon_activity,
+          itinerary_id, day_number, day_title, morning_activity, afternoon_activity,
           evening_activity, estimated_cost, notes
-        ) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           itineraryId,
           day.day_number,
+          day.day_title || `Day ${day.day_number}`,
           day.morning_activity,
           day.afternoon_activity,
           day.evening_activity,

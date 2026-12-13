@@ -9,7 +9,7 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link href="/css/design-system.css" rel="stylesheet">
   <link href="/css/components.css" rel="stylesheet">
   <link href="/css/layout.css" rel="stylesheet">
@@ -22,34 +22,14 @@
 </header>
 
 <main class="tm-preferences-main">
-  <div class="container" style="width: 100%; max-width: none; padding: 0;">
-    <!-- Sidebar -->
-    <aside class="tm-preferences-nav">
-      <div class="tm-nav-section">
-        <h4 class="tm-nav-section-title">Account</h4>
-        <a href="#" class="tm-nav-link active" data-panel="profile"><i class="fas fa-user"></i>Profile</a>
-        <a href="#" class="tm-nav-link" data-panel="budget"><i class="fas fa-wallet"></i>Budget</a>
-        <a href="#" class="tm-nav-link" data-panel="trip"><i class="fas fa-calendar-days"></i>Trip Details</a>
-      </div>
-      <div class="tm-nav-section">
-        <h4 class="tm-nav-section-title">Preferences</h4>
-        <a href="#" class="tm-nav-link" data-panel="interests"><i class="fas fa-heart"></i>Travel Interests</a>
-        <a href="#" class="tm-nav-link" data-panel="categories"><i class="fas fa-tags"></i>Categories</a>
-        <a href="#" class="tm-nav-link" data-panel="additional"><i class="fas fa-info-circle"></i>Additional</a>
-      </div>
-      <div class="tm-nav-section">
-        <h4 class="tm-nav-section-title">Notifications</h4>
-        <a href="#" class="tm-nav-link" data-panel="notifications"><i class="fas fa-bell"></i>Notifications</a>
-        <a href="#" class="tm-nav-link" data-panel="privacy"><i class="fas fa-shield-alt"></i>Privacy</a>
-      </div>
-    </aside>
+  <div class="container">
 
     <!-- Content -->
     <section class="tm-preferences-content">
       <div id="prefAlert" class="d-none" role="alert"></div>
 
       <!-- Profile Panel -->
-      <div class="tm-preferences-panel active" id="panel-profile">
+      <div class="tm-preferences-panel" id="panel-profile">
         <div class="tm-panel-header">
           <h2 class="tm-panel-title"><i class="fas fa-user"></i> Profile</h2>
           <p class="tm-panel-description">Manage your personal information and account settings.</p>
@@ -96,7 +76,7 @@
           </div>
 
           <div class="tm-panel-actions">
-            <button type="button" class="tm-btn tm-btn--outline" data-panel-switch="budget">Cancel</button>
+            <button type="button" class="tm-btn tm-btn--outline" data-panel-switch="budget">Next: Budget <i class="fas fa-arrow-right"></i></button>
             <button type="submit" class="tm-btn tm-btn--primary" id="savePrefBtn">
               <span class="btn-text"><i class="fas fa-save me-1"></i> Save Changes</span>
               <span class="tm-spinner d-none" style="width:16px;height:16px;border-width:2px;" id="savePrefSpinner" role="status"></span>
@@ -134,11 +114,12 @@
                 <option value="Luxury (Above ₹30,000)">Luxury (Above ₹30,000)</option>
               </select>
               <div class="tm-form-hint">Selecting a budget range will auto-fill min/max values.</div>
+              <div class="tm-form-hint">As a rough guide: ₹5,000–₹15,000 suits a 2–3 day domestic trip, ₹15,000–₹30,000 covers a comfortable week, and above ₹30,000 works for premium stays and longer journeys. The AI chatbot uses this range when you ask for trips “within budget”.</div>
             </div>
           </div>
 
           <div class="tm-panel-actions">
-            <button type="button" class="tm-btn tm-btn--outline" data-panel-switch="trip">Cancel</button>
+            <button type="button" class="tm-btn tm-btn--outline" data-panel-switch="trip">Next: Trip Details <i class="fas fa-arrow-right"></i></button>
             <button type="submit" class="tm-btn tm-btn--primary">Save Budget Preferences</button>
           </div>
         </form>
@@ -177,75 +158,76 @@
                   <option value="Balanced">Balanced</option>
                   <option value="Fast-paced">Fast-paced</option>
                 </select>
+                <div class="tm-form-hint">Relaxed keeps days light with free time, Balanced mixes sights with rest (best for most trips), and Fast-paced packs in maximum experiences.</div>
               </div>
             </div>
           </div>
 
           <div class="tm-panel-actions">
-            <button type="button" class="tm-btn tm-btn--outline" data-panel-switch="interests">Cancel</button>
+            <button type="button" class="tm-btn tm-btn--outline" data-panel-switch="interests">Next: Travel Interests <i class="fas fa-arrow-right"></i></button>
             <button type="submit" class="tm-btn tm-btn--primary">Save Trip Preferences</button>
           </div>
         </form>
       </div>
 
       <!-- Travel Interests Panel -->
-      <div class="tm-preferences-panel" id="panel-interests">
+      <div class="tm-preferences-panel active" id="panel-interests">
         <div class="tm-panel-header">
           <h2 class="tm-panel-title"><i class="fas fa-heart"></i> Travel Interests</h2>
-          <p class="tm-panel-description">Rate your interest in each category (0 = not interested, 100 = very interested). These help the AI suggest relevant destinations.</p>
+          <p class="tm-panel-description">Tap the travel topics you love. The AI uses these picks to personalize your destination recommendations, itinerary activities, and chatbot suggestions.</p>
         </div>
         <form id="interestsForm" novalidate>
           <div class="tm-form-section">
             <div class="tm-interests-grid">
               <div class="tm-interest-chip" data-interest="nature">
                 <input type="checkbox" name="interests" value="nature" id="chkNature">
-                <span>Nature</span>
+                <span><i class="fas fa-leaf"></i> Nature</span>
               </div>
               <div class="tm-interest-chip" data-interest="adventure">
                 <input type="checkbox" name="interests" value="adventure" id="chkAdventure">
-                <span>Adventure</span>
+                <span><i class="fas fa-mountain"></i> Adventure</span>
               </div>
               <div class="tm-interest-chip" data-interest="beach">
                 <input type="checkbox" name="interests" value="beach" id="chkBeach">
-                <span>Beach</span>
+                <span><i class="fas fa-umbrella-beach"></i> Beach</span>
               </div>
               <div class="tm-interest-chip" data-interest="history">
                 <input type="checkbox" name="interests" value="history" id="chkHistory">
-                <span>History</span>
+                <span><i class="fas fa-landmark"></i> History</span>
               </div>
               <div class="tm-interest-chip" data-interest="culture">
                 <input type="checkbox" name="interests" value="culture" id="chkCulture">
-                <span>Culture</span>
+                <span><i class="fas fa-globe"></i> Culture</span>
               </div>
               <div class="tm-interest-chip" data-interest="food">
                 <input type="checkbox" name="interests" value="food" id="chkFood">
-                <span>Food</span>
+                <span><i class="fas fa-utensils"></i> Food</span>
               </div>
               <div class="tm-interest-chip" data-interest="photography">
                 <input type="checkbox" name="interests" value="photography" id="chkPhotography">
-                <span>Photography</span>
+                <span><i class="fas fa-camera"></i> Photography</span>
               </div>
               <div class="tm-interest-chip" data-interest="shopping">
                 <input type="checkbox" name="interests" value="shopping" id="chkShopping">
-                <span>Shopping</span>
+                <span><i class="fas fa-shopping-bag"></i> Shopping</span>
               </div>
               <div class="tm-interest-chip" data-interest="wildlife">
                 <input type="checkbox" name="interests" value="wildlife" id="chkWildlife">
-                <span>Wildlife</span>
+                <span><i class="fas fa-paw"></i> Wildlife</span>
               </div>
               <div class="tm-interest-chip" data-interest="spiritual">
                 <input type="checkbox" name="interests" value="spiritual" id="chkSpiritual">
-                <span>Spiritual</span>
+                <span><i class="fas fa-om"></i> Spiritual</span>
               </div>
               <div class="tm-interest-chip" data-interest="relaxation">
                 <input type="checkbox" name="interests" value="relaxation" id="chkRelaxation">
-                <span>Relaxation</span>
+                <span><i class="fas fa-spa"></i> Relaxation</span>
               </div>
             </div>
           </div>
 
           <div class="tm-panel-actions">
-            <button type="button" class="tm-btn tm-btn--outline" data-panel-switch="categories">Cancel</button>
+            <button type="button" class="tm-btn tm-btn--outline" data-panel-switch="categories">Next: Categories <i class="fas fa-arrow-right"></i></button>
             <button type="submit" class="tm-btn tm-btn--primary">Save Interests</button>
           </div>
         </form>
@@ -263,15 +245,15 @@
             <div class="tm-interests-grid">
               <div class="tm-interest-chip" data-category="travel_type" data-value="Adventure">
                 <input type="checkbox" name="preferred_travel_types" value="Adventure" id="catAdventure">
-                <span>Adventure</span>
+                <span><i class="fas fa-mountain"></i> Adventure</span>
               </div>
               <div class="tm-interest-chip" data-category="travel_type" data-value="Nature">
                 <input type="checkbox" name="preferred_travel_types" value="Nature" id="catNature">
-                <span>Nature</span>
+                <span><i class="fas fa-leaf"></i> Nature</span>
               </div>
               <div class="tm-interest-chip" data-category="travel_type" data-value="Beach">
                 <input type="checkbox" name="preferred_travel_types" value="Beach" id="catBeach">
-                <span>Beach</span>
+                <span><i class="fas fa-umbrella-beach"></i> Beach</span>
               </div>
               <div class="tm-interest-chip" data-category="travel_type" data-value="Historical Places">
                 <input type="checkbox" name="preferred_travel_types" value="Historical Places" id="catHistorical">
@@ -287,7 +269,7 @@
               </div>
               <div class="tm-interest-chip" data-category="travel_type" data-value="Wildlife">
                 <input type="checkbox" name="preferred_travel_types" value="Wildlife" id="catWildlife">
-                <span>Wildlife</span>
+                <span><i class="fas fa-paw"></i> Wildlife</span>
               </div>
               <div class="tm-interest-chip" data-category="travel_type" data-value="Hill Stations">
                 <input type="checkbox" name="preferred_travel_types" value="Hill Stations" id="catHill">
@@ -339,7 +321,7 @@
               </div>
               <div class="tm-interest-chip" data-category="activity" data-value="Photography">
                 <input type="checkbox" name="preferred_activities" value="Photography" id="actPhotography">
-                <span>Photography</span>
+                <span><i class="fas fa-camera"></i> Photography</span>
               </div>
               <div class="tm-interest-chip" data-category="activity" data-value="Sightseeing">
                 <input type="checkbox" name="preferred_activities" value="Sightseeing" id="actSightseeing">
@@ -347,7 +329,7 @@
               </div>
               <div class="tm-interest-chip" data-category="activity" data-value="Shopping">
                 <input type="checkbox" name="preferred_activities" value="Shopping" id="actShopping">
-                <span>Shopping</span>
+                <span><i class="fas fa-shopping-bag"></i> Shopping</span>
               </div>
               <div class="tm-interest-chip" data-category="activity" data-value="Food Exploration">
                 <input type="checkbox" name="preferred_activities" value="Food Exploration" id="actFood">
@@ -369,7 +351,7 @@
           </div>
 
           <div class="tm-panel-actions">
-            <button type="button" class="tm-btn tm-btn--outline" data-panel-switch="additional">Cancel</button>
+            <button type="button" class="tm-btn tm-btn--outline" data-panel-switch="additional">Next: Additional <i class="fas fa-arrow-right"></i></button>
             <button type="submit" class="tm-btn tm-btn--primary">Save Categories</button>
           </div>
         </form>
@@ -422,7 +404,7 @@
           </div>
 
           <div class="tm-panel-actions">
-            <button type="button" class="tm-btn tm-btn--outline" data-panel-switch="notifications">Cancel</button>
+            <button type="button" class="tm-btn tm-btn--outline" data-panel-switch="notifications">Next: Notifications <i class="fas fa-arrow-right"></i></button>
             <button type="submit" class="tm-btn tm-btn--primary">Save Additional Details</button>
           </div>
         </form>
@@ -489,7 +471,7 @@
           </div>
 
           <div class="tm-panel-actions">
-            <button type="button" class="tm-btn tm-btn--outline" data-panel-switch="privacy">Cancel</button>
+            <button type="button" class="tm-btn tm-btn--outline" data-panel-switch="privacy">Next: Privacy <i class="fas fa-arrow-right"></i></button>
             <button type="submit" class="tm-btn tm-btn--primary">Save Notification Preferences</button>
           </div>
         </form>
@@ -546,7 +528,7 @@
           </div>
 
           <div class="tm-panel-actions">
-            <button type="button" class="tm-btn tm-btn--outline" data-panel-switch="profile">Cancel</button>
+            <button type="button" class="tm-btn tm-btn--outline" data-panel-switch="profile">Back to Profile <i class="fas fa-arrow-right"></i></button>
             <button type="submit" class="tm-btn tm-btn--primary">Save Privacy Settings</button>
           </div>
         </form>
