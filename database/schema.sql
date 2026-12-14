@@ -56,6 +56,7 @@ CREATE TABLE travel_packages (
     price_per_person DECIMAL(10,2) NOT NULL,
     inclusions JSON,
     exclusions JSON,
+    category VARCHAR(100),
     image_url VARCHAR(500),
     max_travelers INT DEFAULT 10,
     is_active BOOLEAN DEFAULT TRUE,
